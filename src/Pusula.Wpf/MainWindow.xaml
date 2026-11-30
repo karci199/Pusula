@@ -715,31 +715,6 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Modül onay kutusu: ad, klasör; stokta varsa kilitli ve "var" etiketli. -->
-        <DataTemplate x:Key="ModuleOptionTemplate">
-            <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}"
-                      IsEnabled="{Binding CanChange}"
-                      Margin="0,5" ToolTip="{Binding Folder}">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="{Binding Name}" />
-                    <TextBlock Text="{x:Static res:Resources.Module_Exists}"
-                               Margin="8,0,0,0"
-                               Foreground="{DynamicResource TextSecondaryBrush}"
-                               Visibility="{Binding Exists, Converter={StaticResource BoolToVis}}" />
-                </StackPanel>
-            </CheckBox>
-        </DataTemplate>
-
-        <!-- Özet tablosu satırı: boş, eksik ya da özel klasörler soluk. -->
-        <Style x:Key="DetailRowStyle" TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsDim}" Value="True">
-                    <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-
-        <!-- Durum etiketi: renk, durumun anlamına göre (neutral, waiting, active, done, warning). -->
         <DataTemplate x:Key="StatusChipTemplate">
             <Border x:Name="Chip"
                     HorizontalAlignment="Left"
@@ -1013,11 +988,6 @@
                       Visibility="{Binding CanEditSelected, Converter={StaticResource BoolToVis}}">
                 <MenuItem.Icon>
                     <local:AppIcon Glyph="{x:Static local:AppIcons.Delete}" />
-                </MenuItem.Icon>
-            </MenuItem>
-            <MenuItem Header="{x:Static res:Resources.Menu_AddModules}" Command="{Binding AddModulesCommand}">
-                <MenuItem.Icon>
-                    <local:AppIcon Glyph="{x:Static local:AppIcons.Add}" />
                 </MenuItem.Icon>
             </MenuItem>
             <MenuItem Header="{x:Static res:Resources.Menu_OpenFolder}" Command="{Binding OpenFolderCommand}">
@@ -2136,7 +2106,6 @@
                                                 <GridViewColumn Width="120" CellTemplate="{StaticResource RecordNumberCell}"><GridViewColumnHeader Tag="Number" Content="{x:Static res:Resources.Col_Number}" /></GridViewColumn>
                                                 <GridViewColumn Width="200" CellTemplate="{StaticResource RecordNameCell}"><GridViewColumnHeader Tag="Name" Content="{x:Static res:Resources.Col_Description}" /></GridViewColumn>
                                                 <GridViewColumn Width="70" DisplayMemberBinding="{Binding Project}"><GridViewColumnHeader Tag="Project" Content="{x:Static res:Resources.Col_Project}" /></GridViewColumn>
-                                                <GridViewColumn Width="110" DisplayMemberBinding="{Binding Template}"><GridViewColumnHeader Tag="Template" Content="{x:Static res:Resources.Col_Template}" /></GridViewColumn>
                                                 <GridViewColumn Width="120" DisplayMemberBinding="{Binding Status}"><GridViewColumnHeader Tag="Status" Content="{x:Static res:Resources.Col_Status}" /></GridViewColumn>
                                                 <GridViewColumn Width="70" DisplayMemberBinding="{Binding Tools}"><GridViewColumnHeader Tag="Tools" Content="{x:Static res:Resources.Col_Tools}" /></GridViewColumn>
                                                 <GridViewColumn Width="80" DisplayMemberBinding="{Binding OpenTasks}"><GridViewColumnHeader Tag="OpenTasks" Content="{x:Static res:Resources.Col_OpenTasks}" /></GridViewColumn>
@@ -3321,27 +3290,28 @@
                              controls:TextBoxHelper.PlaceholderText="{Binding StockNumberPlaceholder}"
                              IsVisibleChanged="FocusWhenVisible" />
                 </controls:FormField>
-                <controls:FormField Header="{x:Static res:Resources.Field_StockName}" LabelWidth="90"
+                <controls:FormField Header="{x:Static res:Resources.Field_StockName}" IsRequired="True" LabelWidth="90"
                                     Margin="0,12,0,0"
                                     ErrorText="{Binding StockError}">
                     <TextBox Text="{Binding NewStockName, UpdateSourceTrigger=PropertyChanged}"
                              controls:TextBoxHelper.PlaceholderText="{x:Static res:Resources.Placeholder_StockName}" />
                 </controls:FormField>
-                <controls:FormField Header="{x:Static res:Resources.Field_Template}" LabelWidth="90"
-                                    Margin="0,12,0,0">
-                    <ComboBox ItemsSource="{Binding TemplateNames}"
-                              SelectedItem="{Binding SelectedTemplate, Mode=TwoWay}" />
-                </controls:FormField>
-                <controls:FormField Header="{x:Static res:Resources.Field_Modules}" LabelWidth="90"
-                                    Margin="0,16,0,0">
-                    <!-- Modüller iki sütun: uzun şablonda pencere yarı boyda kalır -->
-                    <ItemsControl ItemsSource="{Binding StockModules}" ItemTemplate="{StaticResource ModuleOptionTemplate}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <UniformGrid Columns="2" />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                    </ItemsControl>
+                <controls:FormField Header="{x:Static res:Resources.Field_Folders}" LabelWidth="90" Margin="0,16,0,0">
+                    <StackPanel>
+                        <ItemsControl ItemsSource="{Binding StockFolderOptions}" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="2" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Margin="0,5" Content="{Binding Key}" IsChecked="{Binding IsChecked, Mode=TwoWay}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Margin="0,6,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource TextTertiaryBrush}" Text="{x:Static res:Resources.Field_FoldersHint}" />
+                    </StackPanel>
                 </controls:FormField>
             </StackPanel>
             </ScrollViewer>
@@ -3545,23 +3515,6 @@
                         </Style>
                     </controls:FormField.Style>
                     <TextBox x:Name="EditNameBox" Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}" IsVisibleChanged="FocusWhenVisible" controls:TextBoxHelper.PlaceholderText="{Binding EditNamePlaceholder}" />
-                </controls:FormField>
-                <controls:FormField Margin="0,10,0,0" Header="{x:Static res:Resources.Edit_Template}" LabelWidth="130"
-                                    Visibility="{Binding IsEditStock, Converter={StaticResource BoolToVis}}">
-                    <ComboBox ItemsSource="{Binding EditTemplates}" SelectedItem="{Binding EditTemplate, Mode=TwoWay}">
-                        <!-- Boş seçenek "Şablonsuz" diye görünür -->
-                        <ComboBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock x:Name="Text" Text="{Binding}" />
-                                <DataTemplate.Triggers>
-                                    <DataTrigger Binding="{Binding}" Value="">
-                                        <Setter TargetName="Text" Property="Text" Value="{x:Static res:Resources.Template_None}" />
-                                        <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
-                                    </DataTrigger>
-                                </DataTemplate.Triggers>
-                            </DataTemplate>
-                        </ComboBox.ItemTemplate>
-                    </ComboBox>
                 </controls:FormField>
                 <UniformGrid Columns="2" Margin="0,10,0,0" Visibility="{Binding IsEditInventory, Converter={StaticResource BoolToVis}}">
                     <controls:FormField Header="{x:Static res:Resources.Edit_SubType}" LabelWidth="130" Margin="0,0,16,0"
@@ -4381,18 +4334,6 @@
             </controls:FormField>
         </controls:ContentDialog>
 
-        <!-- Modül ekle -->
-        <controls:ContentDialog Grid.RowSpan="3"
-                                IsOpen="{Binding IsModuleDialogOpen, Mode=TwoWay}"
-                                DialogWidth="600"
-                                                                Title="{Binding ModuleDialogTitle}"
-                                PrimaryButtonText="{x:Static res:Resources.Dialog_Add}"
-                                CloseButtonText="{x:Static res:Resources.Dialog_Cancel}"
-                                PrimaryButtonClick="ModuleDialog_PrimaryButtonClick">
-            <ItemsControl
-                          ItemsSource="{Binding AddableModules}"
-                          ItemTemplate="{StaticResource ModuleOptionTemplate}" />
-        </controls:ContentDialog>
     </Grid>
 
 </controls:ChromeWindow>

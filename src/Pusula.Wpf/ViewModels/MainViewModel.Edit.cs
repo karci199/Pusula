@@ -353,9 +353,6 @@ namespace Pusula.Wpf.ViewModels
                 : new System.Collections.Generic.List<string>();
         }
 
-        /// <summary>Stok şablonları (boş = şablonsuz).</summary>
-        public ObservableCollection<string> EditTemplates { get; } = new ObservableCollection<string>();
-
         /// <summary>Envanter türünün alt türleri.</summary>
         public ObservableCollection<string> EditSubTypes { get; } = new ObservableCollection<string>();
 
@@ -411,7 +408,6 @@ namespace Pusula.Wpf.ViewModels
             }
 
             OnPropertyChanged(nameof(IsEditResponsibles));
-            EditTemplates.Clear();
             EditSubTypes.Clear();
             editType = null;
             EditFields.Clear();
@@ -433,20 +429,8 @@ namespace Pusula.Wpf.ViewModels
                     EditNumber = info?.StockNo ?? Path.GetFileName(folder);
                     EditName = info?.Name ?? string.Empty;
                     EditTags = MarkdownEditing.FormatTags(info?.Tags ?? new System.Collections.Generic.List<string>());
-                    EditTemplates.Add(string.Empty);
-                    foreach (var name in templates.Templates.Select(t => t.Name))
-                    {
-                        EditTemplates.Add(name);
-                    }
-
-                    var current = info?.Template ?? string.Empty;
-                    if (!EditTemplates.Contains(current))
-                    {
-                        EditTemplates.Add(current);
-                    }
-
-                    EditTemplate = current;
-                    OnPropertyChanged(nameof(EditTemplate));
+                    // Eski kayıttaki şablon adı korunur (30.11.2026: şablonlar kalktı, pencerede gösterilmez).
+                    EditTemplate = info?.Template ?? string.Empty;
                     break;
                 }
 

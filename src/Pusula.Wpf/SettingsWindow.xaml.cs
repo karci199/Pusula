@@ -4,7 +4,7 @@ using Pusula.Wpf.ViewModels;
 
 namespace Pusula.Wpf
 {
-    /// <summary>Ayarlar: kök klasör, tema ve tanım pencereleri (şablon, tür, dosya türü). Değişiklikler hemen uygulanır.</summary>
+    /// <summary>Ayarlar: kök klasör, tema ve tanım pencereleri (tür, dosya türü). Değişiklikler hemen uygulanır.</summary>
     public partial class SettingsWindow : ChromeWindow
     {
         private readonly MainWindow main;
@@ -15,11 +15,6 @@ namespace Pusula.Wpf
             this.main = main;
             InitializeComponent();
             DataContext = viewModel;
-        }
-
-        private void Templates_Click(object sender, RoutedEventArgs e)
-        {
-            main.EditTemplates(this);
         }
 
         private void People_Click(object sender, RoutedEventArgs e)

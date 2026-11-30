@@ -3933,4 +3933,13 @@ Ortak liste (ÇK / EMC): &quot;## standart&quot; başlığı altında &quot;- nu
   <data name="Journal_ResultNone" xml:space="preserve">
     <value>—</value>
   </data>
+  <data name="Error_StockNameRequired" xml:space="preserve">
+    <value>Tanım zorunlu.</value>
+  </data>
+  <data name="Field_Folders" xml:space="preserve">
+    <value>Klasörler</value>
+  </data>
+  <data name="Field_FoldersHint" xml:space="preserve">
+    <value>İsteğe bağlı. Stok klasörü ve stok notu her zaman açılır; diğer klasörleri sonradan kendiniz de açabilirsiniz.</value>
+  </data>
 </root>

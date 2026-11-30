@@ -4138,5 +4138,14 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Ölçüm sonucu seçilmemiş (—).</summary>
         public static string Journal_ResultNone { get { return Get("Journal_ResultNone"); } }
+
+        /// <summary>Tanım zorunlu.</summary>
+        public static string Error_StockNameRequired { get { return Get("Error_StockNameRequired"); } }
+
+        /// <summary>Klasörler</summary>
+        public static string Field_Folders { get { return Get("Field_Folders"); } }
+
+        /// <summary>İsteğe bağlı. Stok klasörü ve stok notu her zaman açılır; diğer klasörleri sonradan kendiniz de açabilirsiniz.</summary>
+        public static string Field_FoldersHint { get { return Get("Field_FoldersHint"); } }
     }
 }

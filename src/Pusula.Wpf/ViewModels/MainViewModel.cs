@@ -34,10 +34,7 @@ namespace Pusula.Wpf.ViewModels
         private string newStockNo = string.Empty;
         private string newStockName = string.Empty;
         private string stockError = string.Empty;
-        private string selectedTemplate = string.Empty;
 
-        private bool isModuleDialogOpen;
-        private string moduleStockFolder = string.Empty;
 
         private TemplateSet templates = TemplateSet.CreateDefault();
         private TypeSet types = TypeSet.CreateDefault();
@@ -50,7 +47,6 @@ namespace Pusula.Wpf.ViewModels
             NewStockCommand = new RelayCommand(OpenNewStock, () => SelectedProjectFolder().Length > 0);
             OpenFolderCommand = new RelayCommand(OpenSelectedFolder);
             HookStockPage();
-            AddModulesCommand = new RelayCommand(OpenAddModules);
             MarkAsStockCommand = new RelayCommand(() => OpenMark(true));
             MarkAsProjectCommand = new RelayCommand(() => OpenMark(false));
             MarkAsInventoryCommand = new RelayCommand(OpenMarkInventory);
@@ -525,7 +521,7 @@ namespace Pusula.Wpf.ViewModels
         /// </summary>
         public bool ConfirmNewProject()
         {
-            var result = ProjectService.CreateProject(rootPath, NewProjectNo, NewProjectName, templates.ProjectFolders);
+            var result = ProjectService.CreateProject(rootPath, NewProjectNo, NewProjectName, new string[0]);
             if (!result.Succeeded)
             {
                 ProjectError = ErrorText(result);
@@ -613,32 +609,15 @@ namespace Pusula.Wpf.ViewModels
             set { SetProperty(ref newStockNo, value); }
         }
 
-        /// <summary>Girilen stok adı (boş olabilir).</summary>
+        /// <summary>Girilen stok tanımı (zorunlu).</summary>
         public string NewStockName
         {
             get { return newStockName; }
             set { SetProperty(ref newStockName, value); }
         }
 
-        /// <summary>Seçilebilir şablon adları.</summary>
-        public ObservableCollection<string> TemplateNames { get; } = new ObservableCollection<string>();
-
-        /// <summary>Seçili şablon; değişince modül onay kutuları şablona göre işaretlenir.</summary>
-        public string SelectedTemplate
-        {
-            get { return selectedTemplate; }
-            set
-            {
-                if (SetProperty(ref selectedTemplate, value ?? string.Empty))
-                {
-                    ApplyTemplate();
-                }
-            }
-        }
-
-        /// <summary>Yeni stok diyaloğundaki modül onay kutuları.</summary>
-        public ObservableCollection<ModuleOptionViewModel> StockModules { get; } = new ObservableCollection<ModuleOptionViewModel>();
-
+        /// <summary>Stokla birlikte açılabilecek klasörler; hepsi isteğe bağlı, boş gelir.</summary>
+        public ObservableCollection<ChoiceOption> StockFolderOptions { get; } = new ObservableCollection<ChoiceOption>();
         /// <summary>Diyalogdaki hata metni; boşsa gizlidir.</summary>
         public string StockError
         {
@@ -662,20 +641,12 @@ namespace Pusula.Wpf.ViewModels
             StockError = string.Empty;
             OnPropertyChanged(nameof(StockNumberHint));
 
-            StockModules.Clear();
-            foreach (var module in templates.Modules)
+            StockFolderOptions.Clear();
+            foreach (var folder in ProjectService.OptionalStockFolders)
             {
-                StockModules.Add(new ModuleOptionViewModel(module, false));
+                StockFolderOptions.Add(new ChoiceOption(folder, folder, false, o => { }));
             }
 
-            TemplateNames.Clear();
-            foreach (var preset in templates.Templates)
-            {
-                TemplateNames.Add(preset.Name);
-            }
-
-            selectedTemplate = string.Empty;
-            SelectedTemplate = TemplateNames.FirstOrDefault() ?? string.Empty;
             IsStockDialogOpen = true;
         }
 
@@ -690,12 +661,18 @@ namespace Pusula.Wpf.ViewModels
                 return false;
             }
 
+            if ((NewStockName ?? string.Empty).Trim().Length == 0)
+            {
+                StockError = Resources.Error_StockNameRequired;
+                return false;
+            }
+
             var result = ProjectService.CreateStock(
                 stockParentFolder,
                 NewStockNo,
-                NewStockName,
-                SelectedTemplate,
-                templates.StockFoldersFor(StockModules.Where(m => m.IsChecked).Select(m => m.Module.Key)),
+                NewStockName ?? string.Empty,
+                string.Empty,
+                StockFolderOptions.Where(o => o.IsChecked).Select(o => o.Key),
                 types.Stock.InitialStatus);
             if (!result.Succeeded)
             {
@@ -714,16 +691,6 @@ namespace Pusula.Wpf.ViewModels
 
             Done(string.Format(Resources.Status_StockCreated, result.Folder));
             return true;
-        }
-
-        private void ApplyTemplate()
-        {
-            var preset = templates.Templates.FirstOrDefault(t => t.Name == selectedTemplate);
-            var keys = new HashSet<string>(preset == null ? Enumerable.Empty<string>() : preset.Modules, System.StringComparer.OrdinalIgnoreCase);
-            foreach (var option in StockModules)
-            {
-                option.IsChecked = keys.Contains(option.Module.Key);
-            }
         }
 
         /// <summary>Seçili düğüm proje ise onun, projenin altındaki stok ise üstünün yolu; yoksa boş.</summary>
@@ -750,33 +717,10 @@ namespace Pusula.Wpf.ViewModels
 
         #endregion
 
-        #region Şablonlar
+        #region Türler
 
-        /// <summary>Geçerli kökün şablonları.</summary>
-        public TemplateSet Templates
-        {
-            get { return templates; }
-        }
-
-        /// <summary>Şablon düzenleyici kapanınca çağrılır; şablonları dosyadan yeniden okur.</summary>
-        public void ReloadTemplates()
-        {
-            if (HasRoot)
-            {
-                templates = TemplateStore.LoadOrCreate(rootPath);
-                Done(Resources.Status_TemplatesSaved);
-            }
-        }
-
-        /// <summary>Türler kaydedildikten sonra ağacı ve sayfayı yeniden kurar.</summary>
-        public void ReloadTypes()
-        {
-            Refresh();
-            Done(Resources.Status_TypesSaved);
-        }
-
-        /// <summary>Şablon düzenleyici açılabilir mi; değilse durum metnini doldurur.</summary>
-        public bool CanEditTemplates()
+        /// <summary>Tanım pencereleri (tür, dosya türü) açılabilir mi; değilse durum metnini doldurur.</summary>
+        public bool CanEditDefinitions()
         {
             if (!HasRoot)
             {
@@ -784,8 +728,14 @@ namespace Pusula.Wpf.ViewModels
                 return false;
             }
 
-            templates = TemplateStore.LoadOrCreate(rootPath);
             return true;
+        }
+
+        /// <summary>Türler kaydedildikten sonra ağacı ve sayfayı yeniden kurar.</summary>
+        public void ReloadTypes()
+        {
+            Refresh();
+            Done(Resources.Status_TypesSaved);
         }
 
         #endregion
@@ -1005,74 +955,6 @@ namespace Pusula.Wpf.ViewModels
             else
             {
                 Status = string.Format(Resources.Error_Io, path);
-            }
-        }
-
-        #endregion
-
-        #region Modül ekle
-
-        /// <summary>Seçili stoka eksik modül klasörlerini ekleme diyaloğunu açar.</summary>
-        public ICommand AddModulesCommand { get; }
-
-        /// <summary>Modül ekle diyaloğu açık mı.</summary>
-        public bool IsModuleDialogOpen
-        {
-            get { return isModuleDialogOpen; }
-            set { SetDialogOpen(ref isModuleDialogOpen, value); }
-        }
-
-        /// <summary>Modül ekle diyaloğunun başlığı.</summary>
-        public string ModuleDialogTitle
-        {
-            get { return string.Format(Resources.Dialog_AddModulesTitle, Path.GetFileName(moduleStockFolder)); }
-        }
-
-        /// <summary>Modül ekle diyaloğundaki onay kutuları; stokta var olanlar işaretli ve kilitli gelir.</summary>
-        public ObservableCollection<ModuleOptionViewModel> AddableModules { get; } = new ObservableCollection<ModuleOptionViewModel>();
-
-        private void OpenAddModules()
-        {
-            if (selectedNode == null || selectedNode.Kind != FolderKind.Stock)
-            {
-                Status = Resources.Status_SelectStockFirst;
-                return;
-            }
-
-            moduleStockFolder = selectedNode.Path;
-            OnPropertyChanged(nameof(ModuleDialogTitle));
-            AddableModules.Clear();
-            foreach (var module in templates.Modules)
-            {
-                AddableModules.Add(new ModuleOptionViewModel(module, Directory.Exists(Path.Combine(moduleStockFolder, module.Folder))));
-            }
-
-            IsModuleDialogOpen = true;
-        }
-
-        /// <summary>İşaretlenen yeni modüllerin klasörlerini açar.</summary>
-        public void ConfirmAddModules()
-        {
-            var keys = AddableModules.Where(m => m.IsChecked && !m.Exists).Select(m => m.Module.Key).ToList();
-            if (keys.Count == 0)
-            {
-                Status = Resources.Status_NothingToAdd;
-                return;
-            }
-
-            var folders = templates.Modules.Where(m => keys.Contains(m.Key)).SelectMany(m => m.AllFolders());
-            try
-            {
-                var created = ProjectService.AddFolders(moduleStockFolder, folders);
-                Done(string.Format(Resources.Status_ModulesAdded, created, Path.GetFileName(moduleStockFolder)));
-            }
-            catch (IOException ex)
-            {
-                Status = string.Format(Resources.Error_Io, ex.Message);
-            }
-            catch (System.UnauthorizedAccessException ex)
-            {
-                Status = string.Format(Resources.Error_Io, ex.Message);
             }
         }
 

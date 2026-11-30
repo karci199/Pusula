@@ -12,7 +12,6 @@ using DesignKit.Controls;
 using Pusula.Core.Testing;
 using Pusula.Core.Types;
 using Pusula.Wpf.ViewModels;
-using Pusula.Wpf.ViewModels.TemplateEditor;
 
 namespace Pusula.Wpf
 {
@@ -852,16 +851,11 @@ namespace Pusula.Wpf
             viewModel.CreateStockNote();
         }
 
-        private void EditTemplates_Click(object sender, RoutedEventArgs e)
-        {
-            EditTemplates(this);
-        }
-
         private void EditTypes_Click(object sender, RoutedEventArgs e)
         {
             EditTypes(this);
         }
-        // Ayarlar düğmesi: kök klasör, tema, tanımlar (şablon, tür, dosya türü).
+        // Ayarlar düğmesi: kök klasör, tema, tanımlar (tür, dosya türü).
         private void Settings_Click(object sender, RoutedEventArgs e)
         {
             new SettingsWindow(this, viewModel) { Owner = this }.ShowDialog();
@@ -870,7 +864,7 @@ namespace Pusula.Wpf
         /// <summary>Dosya türleri penceresini açar.</summary>
         internal void EditFileTypes(Window owner)
         {
-            if (!viewModel.CanEditTemplates())
+            if (!viewModel.CanEditDefinitions())
             {
                 return;
             }
@@ -888,7 +882,7 @@ namespace Pusula.Wpf
         /// <summary>Türler penceresini açar; <paramref name="people"/> ise kişi listesi seçili gelir (Ayarlar → Kişiler…).</summary>
         internal void EditTypes(Window owner, bool people = false)
         {
-            if (!viewModel.CanEditTemplates())
+            if (!viewModel.CanEditDefinitions())
             {
                 return;
             }
@@ -1192,14 +1186,6 @@ namespace Pusula.Wpf
                 }
             };
             menu.Items.Add(copy);
-
-            // Stokta "Modül ekle" (27.11.2026): sol ağaçtaki sağ tık menüsüyle aynı pencere.
-            if (node.Kind == Pusula.Core.Tracking.FolderKind.Stock)
-            {
-                var modules = new MenuItem { Header = Properties.Resources.Menu_AddModules, Icon = new AppIcon { Glyph = AppIcons.Add } };
-                modules.Click += (s, args) => viewModel.AddModulesCommand.Execute(null);
-                menu.Items.Add(modules);
-            }
 
             if (viewModel.CanEditSelected)
             {
@@ -1684,24 +1670,6 @@ namespace Pusula.Wpf
             viewModel.ConfirmDelete();
         }
 
-        /// <summary>Şablonlar penceresini açar.</summary>
-        internal void EditTemplates(Window owner)
-        {
-            if (!viewModel.CanEditTemplates())
-            {
-                return;
-            }
-
-            var editor = new TemplateEditorWindow(new TemplateEditorViewModel(viewModel.RootPath, viewModel.Templates))
-            {
-                Owner = owner,
-            };
-            if (editor.ShowDialog() == true)
-            {
-                viewModel.ReloadTemplates();
-            }
-        }
-
         // Rapor sekmesi "Excel'e aktar": kaydetme yeri sorulur (önerilen ad dönemden), görünen satırlar Excel'e yazılır.
         private void WorkReportExport_Click(object sender, RoutedEventArgs e)
         {
@@ -1717,11 +1685,6 @@ namespace Pusula.Wpf
             {
                 viewModel.ExportWorkReport(dialog.FileName);
             }
-        }
-
-        private void ModuleDialog_PrimaryButtonClick(object sender, RoutedEventArgs e)
-        {
-            viewModel.ConfirmAddModules();
         }
 
         private void StockDialog_PrimaryButtonClick(object sender, RoutedEventArgs e)

@@ -11,7 +11,10 @@ namespace Pusula.Core.Tracking
     /// </summary>
     public static class ProjectService
     {
-        /// <summary>Her stokta açılan ortak klasör (spek, DM, çizim, kapak fotoğrafı, sınıflandırılamayanlar).</summary>
+        /// <summary>Stok eklerken isteğe bağlı açılabilen klasörler (düzen önerisi; hiçbiri zorunlu değil).</summary>
+        public static readonly string[] OptionalStockFolders = { "01_Dokumanlar", "02_Test_Sonuclari", "03_Fotograflar", "04_Kalifikasyon" };
+
+        /// <summary>Eski düzendeki ortak klasör (artık kendiliğinden açılmaz).</summary>
         public const string CommonFolder = "01_Ortak";
 
         /// <summary>
@@ -52,7 +55,7 @@ namespace Pusula.Core.Tracking
 
         /// <summary>
         /// <c>&lt;projeKlasörü&gt;\&lt;stokNo&gt;</c> klasörünü, <c>_TAKIP\stok.json</c> dosyasını
-        /// ve şablondan gelen alt klasörleri oluşturur. Ad boş olabilir.
+        /// ve istenen alt klasörleri oluşturur.
         /// </summary>
         public static CreateResult CreateStock(string projectFolder, string stockNo, string name, string template, IEnumerable<string> subFolders, string initialStatus = "")
         {
@@ -78,8 +81,8 @@ namespace Pusula.Core.Tracking
                 info.SetStatus(initialStatus, string.Empty, DateTime.Today);
             }
 
-            // Her stokta (şablondan bağımsız): birim bilgisi notu (<stok>.md) ve 01_Ortak; geri kalanı şablondan.
-            var folders = new[] { CommonFolder }.Concat(subFolders ?? Enumerable.Empty<string>()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            // Her stokta stok notu (<stok>.md) açılır; alt klasörler yalnız istenenler (30.11.2026).
+            var folders = (subFolders ?? Enumerable.Empty<string>()).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             var project = Path.GetFileName((projectFolder ?? string.Empty).TrimEnd('\\'));
             return CreateFolder(projectFolder ?? string.Empty, stockNo, folders, folder =>
             {
