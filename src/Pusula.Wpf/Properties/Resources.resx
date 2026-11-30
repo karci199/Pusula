@@ -48,9 +48,6 @@
   <data name="Menu_NewProject" xml:space="preserve">
     <value>Yeni proje</value>
   </data>
-  <data name="Menu_NewStock" xml:space="preserve">
-    <value>Yeni stok</value>
-  </data>
   <data name="Menu_NewStockFor" xml:space="preserve">
     <value>Yeni stok · {0}</value>
   </data>
@@ -65,12 +62,6 @@
   </data>
   <data name="Gesture_NewStock" xml:space="preserve">
     <value>Ctrl+Shift+N</value>
-  </data>
-  <data name="Content_EmptyTitle" xml:space="preserve">
-    <value>Pusula</value>
-  </data>
-  <data name="Content_EmptyHint" xml:space="preserve">
-    <value>Soldaki ağaçtan bir proje ya da stok seçin.</value>
   </data>
   <data name="Dialog_NewProjectTitle" xml:space="preserve">
     <value>Yeni proje</value>
@@ -141,143 +132,11 @@
   <data name="Error_Io" xml:space="preserve">
     <value>Klasör oluşturulamadı: {0}</value>
   </data>
-  <data name="Field_Template" xml:space="preserve">
-    <value>Şablon</value>
-  </data>
-  <data name="Field_Modules" xml:space="preserve">
-    <value>Modüller</value>
-  </data>
-  <data name="Module_Exists" xml:space="preserve">
-    <value>var</value>
-  </data>
-  <data name="Menu_AddModules" xml:space="preserve">
-    <value>Modül ekle</value>
-  </data>
-  <data name="Dialog_AddModulesTitle" xml:space="preserve">
-    <value>Modül ekle · {0}</value>
-  </data>
-  <data name="Dialog_Add" xml:space="preserve">
-    <value>Ekle</value>
-  </data>
-  <data name="Status_ModulesAdded" xml:space="preserve">
-    <value>{0} klasör eklendi: {1}</value>
-  </data>
-  <data name="Status_NothingToAdd" xml:space="preserve">
-    <value>Eklenecek yeni modül seçilmedi.</value>
-  </data>
-  <data name="Status_SelectStockFirst" xml:space="preserve">
-    <value>Önce ağaçtan bir stok seçin.</value>
-  </data>
-  <data name="Status_TemplatesSaved" xml:space="preserve">
-    <value>Şablonlar kaydedildi.</value>
-  </data>
-  <data name="Button_EditTemplates" xml:space="preserve">
-    <value>Şablonları düzenle</value>
-  </data>
-  <data name="Editor_Title" xml:space="preserve">
-    <value>Şablonlar</value>
-  </data>
-  <data name="Editor_SharedNote" xml:space="preserve">
-    <value>{0} · aynı kökü kullanan herkesle ortak</value>
-  </data>
-  <data name="Editor_Modules" xml:space="preserve">
-    <value>Modüller</value>
-  </data>
-  <data name="Editor_Name" xml:space="preserve">
-    <value>Ad</value>
-  </data>
-  <data name="Editor_Folder" xml:space="preserve">
-    <value>Klasör</value>
-  </data>
-  <data name="Editor_SubFolders" xml:space="preserve">
-    <value>Alt klasörler</value>
-  </data>
-  <data name="Editor_AddSubFolder" xml:space="preserve">
-    <value>Alt klasör</value>
-  </data>
-  <data name="Editor_AddChild" xml:space="preserve">
-    <value>Altına klasör ekle</value>
-  </data>
-  <data name="Editor_Delete" xml:space="preserve">
-    <value>Sil</value>
-  </data>
-  <data name="Editor_DeleteHint" xml:space="preserve">
-    <value>Silmek yalnızca şablondan çıkarır; var olan klasörlere dokunulmaz.</value>
-  </data>
-  <data name="Editor_Templates" xml:space="preserve">
-    <value>Şablonlar</value>
-  </data>
-  <data name="Editor_AddTemplate" xml:space="preserve">
-    <value>Şablon</value>
-  </data>
-  <data name="Editor_NewTemplate" xml:space="preserve">
-    <value>Yeni şablon</value>
-  </data>
-  <data name="Editor_NewFolder" xml:space="preserve">
-    <value>Yeni_Klasor</value>
-  </data>
   <data name="Editor_Save" xml:space="preserve">
     <value>Kaydet</value>
   </data>
-  <data name="Editor_ErrorModuleName" xml:space="preserve">
-    <value>Modül adı boş olamaz.</value>
-  </data>
-  <data name="Editor_ErrorFolder" xml:space="preserve">
-    <value>Geçersiz klasör adı: {0}</value>
-  </data>
-  <data name="Editor_ErrorDuplicateFolder" xml:space="preserve">
-    <value>Aynı klasör iki modülde var: {0}</value>
-  </data>
-  <data name="Editor_ErrorSubFolder" xml:space="preserve">
-    <value>{0} altında geçersiz klasör adı: &quot;{1}&quot;</value>
-  </data>
-  <data name="Editor_ErrorTemplateName" xml:space="preserve">
-    <value>Şablon adı boş ya da tekrarlı olamaz.</value>
-  </data>
-  <data name="Editor_AddModule" xml:space="preserve">
-    <value>Modül ekle</value>
-  </data>
-  <data name="Editor_DeleteTemplate" xml:space="preserve">
-    <value>Şablonu sil</value>
-  </data>
-  <data name="Editor_SelectTemplate" xml:space="preserve">
-    <value>Soldan bir şablon seçin ya da yeni şablon ekleyin.</value>
-  </data>
-  <data name="Editor_EditModule" xml:space="preserve">
-    <value>Modülü düzenle</value>
-  </data>
-  <data name="Editor_RemoveFromTemplate" xml:space="preserve">
-    <value>Şablondan çıkar</value>
-  </data>
-  <data name="Editor_ModuleUsage" xml:space="preserve">
-    <value>{0} · {1} şablonda kullanılıyor; değişiklik hepsine yansır.</value>
-  </data>
-  <data name="Editor_SubFolderCount" xml:space="preserve">
-    <value>{0} alt klasör</value>
-  </data>
-  <data name="Editor_NoMoreModules" xml:space="preserve">
-    <value>Eklenecek başka modül yok</value>
-  </data>
-  <data name="Editor_CreateModule" xml:space="preserve">
-    <value>Yeni modül oluştur…</value>
-  </data>
-  <data name="Editor_SubFoldersOptional" xml:space="preserve">
-    <value>Alt klasörler (isteğe bağlı)</value>
-  </data>
-  <data name="ModuleDialog_NewTitle" xml:space="preserve">
-    <value>Yeni modül</value>
-  </data>
-  <data name="ModuleDialog_EditTitle" xml:space="preserve">
-    <value>Modülü düzenle</value>
-  </data>
-  <data name="ModuleDialog_FolderPreview" xml:space="preserve">
-    <value>Stokta açılacak: {0}</value>
-  </data>
   <data name="ModuleDialog_Apply" xml:space="preserve">
     <value>Tamam</value>
-  </data>
-  <data name="ModuleDialog_Hint" xml:space="preserve">
-    <value>Değişiklik bu modülü kullanan tüm şablonlara yansır; var olan stok klasörlerine dokunulmaz.</value>
   </data>
   <data name="Detail_Loading" xml:space="preserve">
     <value>Hesaplanıyor…</value>
@@ -294,9 +153,6 @@
   <data name="Header_FolderHint" xml:space="preserve">
     <value>Klasörü Gezgin'de açar</value>
   </data>
-  <data name="Template_None" xml:space="preserve">
-    <value>Şablonsuz</value>
-  </data>
   <data name="Home_Button" xml:space="preserve">
     <value>Ana sayfa</value>
   </data>
@@ -309,9 +165,6 @@
   <data name="Home_TabRecords" xml:space="preserve">
     <value>Kayıtlar</value>
   </data>
-  <data name="Home_JournalSample" xml:space="preserve">
-    <value>Örnek görünüm · zaman çizelgesi stok sayfasıyla birlikte tasarlanacak</value>
-  </data>
   <data name="Home_NoEvents" xml:space="preserve">
     <value>Bu aralıkta olay yok.</value>
   </data>
@@ -320,9 +173,6 @@
   </data>
   <data name="Day_Yesterday" xml:space="preserve">
     <value>Dün</value>
-  </data>
-  <data name="Home_Tasks" xml:space="preserve">
-    <value>İşlerim</value>
   </data>
   <data name="Home_TasksOpen" xml:space="preserve">
     <value>{0} açık</value>
@@ -344,9 +194,6 @@
   </data>
   <data name="Home_NoTasks" xml:space="preserve">
     <value>Bu aralıkta açık iş yok.</value>
-  </data>
-  <data name="Home_NoRecent" xml:space="preserve">
-    <value>Henüz bir şey açılmadı.</value>
   </data>
   <data name="Records_ViewProjects" xml:space="preserve">
     <value>Projeler</value>
@@ -377,9 +224,6 @@
   </data>
   <data name="Records_Totals" xml:space="preserve">
     <value>{0} proje · {1} stok</value>
-  </data>
-  <data name="Records_TotalsSize" xml:space="preserve">
-    <value>{0} dosya · {1}</value>
   </data>
   <data name="Records_General" xml:space="preserve">
     <value>Genel</value>
@@ -453,9 +297,6 @@
   <data name="Stock_Timeline" xml:space="preserve">
     <value>Zaman çizelgesi</value>
   </data>
-  <data name="Stock_TabVerification" xml:space="preserve">
-    <value>Doğrulamalar</value>
-  </data>
   <data name="Stock_NoEvents" xml:space="preserve">
     <value>Bu aralıkta kayıt yok.</value>
   </data>
@@ -468,33 +309,11 @@
   <data name="Stock_Serials" xml:space="preserve">
     <value>Seri no</value>
   </data>
-  <data name="Stock_VerificationTitle" xml:space="preserve">
-    <value>Doğrulama listesi henüz yok</value>
-  </data>
-  <data name="Stock_VerificationHint" xml:space="preserve">
-    <value>İşler ve maddeler 03_Testler\&lt;stok&gt;_Test_Gereksinimleri.md dosyasından okunacak (iş · DM no · yöntem · altyapı · durum · hazırlık). Bu bölüm sıradaki adımda bağlanacak.</value>
-  </data>
-  <data name="Stock_NoCover" xml:space="preserve">
-    <value>Fotoğraf yok.
-01_Ortak\Fotograflar klasörüne koyun; adında "kapak" geçen kapak olur.</value>
-  </data>
   <data name="Card_Stocks" xml:space="preserve">
     <value>{0} stok</value>
   </data>
-  <data name="Card_NoProjects" xml:space="preserve">
-    <value>Henüz proje yok. "Yeni proje" ile başlayın.</value>
-  </data>
-  <data name="Detail_Redesign" xml:space="preserve">
-    <value>Bu sayfa yeniden tasarlanıyor.</value>
-  </data>
   <data name="Detail_General" xml:space="preserve">
     <value>Proje geneli: {0} dosya</value>
-  </data>
-  <data name="Detail_StockSubtitle" xml:space="preserve">
-    <value>Stok · {0} · {1}</value>
-  </data>
-  <data name="Detail_StockSubtitleNoTemplate" xml:space="preserve">
-    <value>Stok · {0}</value>
   </data>
   <data name="Detail_RowHint" xml:space="preserve">
     <value>Satıra çift tıklayınca klasör açılır. Şablonda olup diskte olmayan klasörler eksik görünür.</value>
@@ -517,9 +336,6 @@
   <data name="Col_Stock" xml:space="preserve">
     <value>Stok</value>
   </data>
-  <data name="Col_Template" xml:space="preserve">
-    <value>Şablon</value>
-  </data>
   <data name="Col_Files" xml:space="preserve">
     <value>Dosya</value>
   </data>
@@ -528,12 +344,6 @@
   </data>
   <data name="Col_LastChange" xml:space="preserve">
     <value>Son değişiklik</value>
-  </data>
-  <data name="Col_Folder" xml:space="preserve">
-    <value>Klasör</value>
-  </data>
-  <data name="Col_LastFile" xml:space="preserve">
-    <value>Son değişen dosya</value>
   </data>
   <data name="Row_Empty" xml:space="preserve">
     <value>boş</value>
@@ -622,35 +432,14 @@
   <data name="Gesture_Refresh" xml:space="preserve">
     <value>F5</value>
   </data>
-  <data name="Tab_General" xml:space="preserve">
-    <value>Genel</value>
-  </data>
   <data name="Tab_Tests" xml:space="preserve">
     <value>Testler · {0}</value>
   </data>
   <data name="Tab_Qualification" xml:space="preserve">
     <value>Kalifikasyon · {0}</value>
   </data>
-  <data name="Tab_Folders" xml:space="preserve">
-    <value>Klasörler</value>
-  </data>
-  <data name="General_Attention" xml:space="preserve">
-    <value>Dikkat</value>
-  </data>
-  <data name="General_NoAttention" xml:space="preserve">
-    <value>Dikkat edilecek bir şey yok.</value>
-  </data>
-  <data name="General_Latest" xml:space="preserve">
-    <value>Seri numaraları</value>
-  </data>
   <data name="General_Timeline" xml:space="preserve">
     <value>Günlük</value>
-  </data>
-  <data name="General_NoRuns" xml:space="preserve">
-    <value>Henüz test koşusu yok. Koşular 03_Test_Sonuclari\&lt;SİSTEM&gt;\SN01_T1 gibi klasörlerden okunur.</value>
-  </data>
-  <data name="Folders_Hint" xml:space="preserve">
-    <value>Çift tık: klasörü aç. Alt çizgiyle başlayan klasörler sayılara girmez.</value>
   </data>
   <data name="Col_Serial" xml:space="preserve">
     <value>SN</value>
@@ -799,9 +588,6 @@
   <data name="Inv_Person" xml:space="preserve">
     <value>Kişi</value>
   </data>
-  <data name="Inv_Facts" xml:space="preserve">
-    <value>Bilgiler</value>
-  </data>
   <data name="Inv_History" xml:space="preserve">
     <value>Geçmiş</value>
   </data>
@@ -826,14 +612,8 @@
   <data name="Inv_FilesWithRevision" xml:space="preserve">
     <value>{0} · Rev {1}</value>
   </data>
-  <data name="Inv_NoteTitle" xml:space="preserve">
-    <value>Not</value>
-  </data>
   <data name="Inv_NoteEmpty" xml:space="preserve">
     <value>Not henüz boş.</value>
-  </data>
-  <data name="Inv_NoNote" xml:space="preserve">
-    <value>Bu kaydın notu yok.</value>
   </data>
   <data name="Inv_OpenNote" xml:space="preserve">
     <value>Notu aç</value>
@@ -843,9 +623,6 @@
   </data>
   <data name="Inv_NoteFailed" xml:space="preserve">
     <value>Not oluşturulamadı.</value>
-  </data>
-  <data name="StockInv_Section" xml:space="preserve">
-    <value>Jig ve kablo</value>
   </data>
   <data name="StockInv_Attention" xml:space="preserve">
     <value>{0} dikkat</value>
@@ -1054,9 +831,6 @@
   <data name="Tone_Failed" xml:space="preserve">
     <value>Kırmızı (başarısız)</value>
   </data>
-  <data name="Stock_NoNote" xml:space="preserve">
-    <value>Bu stokun notu yok. Not oluştur ile stok klasörüne &lt;stok no&gt;.md açılır; Obsidian&apos;da yazarsın, burada ilk satırları görünür.</value>
-  </data>
   <data name="Stock_Photos" xml:space="preserve">
     <value>Fotoğraflar · {0}</value>
   </data>
@@ -1090,17 +864,11 @@
   <data name="QuickNote_Hint" xml:space="preserve">
     <value>Kısa not yaz, Enter ile ekle. Tarih ve kişi kendiliğinden yazılır.</value>
   </data>
-  <data name="QuickNote_Section" xml:space="preserve">
-    <value>Kısa notlar</value>
-  </data>
   <data name="QuickNote_DialogTitle" xml:space="preserve">
     <value>Not ekle · {0}</value>
   </data>
   <data name="QuickNote_Added" xml:space="preserve">
     <value>Not eklendi: {0}</value>
-  </data>
-  <data name="Row_Open" xml:space="preserve">
-    <value>Aç</value>
   </data>
   <data name="QuickNote_Title" xml:space="preserve">
     <value>Kısa not</value>
@@ -1198,9 +966,6 @@
   <data name="Theme_Mint" xml:space="preserve">
     <value>Nane</value>
   </data>
-  <data name="Cover_Open" xml:space="preserve">
-    <value>Fotoğrafı tam boy aç</value>
-  </data>
   <data name="Menu_Edit" xml:space="preserve">
     <value>Düzenle…</value>
   </data>
@@ -1218,9 +983,6 @@
   </data>
   <data name="Edit_Name" xml:space="preserve">
     <value>Ad</value>
-  </data>
-  <data name="Edit_Template" xml:space="preserve">
-    <value>Şablon</value>
   </data>
   <data name="Edit_SubType" xml:space="preserve">
     <value>Alt tür</value>
@@ -1312,9 +1074,6 @@
   <data name="Plan_Open" xml:space="preserve">
     <value>Planı aç</value>
   </data>
-  <data name="Button_New" xml:space="preserve">
-    <value>Yeni</value>
-  </data>
   <data name="Menu_NewStockNoProject" xml:space="preserve">
     <value>Yeni stok · önce proje seç</value>
   </data>
@@ -1369,9 +1128,6 @@
   <data name="Journal_Kind" xml:space="preserve">
     <value>İşlem</value>
   </data>
-  <data name="Journal_Date" xml:space="preserve">
-    <value>Tarih</value>
-  </data>
   <data name="Journal_Heading" xml:space="preserve">
     <value>Başlık</value>
   </data>
@@ -1386,9 +1142,6 @@
   </data>
   <data name="Journal_TagsHint" xml:space="preserve">
     <value># altyapı, araç ya da serbest etiket; @ kişi. Yazınca öneri açılır.</value>
-  </data>
-  <data name="Journal_Related" xml:space="preserve">
-    <value>İlgili (seçilenler notta bağlantı olur)</value>
   </data>
   <data name="Journal_NoTitle" xml:space="preserve">
     <value>Başlık yazılmadı; olay eklenmedi.</value>
@@ -1407,9 +1160,6 @@
   </data>
   <data name="Event_Repair" xml:space="preserve">
     <value>Onarım</value>
-  </data>
-  <data name="Journal_RelatedShort" xml:space="preserve">
-    <value>İlgili</value>
   </data>
   <data name="Journal_Target" xml:space="preserve">
     <value>{0} günlüğüne</value>
@@ -1432,9 +1182,6 @@
   <data name="Journal_Deleted" xml:space="preserve">
     <value>{0} günlükten silindi.</value>
   </data>
-  <data name="StockInv_TileHint" xml:space="preserve">
-    <value>Tıkla: sekmesine git</value>
-  </data>
   <data name="Serial_Prototype" xml:space="preserve">
     <value>Prototip</value>
   </data>
@@ -1446,9 +1193,6 @@
   </data>
   <data name="Serial_Last" xml:space="preserve">
     <value>son {0}</value>
-  </data>
-  <data name="Serial_OpenHint" xml:space="preserve">
-    <value>Tıkla: bu turun notunu aç</value>
   </data>
   <data name="Field_Yes" xml:space="preserve">
     <value>Evet</value>
@@ -1654,9 +1398,6 @@
   <data name="Note_KindPerson" xml:space="preserve">
     <value>Kişi</value>
   </data>
-  <data name="Note_KindNote" xml:space="preserve">
-    <value>Not</value>
-  </data>
   <data name="Note_ImageCopied" xml:space="preserve">
     <value>Resim not klasörüne kopyalandı: {0}</value>
   </data>
@@ -1774,26 +1515,8 @@
   <data name="Filter_RunCountOf" xml:space="preserve">
     <value>{0} koşudan {1}</value>
   </data>
-  <data name="Filter_Result" xml:space="preserve">
-    <value>Sonuç</value>
-  </data>
-  <data name="Filter_System" xml:space="preserve">
-    <value>Sistem</value>
-  </data>
-  <data name="Filter_Clear" xml:space="preserve">
-    <value>Süzgeci temizle</value>
-  </data>
-  <data name="Filter_RunSearch" xml:space="preserve">
-    <value>SN, sistem, kişi, plan, not…</value>
-  </data>
-  <data name="Filter_StockSearch" xml:space="preserve">
-    <value>Numara, ad, şablon…</value>
-  </data>
   <data name="LastAction_Format" xml:space="preserve">
     <value>{0} · {1}</value>
-  </data>
-  <data name="LastAction_Hint" xml:space="preserve">
-    <value>Son yapılan iş</value>
   </data>
   <data name="Note_SavedAction" xml:space="preserve">
     <value>{0} kaydedildi</value>
@@ -1870,9 +1593,6 @@
   <data name="Placeholder_Number" xml:space="preserve">
     <value>sayı</value>
   </data>
-  <data name="Placeholder_NumberUnit" xml:space="preserve">
-    <value>sayı ({0})</value>
-  </data>
   <data name="Placeholder_Text" xml:space="preserve">
     <value>yaz…</value>
   </data>
@@ -1909,12 +1629,6 @@
   <data name="Types_PeopleHint" xml:space="preserve">
     <value>Ad soyad tek alanda yazılır; kayıtlara bu ad düşer. Roller yukarıdaki Alt türler, Ekip gibi sütunlar Alanlar tablosundan gelir (liste alanı açılır liste olur). Talep eden, yapan, olay kişisi kutularında # ile önerilir; Ayrıldı işaretli kişi önerilmez, eski kayıtlarda adı kalır.</value>
   </data>
-  <data name="Types_Roles" xml:space="preserve">
-    <value>Roller</value>
-  </data>
-  <data name="Types_RolesHint" xml:space="preserve">
-    <value>Virgülle ayrılır: Mühendis, Teknisyen</value>
-  </data>
   <data name="Placeholder_NameEquipment" xml:space="preserve">
     <value>TST GRÇ XXXX</value>
   </data>
@@ -1941,15 +1655,6 @@
   </data>
   <data name="Types_PersonLeft" xml:space="preserve">
     <value>Ayrıldı</value>
-  </data>
-  <data name="Task_Placeholder" xml:space="preserve">
-    <value>Yapılacak iş yaz…</value>
-  </data>
-  <data name="Task_DuePlaceholder" xml:space="preserve">
-    <value>Son tarih</value>
-  </data>
-  <data name="Task_Add" xml:space="preserve">
-    <value>Ekle</value>
   </data>
   <data name="Task_FilterOpen" xml:space="preserve">
     <value>Açık</value>
@@ -1984,20 +1689,11 @@
   <data name="Task_Hint" xml:space="preserve">
     <value>Kutuyu işaretleyince iş biter (notta - [x] ve ✅ tarih); Bitenler&apos;de kutuyu kaldırınca yeniden açılır. Satıra tıklayınca not açılır.</value>
   </data>
-  <data name="Task_InputHint" xml:space="preserve">
-    <value>@ ile kişi ya da numara bağlanır, # ile etiket eklenir. Son tarih: gg.aa.yyyy</value>
-  </data>
   <data name="Inv_PropertiesEmpty" xml:space="preserve">
     <value>Henüz doldurulmadı. Sağ üstteki ⋯ menüsünden Düzenle ile doldurulur.</value>
   </data>
   <data name="Home_Recent" xml:space="preserve">
     <value>Son açılanlar</value>
-  </data>
-  <data name="Home_Late" xml:space="preserve">
-    <value>Geciken işler</value>
-  </data>
-  <data name="Home_Mine" xml:space="preserve">
-    <value>Bana ait işler</value>
   </data>
   <data name="Home_TaskHint" xml:space="preserve">
     <value>Tıklayınca işin geldiği stok ya da kayıt açılır</value>
@@ -2016,12 +1712,6 @@
   </data>
   <data name="Home_Projects" xml:space="preserve">
     <value>Projeler</value>
-  </data>
-  <data name="Home_All" xml:space="preserve">
-    <value>Genel</value>
-  </data>
-  <data name="Home_Me" xml:space="preserve">
-    <value>Ben</value>
   </data>
   <data name="Home_MyOpen" xml:space="preserve">
     <value>Açık işim</value>
@@ -2048,123 +1738,17 @@ Ayrıntı: {1}</value>
   <data name="Error_UnexpectedTitle" xml:space="preserve">
     <value>Pusula · hata</value>
   </data>
-  <data name="Verify_GroupFunctional" xml:space="preserve">
-    <value>İşlevsel</value>
-  </data>
-  <data name="Verify_GroupFeature" xml:space="preserve">
-    <value>Özellik</value>
-  </data>
-  <data name="Verify_GroupEmc" xml:space="preserve">
-    <value>ÇK</value>
-  </data>
-  <data name="Verify_GroupOther" xml:space="preserve">
-    <value>Diğer</value>
-  </data>
-  <data name="Verify_StatusPending" xml:space="preserve">
-    <value>Bekliyor</value>
-  </data>
   <data name="Verify_StatusPassed" xml:space="preserve">
     <value>Geçti</value>
   </data>
   <data name="Verify_StatusFailed" xml:space="preserve">
     <value>Kaldı</value>
   </data>
-  <data name="Verify_Passed" xml:space="preserve">
-    <value>{0} geçti</value>
-  </data>
-  <data name="Verify_Summary" xml:space="preserve">
-    <value>Doğrulama {0}/{1}</value>
-  </data>
-  <data name="Verify_Add" xml:space="preserve">
-    <value>Madde</value>
-  </data>
-  <data name="Verify_DialogTitle" xml:space="preserve">
-    <value>Doğrulama maddesi ekle</value>
-  </data>
-  <data name="Verify_FieldText" xml:space="preserve">
-    <value>Doğrulama maddesi</value>
-  </data>
-  <data name="Verify_FieldGroup" xml:space="preserve">
-    <value>Grup</value>
-  </data>
-  <data name="Verify_FieldSubGroup" xml:space="preserve">
-    <value>Alt grup</value>
-  </data>
-  <data name="Verify_FieldFacility" xml:space="preserve">
-    <value>Altyapı</value>
-  </data>
-  <data name="Verify_FieldTgNo" xml:space="preserve">
-    <value>TG no</value>
-  </data>
-  <data name="Verify_FieldStatus" xml:space="preserve">
-    <value>Durum</value>
-  </data>
-  <data name="Verify_ColumnNo" xml:space="preserve">
-    <value>#</value>
-  </data>
-  <data name="Verify_PlaceholderText" xml:space="preserve">
-    <value>örn. Kazanç ≥ 5 dBi @ 2,4 GHz</value>
-  </data>
-  <data name="Verify_PlaceholderSubGroup" xml:space="preserve">
-    <value>örn. Anten örüntü (isteğe bağlı)</value>
-  </data>
-  <data name="Verify_PlaceholderFacility" xml:space="preserve">
-    <value>Listeden seçin ya da yeni ad yazın (isteğe bağlı)</value>
-  </data>
-  <data name="Verify_PlaceholderTgNo" xml:space="preserve">
-    <value>örn. TG-1 ya da madde no yoksa doküman no (AB-7000-0002_TAS_01)</value>
-  </data>
-  <data name="Verify_FacilityHint" xml:space="preserve">
-    <value>Yeni yazılan altyapı ortak listeye (_TAKIP\Altyapilar.md) eklenir; tüm projelerde görünür.</value>
-  </data>
-  <data name="Verify_KeepOpen" xml:space="preserve">
-    <value>Ekledikten sonra pencere açık kalsın (sıradaki maddeyi hemen girmek için; grup ve altyapı korunur)</value>
-  </data>
-  <data name="Verify_TextRequired" xml:space="preserve">
-    <value>Doğrulama maddesini yazın.</value>
-  </data>
   <data name="Verify_WriteFailed" xml:space="preserve">
     <value>Dosyaya yazılamadı: {0}</value>
   </data>
-  <data name="Verify_Added" xml:space="preserve">
-    <value>Madde {0} eklendi: {1}</value>
-  </data>
-  <data name="Verify_Empty" xml:space="preserve">
-    <value>Henüz doğrulama maddesi yok. &quot;+ Madde&quot; ile ekleyin; maddeler 03_Testler\&lt;stok&gt;_Test_Gereksinimleri.md tablosuna yazılır.</value>
-  </data>
-  <data name="Verify_FileTemplate" xml:space="preserve">
-    <value>---
-tur: test-gereksinimleri
-stok: {0}
----
-
-# {0} Test Gereksinimleri
-
-## Gereksinimler
-
-| # | TG no | Kaynak | Başlık | Kısa not | Gereksinim | Grup | Alt grup | Tür | Bağlı | Yöntem | Altyapı | Tip | Standart | Standart yöntemi | Prosedür | Durum | Elle durum |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-
-## Plan
-
-## Rapor
-</value>
-  </data>
-  <data name="Verify_FacilityTemplate" xml:space="preserve">
-    <value># Altyapılar
-
-Test altyapıları; tüm projelerde ortak. Her satıra bir altyapı.
-
-</value>
-  </data>
   <data name="Verify_None" xml:space="preserve">
     <value>—</value>
-  </data>
-  <data name="Verify_NewSubGroup" xml:space="preserve">
-    <value>+ Yeni alt grup…</value>
-  </data>
-  <data name="Verify_NewFacility" xml:space="preserve">
-    <value>+ Yeni altyapı…</value>
   </data>
   <data name="Verify_StatusInProgress" xml:space="preserve">
     <value>Yapılıyor</value>
@@ -2175,69 +1759,8 @@ Test altyapıları; tüm projelerde ortak. Her satıra bir altyapı.
   <data name="Verify_StatusNotApplicable" xml:space="preserve">
     <value>Kapsam dışı</value>
   </data>
-  <data name="Verify_EditTitle" xml:space="preserve">
-    <value>Maddeyi düzenle</value>
-  </data>
-  <data name="Verify_Save" xml:space="preserve">
-    <value>Kaydet</value>
-  </data>
-  <data name="Verify_Edit" xml:space="preserve">
-    <value>Düzenle</value>
-  </data>
-  <data name="Verify_Delete" xml:space="preserve">
-    <value>Sil</value>
-  </data>
-  <data name="Verify_DeleteTitle" xml:space="preserve">
-    <value>Madde silinsin mi?</value>
-  </data>
-  <data name="Verify_DeleteText" xml:space="preserve">
-    <value>{0}. {1}
-Satır md tablosundan kaldırılır; diğer maddelerin numaraları değişmez.</value>
-  </data>
-  <data name="Verify_Deleted" xml:space="preserve">
-    <value>Madde {0} silindi: {1}</value>
-  </data>
-  <data name="Verify_Updated" xml:space="preserve">
-    <value>Madde {0} güncellendi: {1}</value>
-  </data>
-  <data name="Verify_StatusSet" xml:space="preserve">
-    <value>Madde {0}: {1}</value>
-  </data>
-  <data name="Verify_Missing" xml:space="preserve">
-    <value>Madde dosyada bulunamadı (dışarıda değişmiş olabilir); liste yenilendi.</value>
-  </data>
-  <data name="Verify_OpenFile" xml:space="preserve">
-    <value>Dosyayı aç</value>
-  </data>
-  <data name="Verify_OpenFileHint" xml:space="preserve">
-    <value>Test gereksinimleri dosyasını not programında açar</value>
-  </data>
-  <data name="Verify_StatusHint" xml:space="preserve">
-    <value>Durumu değiştir</value>
-  </data>
-  <data name="Verify_RowMenuHint" xml:space="preserve">
-    <value>Düzenle · Sil (çift tık: düzenle)</value>
-  </data>
   <data name="Verify_StatusPlanned" xml:space="preserve">
     <value>Planlandı</value>
-  </data>
-  <data name="Verify_FieldTpNo" xml:space="preserve">
-    <value>TP no</value>
-  </data>
-  <data name="Verify_FieldTrNo" xml:space="preserve">
-    <value>TR no</value>
-  </data>
-  <data name="Verify_FieldDocs" xml:space="preserve">
-    <value>Doküman no</value>
-  </data>
-  <data name="Verify_DocsHint" xml:space="preserve">
-    <value>Numaralar test gereksinimleri dosyasının YAML başlığına yazılır. Sonu iki büyük harfle biten (_AA) yayınlanmış, _XX ya da sonu rakamlı (_BA1) hazırlanıyor sayılır.</value>
-  </data>
-  <data name="Verify_TextLater" xml:space="preserve">
-    <value>Maddeler sonra yazılacak</value>
-  </data>
-  <data name="Verify_TextOrSubGroup" xml:space="preserve">
-    <value>TG no ya da başlıktan en az birini yazın.</value>
   </data>
   <data name="Verify_StatusPreparing" xml:space="preserve">
     <value>Hazırlık yapılıyor</value>
@@ -2260,131 +1783,11 @@ Satır md tablosundan kaldırılır; diğer maddelerin numaraları değişmez.</
   <data name="Verify_MethodDemonstration" xml:space="preserve">
     <value>Gösterim</value>
   </data>
-  <data name="Verify_MethodOther" xml:space="preserve">
-    <value>Diğer</value>
-  </data>
   <data name="Verify_KindBasic" xml:space="preserve">
     <value>Temel</value>
   </data>
   <data name="Verify_KindDerived" xml:space="preserve">
     <value>Türetilmiş</value>
-  </data>
-  <data name="Verify_GroupCount" xml:space="preserve">
-    <value>{0} madde</value>
-  </data>
-  <data name="Verify_Failed" xml:space="preserve">
-    <value>{0} kaldı</value>
-  </data>
-  <data name="Verify_PlanFacility" xml:space="preserve">
-    <value>Altyapı {0}</value>
-  </data>
-  <data name="Verify_PlanEmpty" xml:space="preserve">
-    <value>Planda henüz yok</value>
-  </data>
-  <data name="Verify_ReportEmpty" xml:space="preserve">
-    <value>Henüz sonuç yok</value>
-  </data>
-  <data name="Verify_DocNone" xml:space="preserve">
-    <value>belirtilmedi</value>
-  </data>
-  <data name="Verify_DocPublished" xml:space="preserve">
-    <value>✓ yayınlandı</value>
-  </data>
-  <data name="Verify_DocDraft" xml:space="preserve">
-    <value>hazırlanıyor</value>
-  </data>
-  <data name="Verify_DocRequirement" xml:space="preserve">
-    <value>Test gereksinimi</value>
-  </data>
-  <data name="Verify_DocDesigner" xml:space="preserve">
-    <value>Tasarımcı dokümanı</value>
-  </data>
-  <data name="Verify_DocPlan" xml:space="preserve">
-    <value>Test planı</value>
-  </data>
-  <data name="Verify_DocReport" xml:space="preserve">
-    <value>Test raporu</value>
-  </data>
-  <data name="Verify_DocRequirementHint" xml:space="preserve">
-    <value>örn. AB-7000-0002_TG_AA (DOORS&apos;ta yayınlanan)</value>
-  </data>
-  <data name="Verify_DocDesignerHint" xml:space="preserve">
-    <value>örn. AB-7000-0002_TAS_01 (yayınlanmamış Word)</value>
-  </data>
-  <data name="Verify_DocPlanHint" xml:space="preserve">
-    <value>örn. AB-7000-0002_TP_AA</value>
-  </data>
-  <data name="Verify_DocReportHint" xml:space="preserve">
-    <value>örn. AB-7000-0002_TR_XX</value>
-  </data>
-  <data name="Verify_DocsSaved" xml:space="preserve">
-    <value>Doküman numaraları kaydedildi</value>
-  </data>
-  <data name="Verify_Documents" xml:space="preserve">
-    <value>Dokümanlar</value>
-  </data>
-  <data name="Verify_Children" xml:space="preserve">
-    <value>bağlı türetilmiş: {0}</value>
-  </data>
-  <data name="Verify_ColRequirement" xml:space="preserve">
-    <value>Gereksinim</value>
-  </data>
-  <data name="Verify_ColKind" xml:space="preserve">
-    <value>Tür</value>
-  </data>
-  <data name="Verify_ColMethod" xml:space="preserve">
-    <value>Yöntem</value>
-  </data>
-  <data name="Verify_ColPlan" xml:space="preserve">
-    <value>Test planı</value>
-  </data>
-  <data name="Verify_ColReport" xml:space="preserve">
-    <value>Test raporu</value>
-  </data>
-  <data name="Verify_FieldTitle" xml:space="preserve">
-    <value>Başlık</value>
-  </data>
-  <data name="Verify_FieldDescription" xml:space="preserve">
-    <value>Kısa not</value>
-  </data>
-  <data name="Verify_FieldRequirement" xml:space="preserve">
-    <value>Açıklama</value>
-  </data>
-  <data name="Verify_FieldSource" xml:space="preserve">
-    <value>Kaynak doküman</value>
-  </data>
-  <data name="Verify_FieldKind" xml:space="preserve">
-    <value>Tür</value>
-  </data>
-  <data name="Verify_FieldParent" xml:space="preserve">
-    <value>Bağlı temel madde</value>
-  </data>
-  <data name="Verify_FieldMethod" xml:space="preserve">
-    <value>Yöntem</value>
-  </data>
-  <data name="Verify_FieldPlanReport" xml:space="preserve">
-    <value>Plan / rapor maddesi</value>
-  </data>
-  <data name="Verify_PlaceholderTitle" xml:space="preserve">
-    <value>örn. Yanca hüzme genişliği</value>
-  </data>
-  <data name="Verify_PlaceholderDescription" xml:space="preserve">
-    <value>örn. Azimutta −3 dB genişliği 60° ± 5°</value>
-  </data>
-  <data name="Verify_PlaceholderRequirement" xml:space="preserve">
-    <value>Gereksinimin kendisi: ilk satırı tabloda başlığın altında, tamamı satır açılınca görünür</value>
-  </data>
-  <data name="Verify_PlaceholderSource" xml:space="preserve">
-    <value>TG no yoksa doküman, örn. AB-7000-0002_TAS_01</value>
-  </data>
-  <data name="Verify_PlaceholderTp" xml:space="preserve">
-    <value>örn. TP-5.1</value>
-  </data>
-  <data name="Verify_PlaceholderTr" xml:space="preserve">
-    <value>örn. TR-5.1</value>
-  </data>
-  <data name="Verify_ColumnGripHint" xml:space="preserve">
-    <value>Sürükleyerek genişliği değiştirin; çift tık: varsayılan genişlik</value>
   </data>
   <data name="Event_Preparation" xml:space="preserve">
     <value>Hazırlık</value>
@@ -2428,35 +1831,11 @@ Zaman çizelgesinde sonradan eklenen işlem türleri; tüm projelerde ortak. Her
   <data name="Timeline_FilterImportant" xml:space="preserve">
     <value>Önemli</value>
   </data>
-  <data name="Journal_Record" xml:space="preserve">
-    <value>Kayıt türü</value>
-  </data>
-  <data name="Journal_Done" xml:space="preserve">
-    <value>Olan bir olay</value>
-  </data>
-  <data name="Journal_PlannedChoice" xml:space="preserve">
-    <value>Yapılacak iş</value>
-  </data>
   <data name="Journal_DateTime" xml:space="preserve">
     <value>Tarih · saat</value>
   </data>
   <data name="Journal_DateTimeHint" xml:space="preserve">
     <value>Elle yazılır; açılışta şu anki tarih ve saat gelir. Saat boşsa gün boyu.</value>
-  </data>
-  <data name="Journal_PlannedHint" xml:space="preserve">
-    <value>Ana notun Yapılacaklar bölümüne iş olarak yazılır; tarih son tarih olur.</value>
-  </data>
-  <data name="Journal_NewKind" xml:space="preserve">
-    <value>Yeni işlem</value>
-  </data>
-  <data name="Journal_NewKindName" xml:space="preserve">
-    <value>İşlem adı, örn. Kalibrasyon</value>
-  </data>
-  <data name="Journal_NewKindAdd" xml:space="preserve">
-    <value>Ekle</value>
-  </data>
-  <data name="Journal_NewKindHint" xml:space="preserve">
-    <value>İkon ve renk seçin; yeni işlem tüm projelerde ortak listeye (_TAKIP\Islemler.md) eklenir.</value>
   </data>
   <data name="Task_AlsoJournal" xml:space="preserve">
     <value>Zaman çizelgesine de yazılsın (şu anki tarih ve saatle)</value>
@@ -2469,9 +1848,6 @@ Zaman çizelgesinde sonradan eklenen işlem türleri; tüm projelerde ortak. Her
   </data>
   <data name="Timeline_OpenNote" xml:space="preserve">
     <value>Notta aç: kaydın yazıldığı not açılır, ayrıntıyı altına yazabilirsiniz</value>
-  </data>
-  <data name="Verify_OpenInFile" xml:space="preserve">
-    <value>Dosyada aç</value>
   </data>
   <data name="StatusBar_NoRoot" xml:space="preserve">
     <value>Kök klasör seçilmedi</value>
@@ -2542,15 +1918,6 @@ Zaman çizelgesinde sonradan eklenen işlem türleri; tüm projelerde ortak. Her
   <data name="Task_DueNone" xml:space="preserve">
     <value>Yok</value>
   </data>
-  <data name="Task_FieldItem" xml:space="preserve">
-    <value>İlgili madde</value>
-  </data>
-  <data name="Task_ItemHint" xml:space="preserve">
-    <value>İsteğe bağlı; seçilirse kartta bağ görünür.</value>
-  </data>
-  <data name="Task_NoItem" xml:space="preserve">
-    <value>— Yok</value>
-  </data>
   <data name="Timeline_AddTask" xml:space="preserve">
     <value>İş</value>
   </data>
@@ -2560,62 +1927,14 @@ Zaman çizelgesinde sonradan eklenen işlem türleri; tüm projelerde ortak. Her
   <data name="Event_Measurement" xml:space="preserve">
     <value>Ölçüm</value>
   </data>
-  <data name="Journal_Item" xml:space="preserve">
-    <value>Madde</value>
-  </data>
-  <data name="Journal_ItemNone" xml:space="preserve">
-    <value>— Yok (bilgi amaçlı)</value>
-  </data>
-  <data name="Journal_ItemNew" xml:space="preserve">
-    <value>+ Yeni ek madde…</value>
-  </data>
-  <data name="Journal_ItemHint" xml:space="preserve">
-    <value>İsteğe bağlı. Seçilirse kayıt doğrulama satırında deneme olarak görünür.</value>
-  </data>
   <data name="Journal_Result" xml:space="preserve">
     <value>Sonuç</value>
   </data>
   <data name="Journal_ResultInfo" xml:space="preserve">
     <value>Bilgi</value>
   </data>
-  <data name="Journal_ResultChange" xml:space="preserve">
-    <value>Maddenin durumu: {0} → {1}</value>
-  </data>
   <data name="Journal_ResultNoItem" xml:space="preserve">
     <value>Karakterizasyon / keşif ölçümü; hiçbir maddenin durumunu değiştirmez.</value>
-  </data>
-  <data name="Journal_ResultHint" xml:space="preserve">
-    <value>Elle seçilir; seçilmeden Ekle açılmaz. Maddenin durumu son sonuçtan gelir.</value>
-  </data>
-  <data name="Journal_NewItemCaption" xml:space="preserve">
-    <value>YENİ EK MADDE · {0}</value>
-  </data>
-  <data name="Journal_NewItemText" xml:space="preserve">
-    <value>Madde</value>
-  </data>
-  <data name="Journal_NewItemSource" xml:space="preserve">
-    <value>Kaynak</value>
-  </data>
-  <data name="Journal_NewItemSourceHint" xml:space="preserve">
-    <value>Doküman §, ya da @kişi sözlü</value>
-  </data>
-  <data name="Journal_NewItemPlaceholder" xml:space="preserve">
-    <value>Örn. Ön-arka oranı ≥ 20 dB</value>
-  </data>
-  <data name="Verify_AddAttempt" xml:space="preserve">
-    <value>+ Deneme</value>
-  </data>
-  <data name="Verify_AddAttemptHint" xml:space="preserve">
-    <value>Bu madde için ölçüm kaydı ekle (zaman çizelgesine yazılır)</value>
-  </data>
-  <data name="Verify_Attempts" xml:space="preserve">
-    <value>Denemeler</value>
-  </data>
-  <data name="Verify_NoAttempts" xml:space="preserve">
-    <value>Henüz deneme yok.</value>
-  </data>
-  <data name="Verify_AttemptCount" xml:space="preserve">
-    <value>{0} deneme</value>
   </data>
   <data name="Timeline_Edit" xml:space="preserve">
     <value>Düzenle</value>
@@ -2674,9 +1993,6 @@ Zaman çizelgesinde sonradan eklenen işlem türleri; tüm projelerde ortak. Her
   <data name="Timeline_Decisions" xml:space="preserve">
     <value>KARARLAR</value>
   </data>
-  <data name="Timeline_HasDecisions" xml:space="preserve">
-    <value>Kararlar</value>
-  </data>
   <data name="Setting_Email" xml:space="preserve">
     <value>Outlook</value>
   </data>
@@ -2685,12 +2001,6 @@ Zaman çizelgesinde sonradan eklenen işlem türleri; tüm projelerde ortak. Her
   </data>
   <data name="Journal_DecidedByHint" xml:space="preserve">
     <value>Kimin onayıyla alındı; birden çok kişi olabilir.</value>
-  </data>
-  <data name="Journal_DecisionItemHint" xml:space="preserve">
-    <value>İsteğe bağlı; seçilirse karar doğrulama satırında da görünür.</value>
-  </data>
-  <data name="Journal_DecisionItem" xml:space="preserve">
-    <value>İlgili madde</value>
   </data>
   <data name="Event_Request" xml:space="preserve">
     <value>Talep</value>
@@ -2845,12 +2155,6 @@ Zaman çizelgesinde sonradan eklenen işlem türleri; tüm projelerde ortak. Her
   <data name="Issue_UnitHint" xml:space="preserve">
     <value>İsteğe bağlı; hangi birimde görüldü (seri no).</value>
   </data>
-  <data name="Issue_Item" xml:space="preserve">
-    <value>İlgili madde</value>
-  </data>
-  <data name="Issue_ItemHint" xml:space="preserve">
-    <value>İsteğe bağlı.</value>
-  </data>
   <data name="Issue_Status" xml:space="preserve">
     <value>Durum</value>
   </data>
@@ -2904,9 +2208,6 @@ Zaman çizelgesinde sonradan eklenen işlem türleri; tüm projelerde ortak. Her
   </data>
   <data name="Photo_Label" xml:space="preserve">
     <value>Etiket</value>
-  </data>
-  <data name="Photo_Folder" xml:space="preserve">
-    <value>Klasör</value>
   </data>
   <data name="Task_Stock" xml:space="preserve">
     <value>Stok</value>
@@ -2998,280 +2299,14 @@ Zaman çizelgesinde sonradan eklenen işlem türleri; tüm projelerde ortak. Her
   <data name="Inv_UsePlacePlaceholder" xml:space="preserve">
     <value>Boş bırakılırsa Genel · proje ya da stok için yazın</value>
   </data>
-  <data name="Verify_FilterStatus" xml:space="preserve">
-    <value>Durum</value>
-  </data>
-  <data name="Verify_SortBy" xml:space="preserve">
-    <value>Sırala</value>
-  </data>
-  <data name="Verify_SortNumber" xml:space="preserve">
-    <value>Sıra no</value>
-  </data>
-  <data name="Verify_SortTg" xml:space="preserve">
-    <value>TG no</value>
-  </data>
-  <data name="Verify_SortStatus" xml:space="preserve">
-    <value>Durum</value>
-  </data>
-  <data name="Verify_SortTitle" xml:space="preserve">
-    <value>Başlık</value>
-  </data>
-  <data name="Verify_FilterStatusCount" xml:space="preserve">
-    <value>{0} durum</value>
-  </data>
-  <data name="Verify_Shown" xml:space="preserve">
-    <value>{0} / {1} madde</value>
-  </data>
   <data name="Verify_FilterClear" xml:space="preserve">
     <value>Temizle</value>
-  </data>
-  <data name="Verify_PlanTitle" xml:space="preserve">
-    <value>Test planı · {0}</value>
-  </data>
-  <data name="Verify_PlanNo" xml:space="preserve">
-    <value>TP no</value>
-  </data>
-  <data name="Verify_PlanDescription" xml:space="preserve">
-    <value>Açıklama</value>
-  </data>
-  <data name="Verify_PlanNote" xml:space="preserve">
-    <value>Not</value>
-  </data>
-  <data name="Verify_PlanHint" xml:space="preserve">
-    <value>Plan kaydedilince durum Bekliyor ise Planlandı olur; daha ilerideyse değişmez. Yalnız bu maddenin satırı yazılır.</value>
-  </data>
-  <data name="Verify_PlanEditHint" xml:space="preserve">
-    <value>Test planını düzenle</value>
-  </data>
-  <data name="Verify_PlanAdd" xml:space="preserve">
-    <value>Test planı ekle</value>
-  </data>
-  <data name="Verify_PlanSaved" xml:space="preserve">
-    <value>{0}: test planı kaydedildi</value>
-  </data>
-  <data name="Verify_PlanMenu" xml:space="preserve">
-    <value>Test planı…</value>
-  </data>
-  <data name="Verify_EditItem" xml:space="preserve">
-    <value>Maddeyi düzenle</value>
-  </data>
-  <data name="Verify_PlanNone" xml:space="preserve">
-    <value>Henüz plan yok</value>
-  </data>
-  <data name="Verify_ReportNone" xml:space="preserve">
-    <value>Henüz rapor yok</value>
-  </data>
-  <data name="Verify_ReportAdd" xml:space="preserve">
-    <value>Rapor ekle</value>
-  </data>
-  <data name="Verify_ReportEditHint" xml:space="preserve">
-    <value>Test raporunu düzenle</value>
-  </data>
-  <data name="Verify_ResultOpen" xml:space="preserve">
-    <value>Aç</value>
-  </data>
-  <data name="Verify_ReportTitle" xml:space="preserve">
-    <value>Test raporu · {0}</value>
-  </data>
-  <data name="Verify_ResultNotReady" xml:space="preserve">
-    <value>Hazırlanmadı</value>
-  </data>
-  <data name="Verify_ReportSaved" xml:space="preserve">
-    <value>{0}: test raporu kaydedildi</value>
-  </data>
-  <data name="Verify_ResultPathMissing" xml:space="preserve">
-    <value>Sonucun yeri bulunamadı: {0}</value>
-  </data>
-  <data name="Verify_ReportNo" xml:space="preserve">
-    <value>TR no</value>
-  </data>
-  <data name="Verify_ReportResult" xml:space="preserve">
-    <value>Sonuç</value>
-  </data>
-  <data name="Verify_ResultPath" xml:space="preserve">
-    <value>Sonucun yeri</value>
-  </data>
-  <data name="Verify_ResultPathPlaceholder" xml:space="preserve">
-    <value>Ölçüm klasörü (ör. 03_Testler\01_Islevsel\…\SNP1_T2)</value>
-  </data>
-  <data name="Verify_ResultPathHint" xml:space="preserve">
-    <value>Stok klasörünün içindeyse göreli yazılır. Dosya yolu da elle yazılabilir.</value>
-  </data>
-  <data name="Verify_ReportHint" xml:space="preserve">
-    <value>Sonuç Geçti ya da Kaldı ise maddenin durumu da o olur; Hazırlanmadı durumu değiştirmez. Yalnız bu maddenin satırı yazılır.</value>
-  </data>
-  <data name="Verify_ReportMenu" xml:space="preserve">
-    <value>Test raporu…</value>
   </data>
   <data name="Stock_NoCoverPattern" xml:space="preserve">
     <value>Kapak fotoğrafı yok · adı {0}_kapak.jpg olsun</value>
   </data>
   <data name="Stock_PhotosHidden" xml:space="preserve">
     <value>{0} fotoğraf daha klasörde</value>
-  </data>
-  <data name="Stock_PhotosHiddenHint" xml:space="preserve">
-    <value>Şeritte yalnız adı sayıyla başlayanlar görünür (1_on.jpg, 2_montaj.jpg …). Tıklayınca klasör açılır.</value>
-  </data>
-  <data name="Verify_Detail" xml:space="preserve">
-    <value>Ayrıntı ↗</value>
-  </data>
-  <data name="Verify_DetailHint" xml:space="preserve">
-    <value>Ayrıntı md dosyasında: ## Plan / ## Rapor altında "### madde no · başlık" başlığının altına serbest yazılır</value>
-  </data>
-  <data name="Verify_CoverageNoPlan" xml:space="preserve">
-    <value>{0} gereksinim hiçbir plan maddesine bağlı değil: {1}</value>
-  </data>
-  <data name="Verify_CoverageNoReport" xml:space="preserve">
-    <value>{0} plan maddesinin raporu yok: {1}</value>
-  </data>
-  <data name="Verify_CoverageReportNoPlan" xml:space="preserve">
-    <value>{0} rapor maddesi hiçbir plana bağlı değil: {1}</value>
-  </data>
-  <data name="Verify_NoRequirement" xml:space="preserve">
-    <value>gereksinim yok</value>
-  </data>
-  <data name="Verify_NoReport" xml:space="preserve">
-    <value>rapor yok</value>
-  </data>
-  <data name="Verify_NoPlan" xml:space="preserve">
-    <value>plan yok</value>
-  </data>
-  <data name="Verify_DetailRequirements" xml:space="preserve">
-    <value>Doğruladığı gereksinimler</value>
-  </data>
-  <data name="Verify_DetailReports" xml:space="preserve">
-    <value>Raporlar</value>
-  </data>
-  <data name="Verify_DetailText" xml:space="preserve">
-    <value>Ayrıntı (md)</value>
-  </data>
-  <data name="Verify_DetailEmpty" xml:space="preserve">
-    <value>Henüz ayrıntı yok. md dosyasında ## Plan altına "### madde no · başlık" yazıp altına kurulum, adımlar, dikkat edilecekleri yazabilirsin.</value>
-  </data>
-  <data name="Export_Button" xml:space="preserve">
-    <value>Excel&apos;e aktar</value>
-  </data>
-  <data name="Export_Hint" xml:space="preserve">
-    <value>Tabloyu Excel&apos;e yazar (DOORS&apos;a kopyala-yapıştır için); bağı eksik hücrelerde — görünür</value>
-  </data>
-  <data name="Export_PlanSuffix" xml:space="preserve">
-    <value>_Test_Plani</value>
-  </data>
-  <data name="Export_ReportSuffix" xml:space="preserve">
-    <value>_Test_Raporu</value>
-  </data>
-  <data name="Export_RequirementTexts" xml:space="preserve">
-    <value>Gereksinim metni</value>
-  </data>
-  <data name="Export_Done" xml:space="preserve">
-    <value>{0} madde Excel&apos;e aktarıldı: {1}</value>
-  </data>
-  <data name="Link_ReqCount" xml:space="preserve">
-    <value>{0} gereksinim</value>
-  </data>
-  <data name="Link_ReqNone" xml:space="preserve">
-    <value>Gereksinim yok</value>
-  </data>
-  <data name="Link_PlanCount" xml:space="preserve">
-    <value>{0} plan</value>
-  </data>
-  <data name="Link_PlanNone" xml:space="preserve">
-    <value>Plan yok</value>
-  </data>
-  <data name="Link_AddReq" xml:space="preserve">
-    <value>Gereksinim ekle</value>
-  </data>
-  <data name="Link_AddPlan" xml:space="preserve">
-    <value>Plan ekle</value>
-  </data>
-  <data name="Link_ReqEmptyHint" xml:space="preserve">
-    <value>Bu plan maddesi henüz hiçbir gereksinimi doğrulamıyor.</value>
-  </data>
-  <data name="Link_PlanEmptyHint" xml:space="preserve">
-    <value>Bu rapor maddesi henüz hiçbir plana bağlı değil.</value>
-  </data>
-  <data name="Link_Remove" xml:space="preserve">
-    <value>Bağı kaldır (madde silinmez)</value>
-  </data>
-  <data name="Link_NothingToAdd" xml:space="preserve">
-    <value>Eklenecek madde yok (hepsi bağlı ya da aramayla eşleşmiyor).</value>
-  </data>
-  <data name="Verify_TpPlaceholder" xml:space="preserve">
-    <value>örn. 4.1</value>
-  </data>
-  <data name="Verify_TrPlaceholder" xml:space="preserve">
-    <value>örn. 5.1</value>
-  </data>
-  <data name="Verify_PlanDescPlaceholder" xml:space="preserve">
-    <value>Ne doğrulanacak: örn. SATIMO hüzme ve yan lob ölçümü</value>
-  </data>
-  <data name="Verify_PlanNotePlaceholder" xml:space="preserve">
-    <value>Hazırlık / dikkat: örn. Jig JT-1000-0009, SN01; kalibrasyon kiti 3,5 mm</value>
-  </data>
-  <data name="Verify_ReportDescPlaceholder" xml:space="preserve">
-    <value>Ne ölçüldü: örn. Hüzme ölçüm sonuçları</value>
-  </data>
-  <data name="Verify_ReportNotePlaceholder" xml:space="preserve">
-    <value>Ölçülen değer / ayrıntı: örn. en düşük 31,2°; kaldıysa bildirim no</value>
-  </data>
-  <data name="Verify_PillNoResult" xml:space="preserve">
-    <value>Sonuç yok</value>
-  </data>
-  <data name="Verify_CoverageReqNoResult" xml:space="preserve">
-    <value>{0} gereksinimin sonucu girilmedi: {1}</value>
-  </data>
-  <data name="Verify_CoveragePlanNoResult" xml:space="preserve">
-    <value>{0} plan maddesinin sonucu girilmedi: {1}</value>
-  </data>
-  <data name="Verify_DetailPlans" xml:space="preserve">
-    <value>Bağlı plan maddeleri</value>
-  </data>
-  <data name="Verify_ReportDetailEmpty" xml:space="preserve">
-    <value>Henüz ayrıntı yok. md dosyasında ## Rapor altına &quot;### rapor no · başlık&quot; yazıp altına ölçüm koşullarını, değerleri, gözlemleri yazabilirsin.</value>
-  </data>
-  <data name="Verify_OpenResultFolder" xml:space="preserve">
-    <value>Sonuç klasörünü aç</value>
-  </data>
-  <data name="Verify_TypeFunctional" xml:space="preserve">
-    <value>İşlevsel</value>
-  </data>
-  <data name="Verify_TypeEnvironment" xml:space="preserve">
-    <value>ÇK</value>
-  </data>
-  <data name="Verify_TypeEmc" xml:space="preserve">
-    <value>EMC</value>
-  </data>
-  <data name="Verify_TypeOther" xml:space="preserve">
-    <value>Diğer</value>
-  </data>
-  <data name="Verify_FieldTestType" xml:space="preserve">
-    <value>Test tipi</value>
-  </data>
-  <data name="Verify_FieldStandard" xml:space="preserve">
-    <value>Standart</value>
-  </data>
-  <data name="Verify_FieldStandardMethod" xml:space="preserve">
-    <value>Yöntem</value>
-  </data>
-  <data name="Verify_FieldProcedure" xml:space="preserve">
-    <value>Prosedür</value>
-  </data>
-  <data name="Standard_Placeholder" xml:space="preserve">
-    <value>Standart seç ya da yaz</value>
-  </data>
-  <data name="Standard_MethodPlaceholder" xml:space="preserve">
-    <value>Yöntem seç ya da yaz (örn. 509.5)</value>
-  </data>
-  <data name="Standard_ProcedurePlaceholder" xml:space="preserve">
-    <value>örn. I</value>
-  </data>
-  <data name="Standard_FileHeader" xml:space="preserve">
-    <value># Test standartları
-
-Ortak liste (ÇK / EMC): &quot;## standart&quot; başlığı altında &quot;- numara · ad&quot;. Numaraları kendi standart nüshanızla doğrulayın; Pusula&apos;dan yazılan yeni yöntem buraya eklenir.</value>
-  </data>
-  <data name="Standard_Procedure" xml:space="preserve">
-    <value>Prosedür {0}</value>
   </data>
   <data name="SearchPick_Placeholder" xml:space="preserve">
     <value>Ara…</value>
@@ -3282,230 +2317,8 @@ Ortak liste (ÇK / EMC): &quot;## standart&quot; başlığı altında &quot;- nu
   <data name="SearchPick_Add" xml:space="preserve">
     <value>Ekle: {0}</value>
   </data>
-  <data name="Export_Standard" xml:space="preserve">
-    <value>Standart</value>
-  </data>
   <data name="Import_Filter" xml:space="preserve">
     <value>Excel (*.xlsx)|*.xlsx</value>
-  </data>
-  <data name="Import_Button" xml:space="preserve">
-    <value>Excel&apos;den al</value>
-  </data>
-  <data name="Import_Hint" xml:space="preserve">
-    <value>DOORS&apos;tan alınan Excel&apos;deki gereksinimleri tabloya ekler (deneme)</value>
-  </data>
-  <data name="Import_Title" xml:space="preserve">
-    <value>Excel&apos;den gereksinim al</value>
-  </data>
-  <data name="Import_Confirm" xml:space="preserve">
-    <value>Aktar</value>
-  </data>
-  <data name="Import_Summary" xml:space="preserve">
-    <value>{0} madde, {1} başlık okundu: {2} yeni eklenecek, {3} var olan güncellenecek.</value>
-  </data>
-  <data name="Import_Rule" xml:space="preserve">
-    <value>Başlık satırları (3.1 Elektriksel …) madde olmaz, altındaki maddelerin bölümü olur. Var olan maddenin yalnız gereksinim metni, türü, notu ve bölümü güncellenir; durum ve bağlar korunur, hiçbir madde silinmez.</value>
-  </data>
-  <data name="Import_NoHeader" xml:space="preserve">
-    <value>Excel&apos;de başlık satırı bulunamadı (TG no ve Gereksinim / Açıklama sütunları gerekir).</value>
-  </data>
-  <data name="Import_Done" xml:space="preserve">
-    <value>Excel&apos;den alındı: {0} yeni, {1} güncellendi, {2} aynı.</value>
-  </data>
-  <data name="Verify_ColDate" xml:space="preserve">
-    <value>Tarih</value>
-  </data>
-  <data name="Verify_ColUnit" xml:space="preserve">
-    <value>Birim</value>
-  </data>
-  <data name="Verify_UnitPlaceholder" xml:space="preserve">
-    <value>örn. SN01</value>
-  </data>
-  <data name="Verify_AutoStatus" xml:space="preserve">
-    <value>hesap: {0}</value>
-  </data>
-  <data name="Verify_ManualStatusHint" xml:space="preserve">
-    <value>Elle verilen durum. Bağlardan hesaplanan durum ayrı tutulur; hesaplananı seçince elle durum kalkar.</value>
-  </data>
-  <data name="Verify_Migrated" xml:space="preserve">
-    <value>Doğrulama dosyası yeni düzene geçti: TP / TR bilgisi Plan ve Rapor tablolarına taşındı, eski sütunlar kalktı (eski dosyanın kopyası _ARSIV klasöründe).</value>
-  </data>
-  <data name="Verify_ViewRequirements" xml:space="preserve">
-    <value>Gereksinimler</value>
-  </data>
-  <data name="Verify_ViewRequirementsHint" xml:space="preserve">
-    <value>ne doğrulanacak</value>
-  </data>
-  <data name="Verify_ViewPlan" xml:space="preserve">
-    <value>Test planı</value>
-  </data>
-  <data name="Verify_ViewPlanHint" xml:space="preserve">
-    <value>nasıl doğrulanacak</value>
-  </data>
-  <data name="Verify_ViewReport" xml:space="preserve">
-    <value>Test raporu</value>
-  </data>
-  <data name="Verify_ViewReportHint" xml:space="preserve">
-    <value>ne çıktı</value>
-  </data>
-  <data name="Verify_ShowReports" xml:space="preserve">
-    <value>Raporları göster</value>
-  </data>
-  <data name="Verify_ShowRequirements" xml:space="preserve">
-    <value>Gereksinimleri göster</value>
-  </data>
-  <data name="Verify_ColRequirements" xml:space="preserve">
-    <value>Gereksinimler</value>
-  </data>
-  <data name="Verify_ColDescription" xml:space="preserve">
-    <value>Açıklama</value>
-  </data>
-  <data name="Verify_ColResult" xml:space="preserve">
-    <value>Sonuç</value>
-  </data>
-  <data name="Verify_ColResultPath" xml:space="preserve">
-    <value>Sonucun yeri</value>
-  </data>
-  <data name="Verify_PlanEmptyList" xml:space="preserve">
-    <value>Henüz plan maddesi yok.</value>
-  </data>
-  <data name="Verify_ReportEmptyList" xml:space="preserve">
-    <value>Henüz rapor maddesi yok.</value>
-  </data>
-  <data name="Verify_PlanItemTitle" xml:space="preserve">
-    <value>Plan maddesi</value>
-  </data>
-  <data name="Verify_PlanItemTitleFor" xml:space="preserve">
-    <value>Plan maddesi · {0}</value>
-  </data>
-  <data name="Verify_ReportItemTitle" xml:space="preserve">
-    <value>Rapor maddesi</value>
-  </data>
-  <data name="Verify_ReportItemTitleFor" xml:space="preserve">
-    <value>Rapor maddesi · {0}</value>
-  </data>
-  <data name="Verify_PlanItemAdd" xml:space="preserve">
-    <value>Plan maddesi</value>
-  </data>
-  <data name="Verify_ReportItemAdd" xml:space="preserve">
-    <value>Rapor maddesi</value>
-  </data>
-  <data name="Verify_FieldRequirements" xml:space="preserve">
-    <value>Gereksinimler</value>
-  </data>
-  <data name="Verify_FieldPlans" xml:space="preserve">
-    <value>Plan maddeleri</value>
-  </data>
-  <data name="Verify_SelectedNone" xml:space="preserve">
-    <value>Hiçbiri seçili değil</value>
-  </data>
-  <data name="Verify_SelectedCount" xml:space="preserve">
-    <value>{0} seçili: {1}</value>
-  </data>
-  <data name="Verify_SearchPlaceholder" xml:space="preserve">
-    <value>Ara: numara ya da başlık</value>
-  </data>
-  <data name="Verify_LinkMissing" xml:space="preserve">
-    <value>(listede yok)</value>
-  </data>
-  <data name="Verify_TpRequired" xml:space="preserve">
-    <value>TP no boş olamaz.</value>
-  </data>
-  <data name="Verify_TrRequired" xml:space="preserve">
-    <value>TR no boş olamaz.</value>
-  </data>
-  <data name="Verify_NoDuplicate" xml:space="preserve">
-    <value>{0} zaten var.</value>
-  </data>
-  <data name="Verify_PlanItemSaved" xml:space="preserve">
-    <value>Plan maddesi {0} kaydedildi.</value>
-  </data>
-  <data name="Verify_ReportItemSaved" xml:space="preserve">
-    <value>Rapor maddesi {0} kaydedildi.</value>
-  </data>
-  <data name="Verify_PlanItemDeleted" xml:space="preserve">
-    <value>Plan maddesi {0} silindi.</value>
-  </data>
-  <data name="Verify_ReportItemDeleted" xml:space="preserve">
-    <value>Rapor maddesi {0} silindi.</value>
-  </data>
-  <data name="Verify_StatusSynced" xml:space="preserve">
-    <value>{0} gereksinimin durumu / bağı güncellendi</value>
-  </data>
-  <data name="Verify_DeleteLinkTitle" xml:space="preserve">
-    <value>Maddeyi sil</value>
-  </data>
-  <data name="Verify_DeletePlanText" xml:space="preserve">
-    <value>Plan maddesi {0} silinsin mi? Yalnız plan tablosundaki satır silinir; bağlı raporlarda “plan yok” görünür.</value>
-  </data>
-  <data name="Verify_DeleteReportText" xml:space="preserve">
-    <value>Rapor maddesi {0} silinsin mi? Yalnız rapor tablosundaki satır silinir.</value>
-  </data>
-  <data name="Verify_PlanItemHint" xml:space="preserve">
-    <value>Yalnız md'deki Plan tablosu yazılır. Gereksinim durumları bağlardan hesaplanır.</value>
-  </data>
-  <data name="Verify_ReportItemHint" xml:space="preserve">
-    <value>Yalnız md'deki Rapor tablosu yazılır. Bağlı gereksinimlerin durumu sonuçtan hesaplanır: biri Kaldı ise Kaldı, hepsi Geçti ise Geçti.</value>
-  </data>
-  <data name="Verify_EditHint" xml:space="preserve">
-    <value>Düzenle</value>
-  </data>
-  <data name="Verify_LinkHave" xml:space="preserve">
-    <value>Var</value>
-  </data>
-  <data name="Verify_LinkNone" xml:space="preserve">
-    <value>Yok</value>
-  </data>
-  <data name="Verify_PillPlan" xml:space="preserve">
-    <value>Test planı</value>
-  </data>
-  <data name="Verify_PillReport" xml:space="preserve">
-    <value>Test raporu</value>
-  </data>
-  <data name="Verify_PillRequirement" xml:space="preserve">
-    <value>Gereksinim</value>
-  </data>
-  <data name="Verify_PillResult" xml:space="preserve">
-    <value>Sonuç</value>
-  </data>
-  <data name="Verify_SearchPlans" xml:space="preserve">
-    <value>Ara: TP no, açıklama</value>
-  </data>
-  <data name="Verify_SearchReports" xml:space="preserve">
-    <value>Ara: TR no, açıklama</value>
-  </data>
-  <data name="Verify_CoverageReqNoReport" xml:space="preserve">
-    <value>{0} gereksinimin raporu yok: {1}</value>
-  </data>
-  <data name="Verify_CoveragePlanNoReq" xml:space="preserve">
-    <value>{0} plan maddesi hiçbir gereksinime bağlı değil: {1}</value>
-  </data>
-  <data name="Verify_CoverageReportNoResult" xml:space="preserve">
-    <value>{0} raporun sonucu yok: {1}</value>
-  </data>
-  <data name="Verify_CoverageHint" xml:space="preserve">
-    <value>Tıkla: bu maddeleri listele</value>
-  </data>
-  <data name="Verify_LinkSelections" xml:space="preserve">
-    <value>{0} seçim</value>
-  </data>
-  <data name="Verify_LinkFilter" xml:space="preserve">
-    <value>Bağ</value>
-  </data>
-  <data name="Verify_SortTp" xml:space="preserve">
-    <value>TP no</value>
-  </data>
-  <data name="Verify_SortLink" xml:space="preserve">
-    <value>Bağ durumu</value>
-  </data>
-  <data name="Verify_SortTr" xml:space="preserve">
-    <value>TR no</value>
-  </data>
-  <data name="Verify_SortResult" xml:space="preserve">
-    <value>Sonuç</value>
-  </data>
-  <data name="Verify_SearchRequirements" xml:space="preserve">
-    <value>Ara: TG no, başlık</value>
   </data>
   <data name="Event_Calibration" xml:space="preserve">
     <value>Kalibrasyon</value>
@@ -3552,104 +2365,8 @@ Ortak liste (ÇK / EMC): &quot;## standart&quot; başlığı altında &quot;- nu
   <data name="Stats_OpenRequests" xml:space="preserve">
     <value>Bekleyen talep</value>
   </data>
-  <data name="Stats_Passed" xml:space="preserve">
-    <value>Geçti</value>
-  </data>
-  <data name="Stats_Failed" xml:space="preserve">
-    <value>Kaldı</value>
-  </data>
-  <data name="Stats_Running" xml:space="preserve">
-    <value>Sürüyor</value>
-  </data>
-  <data name="Stats_Pending" xml:space="preserve">
-    <value>Bekliyor</value>
-  </data>
-  <data name="Stats_NoPlan" xml:space="preserve">
-    <value>Planı olmayan gereksinim</value>
-  </data>
-  <data name="Stats_NoReport" xml:space="preserve">
-    <value>Raporu olmayan plan maddesi</value>
-  </data>
   <data name="Stats_Hint" xml:space="preserve">
     <value>Sayıya tıklayınca ilgili liste açılır. Doğrulama sayıları stokun kendi sayfasında.</value>
-  </data>
-  <data name="Stats_Requirements" xml:space="preserve">
-    <value>{0} gereksinim</value>
-  </data>
-  <data name="Stats_Percent" xml:space="preserve">
-    <value>%{0}</value>
-  </data>
-  <data name="Stats_SummaryHint" xml:space="preserve">
-    <value>Tıklayınca tablo bu durumla süzülür</value>
-  </data>
-  <data name="Editor_Documents" xml:space="preserve">
-    <value>Dokümanlar (bütün şablonlar)</value>
-  </data>
-  <data name="Editor_DocumentsHint" xml:space="preserve">
-    <value>Stokta 01_Ortak\Dokumanlar altında &lt;stok&gt;_&lt;kod&gt;_&lt;rev&gt; adıyla aranır: P1–P9 taslak aktarımı, AA, AB … resmî aktarım; hazırlanırken sonuna _TASLAK. Kodu boş satır yer tutar (stokta görünmez). Stok öneki boşsa bütün stoklarda aranır. Aynı grup adı yazılan dokümanlar (birlikte aktarılanlar) durumları aynıysa tek çip görünür.</value>
-  </data>
-  <data name="Editor_DocumentCode" xml:space="preserve">
-    <value>Kod</value>
-  </data>
-  <data name="Editor_DocumentName" xml:space="preserve">
-    <value>Ad</value>
-  </data>
-  <data name="Editor_DocumentPrefix" xml:space="preserve">
-    <value>Stok öneki</value>
-  </data>
-  <data name="Editor_ErrorDocumentCode" xml:space="preserve">
-    <value>Doküman kodu geçersiz ya da iki kez yazılmış: {0} (yalnız harf, rakam ve tire).</value>
-  </data>
-  <data name="Editor_ErrorDocumentName" xml:space="preserve">
-    <value>Her dokümanın bir adı olmalı.</value>
-  </data>
-  <data name="Doc_Strip" xml:space="preserve">
-    <value>Dokümanlar</value>
-  </data>
-  <data name="Doc_NotHere" xml:space="preserve">
-    <value>Burada yok</value>
-  </data>
-  <data name="Doc_NotHereHint" xml:space="preserve">
-    <value>{0} içinde bu koda uyan dosya yok (ad düzeni: &lt;stok&gt;_{1}_AA, hazırlanırken _TASLAK). Başka bir yerde olabilir.</value>
-  </data>
-  <data name="Doc_Draft" xml:space="preserve">
-    <value>{0} · hazırlanıyor</value>
-  </data>
-  <data name="Doc_Released" xml:space="preserve">
-    <value>{0} · aktarıldı</value>
-  </data>
-  <data name="Doc_PrototypeDraft" xml:space="preserve">
-    <value>{0} · taslak hazırlanıyor</value>
-  </data>
-  <data name="Doc_PrototypeReleased" xml:space="preserve">
-    <value>{0} · taslak aktarıldı</value>
-  </data>
-  <data name="Doc_ChangePending" xml:space="preserve">
-    <value>{0} aktarıldı · {1} değişiklik bekliyor</value>
-  </data>
-  <data name="Doc_261NotDefined" xml:space="preserve">
-    <value>261 · listede yok</value>
-  </data>
-  <data name="Verify_Method261" xml:space="preserve">
-    <value>261 dokümanı</value>
-  </data>
-  <data name="Stats_Document261" xml:space="preserve">
-    <value>261 ile</value>
-  </data>
-  <data name="Doc_ChipReleased" xml:space="preserve">
-    <value>261 · {0}</value>
-  </data>
-  <data name="Doc_ChipDraft" xml:space="preserve">
-    <value>261 · {0} taslak</value>
-  </data>
-  <data name="Doc_ChipMissing" xml:space="preserve">
-    <value>261 · yok</value>
-  </data>
-  <data name="Doc_ChipPreparing" xml:space="preserve">
-    <value>261 · {0} hazırlanıyor</value>
-  </data>
-  <data name="Editor_DocumentGroup" xml:space="preserve">
-    <value>Grup (birlikte aktarılır)</value>
   </data>
   <data name="Inv_ListSummary" xml:space="preserve">
     <value>{0} kayıt · {1} stoka bağlı · {2} genel</value>
@@ -3720,9 +2437,6 @@ Ortak liste (ÇK / EMC): &quot;## standart&quot; başlığı altında &quot;- nu
   <data name="Stock_ComponentCycle" xml:space="preserve">
     <value>{0}, {1} stokuna eklenemez (kendisi, zaten bileşeni ya da üstlerinden biri)</value>
   </data>
-  <data name="Stock_ComponentMissing" xml:space="preserve">
-    <value>ağaçta yok</value>
-  </data>
   <data name="Note_KindMail" xml:space="preserve">
     <value>Mail</value>
   </data>
@@ -3741,18 +2455,6 @@ Ortak liste (ÇK / EMC): &quot;## standart&quot; başlığı altında &quot;- nu
   <data name="Placeholder_ResponsibleRole" xml:space="preserve">
     <value>Rol (örn. Tasarım sorumlusu)</value>
   </data>
-  <data name="Filter_SortCaption" xml:space="preserve">
-    <value>Sıra</value>
-  </data>
-  <data name="Verify_LinkCaptionReq" xml:space="preserve">
-    <value>Plan / rapor</value>
-  </data>
-  <data name="Verify_LinkCaptionPlan" xml:space="preserve">
-    <value>Gereksinim / rapor</value>
-  </data>
-  <data name="Verify_LinkCaptionReport" xml:space="preserve">
-    <value>Plan / sonuç</value>
-  </data>
   <data name="Tree_InventoryHint" xml:space="preserve">
     <value>Bütün test yardımcı araçlarının listesi</value>
   </data>
@@ -3765,38 +2467,14 @@ Ortak liste (ÇK / EMC): &quot;## standart&quot; başlığı altında &quot;- nu
   <data name="Home_OpenTasks" xml:space="preserve">
     <value>Açık iş</value>
   </data>
-  <data name="Home_PendingDocuments" xml:space="preserve">
-    <value>Değişiklik bekleyen doküman</value>
-  </data>
   <data name="Home_ShowAll" xml:space="preserve">
     <value>Hepsini göster</value>
-  </data>
-  <data name="Verify_GroupEmcOnly" xml:space="preserve">
-    <value>EMC</value>
-  </data>
-  <data name="Verify_FieldVerification" xml:space="preserve">
-    <value>Doğrulama</value>
-  </data>
-  <data name="Verify_ByPlan" xml:space="preserve">
-    <value>Test planı / raporu</value>
-  </data>
-  <data name="Verify_By261" xml:space="preserve">
-    <value>261 · Üretim test dokümanı</value>
-  </data>
-  <data name="Verify_261Hint" xml:space="preserve">
-    <value>Plan / rapor istemez. 261 yok ya da taslak → Planlandı; harfli revizyon (AA …) aktarılınca → Geçti.</value>
   </data>
   <data name="Report_Open" xml:space="preserve">
     <value>İş raporu</value>
   </data>
   <data name="Report_OpenHint" xml:space="preserve">
     <value>Seçilen dönemin işlerini Excel&apos;e aktarır (proje ve stoka göre süzülebilir)</value>
-  </data>
-  <data name="Report_DialogTitle" xml:space="preserve">
-    <value>İş raporu</value>
-  </data>
-  <data name="Report_Period" xml:space="preserve">
-    <value>Dönem</value>
   </data>
   <data name="Report_Date" xml:space="preserve">
     <value>Tarih</value>

@@ -91,9 +91,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Yeni proje menü öğesi.</summary>
         public static string Menu_NewProject { get { return Get("Menu_NewProject"); } }
 
-        /// <summary>Yeni stok menü öğesi (hedef proje yokken).</summary>
-        public static string Menu_NewStock { get { return Get("Menu_NewStock"); } }
-
         /// <summary>Yeni stok menü öğesi; {0} hedef proje.</summary>
         public static string Menu_NewStockFor { get { return Get("Menu_NewStockFor"); } }
 
@@ -112,12 +109,6 @@ namespace Pusula.Wpf.Properties
         #endregion
 
         #region İçerik
-
-        /// <summary>Hiçbir düğüm seçilmemişken sağ panelin başlığı.</summary>
-        public static string Content_EmptyTitle { get { return Get("Content_EmptyTitle"); } }
-
-        /// <summary>Hiçbir düğüm seçilmemişken sağ panelde görünen ipucu.</summary>
-        public static string Content_EmptyHint { get { return Get("Content_EmptyHint"); } }
 
         #endregion
 
@@ -204,151 +195,19 @@ namespace Pusula.Wpf.Properties
 
         #region Şablon
 
-        /// <summary>Şablon seçimi alanı.</summary>
-        public static string Field_Template { get { return Get("Field_Template"); } }
-
-        /// <summary>Modül onay kutularının başlığı.</summary>
-        public static string Field_Modules { get { return Get("Field_Modules"); } }
-
-        /// <summary>Stokta zaten bulunan modülün etiketi.</summary>
-        public static string Module_Exists { get { return Get("Module_Exists"); } }
-
-        /// <summary>Modül ekle menü öğesi.</summary>
-        public static string Menu_AddModules { get { return Get("Menu_AddModules"); } }
-
-        /// <summary>Modül ekle diyaloğunun başlığı; {0} stok.</summary>
-        public static string Dialog_AddModulesTitle { get { return Get("Dialog_AddModulesTitle"); } }
-
-        /// <summary>Modül ekle diyaloğunun ekle düğmesi.</summary>
-        public static string Dialog_Add { get { return Get("Dialog_Add"); } }
-
-        /// <summary>Modül eklenince; {0} sayı, {1} stok.</summary>
-        public static string Status_ModulesAdded { get { return Get("Status_ModulesAdded"); } }
-
-        /// <summary>Hiç yeni modül işaretlenmeden ekle denince.</summary>
-        public static string Status_NothingToAdd { get { return Get("Status_NothingToAdd"); } }
-
-        /// <summary>Stok seçilmeden modül ekle istenince.</summary>
-        public static string Status_SelectStockFirst { get { return Get("Status_SelectStockFirst"); } }
-
-        /// <summary>Şablon düzenleyici kaydedilince.</summary>
-        public static string Status_TemplatesSaved { get { return Get("Status_TemplatesSaved"); } }
-
-        /// <summary>Şablon düzenleyiciyi açan düğme ve menü öğesi.</summary>
-        public static string Button_EditTemplates { get { return Get("Button_EditTemplates"); } }
-
         #endregion
 
         #region Düzenleyici
 
-        /// <summary>Şablon düzenleyici başlığı.</summary>
-        public static string Editor_Title { get { return Get("Editor_Title"); } }
-
-        /// <summary>Şablon dosyası bilgisi; {0} yol.</summary>
-        public static string Editor_SharedNote { get { return Get("Editor_SharedNote"); } }
-
-        /// <summary>Modül listesi başlığı.</summary>
-        public static string Editor_Modules { get { return Get("Editor_Modules"); } }
-
-        /// <summary>Modül adı alanı.</summary>
-        public static string Editor_Name { get { return Get("Editor_Name"); } }
-
-        /// <summary>Modül klasörü alanı (numara ve ad).</summary>
-        public static string Editor_Folder { get { return Get("Editor_Folder"); } }
-
-        /// <summary>Alt klasör ağacının başlığı.</summary>
-        public static string Editor_SubFolders { get { return Get("Editor_SubFolders"); } }
-
-        /// <summary>Modül klasörünün altına klasör ekler.</summary>
-        public static string Editor_AddSubFolder { get { return Get("Editor_AddSubFolder"); } }
-
-        /// <summary>Düğümün altına klasör ekler.</summary>
-        public static string Editor_AddChild { get { return Get("Editor_AddChild"); } }
-
-        /// <summary>Sil düğmesinin ipucu.</summary>
-        public static string Editor_Delete { get { return Get("Editor_Delete"); } }
-
-        /// <summary>Silme açıklaması.</summary>
-        public static string Editor_DeleteHint { get { return Get("Editor_DeleteHint"); } }
-
-        /// <summary>Şablon listesi başlığı.</summary>
-        public static string Editor_Templates { get { return Get("Editor_Templates"); } }
-
-        /// <summary>Şablon ekle düğmesi.</summary>
-        public static string Editor_AddTemplate { get { return Get("Editor_AddTemplate"); } }
-
-        /// <summary>Yeni şablonun varsayılan adı.</summary>
-        public static string Editor_NewTemplate { get { return Get("Editor_NewTemplate"); } }
-
-        /// <summary>Yeni klasörün varsayılan adı.</summary>
-        public static string Editor_NewFolder { get { return Get("Editor_NewFolder"); } }
-
         /// <summary>Kaydet düğmesi.</summary>
         public static string Editor_Save { get { return Get("Editor_Save"); } }
-
-        /// <summary>Boş modül adı.</summary>
-        public static string Editor_ErrorModuleName { get { return Get("Editor_ErrorModuleName"); } }
-
-        /// <summary>Geçersiz modül klasörü; {0} ad.</summary>
-        public static string Editor_ErrorFolder { get { return Get("Editor_ErrorFolder"); } }
-
-        /// <summary>Tekrarlı modül klasörü; {0} ad.</summary>
-        public static string Editor_ErrorDuplicateFolder { get { return Get("Editor_ErrorDuplicateFolder"); } }
-
-        /// <summary>Geçersiz alt klasör; {0} modül, {1} ad.</summary>
-        public static string Editor_ErrorSubFolder { get { return Get("Editor_ErrorSubFolder"); } }
-
-        /// <summary>Geçersiz şablon adı.</summary>
-        public static string Editor_ErrorTemplateName { get { return Get("Editor_ErrorTemplateName"); } }
-
-        /// <summary>Şablona modül ekleme düğmesi.</summary>
-        public static string Editor_AddModule { get { return Get("Editor_AddModule"); } }
-
-        /// <summary>Şablon silme düğmesi.</summary>
-        public static string Editor_DeleteTemplate { get { return Get("Editor_DeleteTemplate"); } }
-
-        /// <summary>Şablon seçili değilken.</summary>
-        public static string Editor_SelectTemplate { get { return Get("Editor_SelectTemplate"); } }
-
-        /// <summary>Modül düzenle düğmesinin ipucu.</summary>
-        public static string Editor_EditModule { get { return Get("Editor_EditModule"); } }
-
-        /// <summary>Modülü şablondan çıkaran düğmenin ipucu.</summary>
-        public static string Editor_RemoveFromTemplate { get { return Get("Editor_RemoveFromTemplate"); } }
-
-        /// <summary>Seçili modülün kullanım bilgisi; {0} ad, {1} sayı.</summary>
-        public static string Editor_ModuleUsage { get { return Get("Editor_ModuleUsage"); } }
-
-        /// <summary>Modülün alt klasör sayısı.</summary>
-        public static string Editor_SubFolderCount { get { return Get("Editor_SubFolderCount"); } }
-
-        /// <summary>Modül ekle menüsü boşken.</summary>
-        public static string Editor_NoMoreModules { get { return Get("Editor_NoMoreModules"); } }
-
-        /// <summary>Modül ekle menüsünün son öğesi.</summary>
-        public static string Editor_CreateModule { get { return Get("Editor_CreateModule"); } }
-
-        /// <summary>Modül penceresindeki alt klasör başlığı.</summary>
-        public static string Editor_SubFoldersOptional { get { return Get("Editor_SubFoldersOptional"); } }
 
         #endregion
 
         #region Modül penceresi
 
-        /// <summary>Yeni modül penceresinin başlığı.</summary>
-        public static string ModuleDialog_NewTitle { get { return Get("ModuleDialog_NewTitle"); } }
-
-        /// <summary>Modül düzenleme penceresinin başlığı.</summary>
-        public static string ModuleDialog_EditTitle { get { return Get("ModuleDialog_EditTitle"); } }
-
-        /// <summary>Oluşacak klasör adı; {0} klasör.</summary>
-        public static string ModuleDialog_FolderPreview { get { return Get("ModuleDialog_FolderPreview"); } }
-
         /// <summary>Modül düzenlemesini uygulayan düğme.</summary>
         public static string ModuleDialog_Apply { get { return Get("ModuleDialog_Apply"); } }
-
-        /// <summary>Modül penceresinin açıklaması.</summary>
-        public static string ModuleDialog_Hint { get { return Get("ModuleDialog_Hint"); } }
 
         #endregion
 
@@ -369,9 +228,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>"Klasör" düğmesinin ipucu.</summary>
         public static string Header_FolderHint { get { return Get("Header_FolderHint"); } }
 
-        /// <summary>Şablon listesinde boş seçenek.</summary>
-        public static string Template_None { get { return Get("Template_None"); } }
-
         /// <summary>Sol üstteki "Ana sayfa" düğmesi.</summary>
         public static string Home_Button { get { return Get("Home_Button"); } }
 
@@ -384,9 +240,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Ana sayfa sekmesi: Kayıtlar.</summary>
         public static string Home_TabRecords { get { return Get("Home_TabRecords"); } }
 
-        /// <summary>Günlük sekmesinin örnek olduğunu söyleyen not.</summary>
-        public static string Home_JournalSample { get { return Get("Home_JournalSample"); } }
-
         /// <summary>Günlükte seçili aralıkta olay yokken.</summary>
         public static string Home_NoEvents { get { return Get("Home_NoEvents"); } }
 
@@ -395,9 +248,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>"Dün".</summary>
         public static string Day_Yesterday { get { return Get("Day_Yesterday"); } }
-
-        /// <summary>Ana sayfa "İşlerim" başlığı.</summary>
-        public static string Home_Tasks { get { return Get("Home_Tasks"); } }
 
         /// <summary>"{0} açık".</summary>
         public static string Home_TasksOpen { get { return Get("Home_TasksOpen"); } }
@@ -419,9 +269,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Süzgeçte iş yokken.</summary>
         public static string Home_NoTasks { get { return Get("Home_NoTasks"); } }
-
-        /// <summary>Son açılan yokken.</summary>
-        public static string Home_NoRecent { get { return Get("Home_NoRecent"); } }
 
         /// <summary>Kayıtlar sekmesi: Projeler.</summary>
         public static string Records_ViewProjects { get { return Get("Records_ViewProjects"); } }
@@ -452,9 +299,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Kayıtlar sekmesi: {0} proje · {1} stok · {2} araç · {3} açık iş.</summary>
         public static string Records_Totals { get { return Get("Records_Totals"); } }
-
-        /// <summary>Kayıtlar sekmesi: {0} dosya · {1}.</summary>
-        public static string Records_TotalsSize { get { return Get("Records_TotalsSize"); } }
 
         /// <summary>Kayıtlar sekmesi: Genel.</summary>
         public static string Records_General { get { return Get("Records_General"); } }
@@ -529,9 +373,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Stok sayfası: Zaman çizelgesi</summary>
         public static string Stock_Timeline { get { return Get("Stock_Timeline"); } }
 
-        /// <summary>Stok sayfası: Doğrulamalar</summary>
-        public static string Stock_TabVerification { get { return Get("Stock_TabVerification"); } }
-
         /// <summary>Stok sayfası: Bu aralıkta kayıt yok.</summary>
         public static string Stock_NoEvents { get { return Get("Stock_NoEvents"); } }
 
@@ -544,32 +385,11 @@ namespace Pusula.Wpf.Properties
         /// <summary>Stok sayfası: Seri no</summary>
         public static string Stock_Serials { get { return Get("Stock_Serials"); } }
 
-        /// <summary>Stok sayfası: Doğrulama listesi henüz yok</summary>
-        public static string Stock_VerificationTitle { get { return Get("Stock_VerificationTitle"); } }
-
-        /// <summary>Stok sayfası: İşler ve maddeler 03_Testler\&lt;stok&gt;_Test_Gereksinimleri.md dosyasından okunacak (iş · DM no · yöntem · altyapı · durum · hazırlık). Bu bölüm sıradaki adımda bağlanacak.</summary>
-        public static string Stock_VerificationHint { get { return Get("Stock_VerificationHint"); } }
-
-        /// <summary>Stok sayfası: kapak fotoğrafı yokken.</summary>
-        public static string Stock_NoCover { get { return Get("Stock_NoCover"); } }
-
         /// <summary>Proje kartında stok sayısı; {0} sayı.</summary>
         public static string Card_Stocks { get { return Get("Card_Stocks"); } }
 
-        /// <summary>Ana sayfada hiç proje yokken.</summary>
-        public static string Card_NoProjects { get { return Get("Card_NoProjects"); } }
-
-        /// <summary>Proje / stok sayfasının içi yerine geçici yer tutucu (yeniden tasarlanıyor).</summary>
-        public static string Detail_Redesign { get { return Get("Detail_Redesign"); } }
-
         /// <summary>Proje özetinin notu; {0} dosya sayısı.</summary>
         public static string Detail_General { get { return Get("Detail_General"); } }
-
-        /// <summary>Stok başlığı üstü; {0} şablon, {1} proje.</summary>
-        public static string Detail_StockSubtitle { get { return Get("Detail_StockSubtitle"); } }
-
-        /// <summary>Şablonsuz stok başlığı üstü; {0} proje.</summary>
-        public static string Detail_StockSubtitleNoTemplate { get { return Get("Detail_StockSubtitleNoTemplate"); } }
 
         /// <summary>Stok tablosunun notu.</summary>
         public static string Detail_RowHint { get { return Get("Detail_RowHint"); } }
@@ -592,9 +412,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Sütun: stok.</summary>
         public static string Col_Stock { get { return Get("Col_Stock"); } }
 
-        /// <summary>Sütun: şablon.</summary>
-        public static string Col_Template { get { return Get("Col_Template"); } }
-
         /// <summary>Sütun: dosya sayısı.</summary>
         public static string Col_Files { get { return Get("Col_Files"); } }
 
@@ -603,12 +420,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Sütun: son değişiklik.</summary>
         public static string Col_LastChange { get { return Get("Col_LastChange"); } }
-
-        /// <summary>Sütun: klasör.</summary>
-        public static string Col_Folder { get { return Get("Col_Folder"); } }
-
-        /// <summary>Sütun: son değişen dosya.</summary>
-        public static string Col_LastFile { get { return Get("Col_LastFile"); } }
 
         /// <summary>Dosyası olmayan klasör.</summary>
         public static string Row_Empty { get { return Get("Row_Empty"); } }
@@ -725,35 +536,14 @@ namespace Pusula.Wpf.Properties
 
         #region Sekmeler
 
-        /// <summary>Sekme: genel.</summary>
-        public static string Tab_General { get { return Get("Tab_General"); } }
-
         /// <summary>Sekme: testler; {0} koşu sayısı.</summary>
         public static string Tab_Tests { get { return Get("Tab_Tests"); } }
 
         /// <summary>Sekme: kalifikasyon; {0} koşu sayısı.</summary>
         public static string Tab_Qualification { get { return Get("Tab_Qualification"); } }
 
-        /// <summary>Sekme: klasörler.</summary>
-        public static string Tab_Folders { get { return Get("Tab_Folders"); } }
-
-        /// <summary>Genel: dikkat başlığı.</summary>
-        public static string General_Attention { get { return Get("General_Attention"); } }
-
-        /// <summary>Genel: dikkat maddesi yokken.</summary>
-        public static string General_NoAttention { get { return Get("General_NoAttention"); } }
-
-        /// <summary>Genel: son sonuçlar başlığı.</summary>
-        public static string General_Latest { get { return Get("General_Latest"); } }
-
         /// <summary>Genel: olayların akışı (testler, notlar, Obsidian olay notları).</summary>
         public static string General_Timeline { get { return Get("General_Timeline"); } }
-
-        /// <summary>Genel: koşu yokken.</summary>
-        public static string General_NoRuns { get { return Get("General_NoRuns"); } }
-
-        /// <summary>Klasörler sekmesinin notu.</summary>
-        public static string Folders_Hint { get { return Get("Folders_Hint"); } }
 
         #endregion
 
@@ -918,9 +708,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Alan: kişi.</summary>
         public static string Inv_Person { get { return Get("Inv_Person"); } }
 
-        /// <summary>Kayıt sayfası: bilgiler başlığı.</summary>
-        public static string Inv_Facts { get { return Get("Inv_Facts"); } }
-
         /// <summary>Kayıt sayfası: geçmiş başlığı.</summary>
         public static string Inv_History { get { return Get("Inv_History"); } }
 
@@ -945,14 +732,8 @@ namespace Pusula.Wpf.Properties
         /// <summary>Kutucuk: dosya sayısı ve son revizyon.</summary>
         public static string Inv_FilesWithRevision { get { return Get("Inv_FilesWithRevision"); } }
 
-        /// <summary>Kayıt sayfası: not kartı başlığı.</summary>
-        public static string Inv_NoteTitle { get { return Get("Inv_NoteTitle"); } }
-
         /// <summary>Notun gövdesi boşsa.</summary>
         public static string Inv_NoteEmpty { get { return Get("Inv_NoteEmpty"); } }
-
-        /// <summary>Klasörde md notu yoksa.</summary>
-        public static string Inv_NoNote { get { return Get("Inv_NoNote"); } }
 
         /// <summary>Notu Obsidian'da (varsayılan uygulamada) açar.</summary>
         public static string Inv_OpenNote { get { return Get("Inv_OpenNote"); } }
@@ -966,9 +747,6 @@ namespace Pusula.Wpf.Properties
         #endregion
 
         #region Stok envanteri
-
-        /// <summary>Genel sekmesinde özet başlığı.</summary>
-        public static string StockInv_Section { get { return Get("StockInv_Section"); } }
 
         /// <summary>Özet: sıra dışı durumdaki kayıt sayısı.</summary>
         public static string StockInv_Attention { get { return Get("StockInv_Attention"); } }
@@ -1185,9 +963,6 @@ namespace Pusula.Wpf.Properties
 
         #region Stok
 
-        /// <summary>Kapak kartı.</summary>
-        public static string Stock_NoNote { get { return Get("Stock_NoNote"); } }
-
         /// <summary>Kapak kartı: fotoğraf klasörü düğmesi.</summary>
         public static string Stock_Photos { get { return Get("Stock_Photos"); } }
 
@@ -1229,17 +1004,11 @@ namespace Pusula.Wpf.Properties
         /// <summary>Not kutusu ipucu.</summary>
         public static string QuickNote_Hint { get { return Get("QuickNote_Hint"); } }
 
-        /// <summary>Proje sayfası kart başlığı.</summary>
-        public static string QuickNote_Section { get { return Get("QuickNote_Section"); } }
-
         /// <summary>Diyalog başlığı.</summary>
         public static string QuickNote_DialogTitle { get { return Get("QuickNote_DialogTitle"); } }
 
         /// <summary>Durum çubuğu.</summary>
         public static string QuickNote_Added { get { return Get("QuickNote_Added"); } }
-
-        /// <summary>Tablo sağ tık: sayfasına git.</summary>
-        public static string Row_Open { get { return Get("Row_Open"); } }
 
         /// <summary>Zaman çizelgesinde notun başlığı.</summary>
         public static string QuickNote_Title { get { return Get("QuickNote_Title"); } }
@@ -1357,9 +1126,6 @@ namespace Pusula.Wpf.Properties
 
         #region Kapak
 
-        /// <summary>Kapak fotoğrafının köşesindeki düğme.</summary>
-        public static string Cover_Open { get { return Get("Cover_Open"); } }
-
         #endregion
 
         #region Düzenle
@@ -1381,9 +1147,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Ad alanı.</summary>
         public static string Edit_Name { get { return Get("Edit_Name"); } }
-
-        /// <summary>Stok şablonu alanı.</summary>
-        public static string Edit_Template { get { return Get("Edit_Template"); } }
 
         /// <summary>Envanter alt türü alanı.</summary>
         public static string Edit_SubType { get { return Get("Edit_SubType"); } }
@@ -1495,9 +1258,6 @@ namespace Pusula.Wpf.Properties
 
         #region Ekle
 
-        /// <summary>+ düğmesinin yazısı.</summary>
-        public static string Button_New { get { return Get("Button_New"); } }
-
         /// <summary>Proje seçili değilken.</summary>
         public static string Menu_NewStockNoProject { get { return Get("Menu_NewStockNoProject"); } }
 
@@ -1565,9 +1325,6 @@ namespace Pusula.Wpf.Properties
         public static string Journal_Kind { get { return Get("Journal_Kind"); } }
 
         /// <summary>Alan.</summary>
-        public static string Journal_Date { get { return Get("Journal_Date"); } }
-
-        /// <summary>Alan.</summary>
         public static string Journal_Heading { get { return Get("Journal_Heading"); } }
 
         /// <summary>Alan.</summary>
@@ -1581,9 +1338,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Etiket ipucu.</summary>
         public static string Journal_TagsHint { get { return Get("Journal_TagsHint"); } }
-
-        /// <summary>İlgili listesi başlığı.</summary>
-        public static string Journal_Related { get { return Get("Journal_Related"); } }
 
         /// <summary>Durum çubuğu.</summary>
         public static string Journal_NoTitle { get { return Get("Journal_NoTitle"); } }
@@ -1602,9 +1356,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Olay türü.</summary>
         public static string Event_Repair { get { return Get("Event_Repair"); } }
-
-        /// <summary>Alan.</summary>
-        public static string Journal_RelatedShort { get { return Get("Journal_RelatedShort"); } }
 
         /// <summary>Pencerenin alt başlığı.</summary>
         public static string Journal_Target { get { return Get("Journal_Target"); } }
@@ -1631,9 +1382,6 @@ namespace Pusula.Wpf.Properties
 
         #region Genel
 
-        /// <summary>Jig / kablo kutucuğu ipucu.</summary>
-        public static string StockInv_TileHint { get { return Get("StockInv_TileHint"); } }
-
         #endregion
 
         #region Seri
@@ -1649,9 +1397,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Son test tarihi.</summary>
         public static string Serial_Last { get { return Get("Serial_Last"); } }
-
-        /// <summary>Hücre ipucu.</summary>
-        public static string Serial_OpenHint { get { return Get("Serial_OpenHint"); } }
 
         #endregion
 
@@ -1881,9 +1626,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Öneri türü.</summary>
         public static string Note_KindPerson { get { return Get("Note_KindPerson"); } }
 
-        /// <summary>Öneri türü.</summary>
-        public static string Note_KindNote { get { return Get("Note_KindNote"); } }
-
         /// <summary>Durum.</summary>
         public static string Note_ImageCopied { get { return Get("Note_ImageCopied"); } }
 
@@ -2001,26 +1743,8 @@ namespace Pusula.Wpf.Properties
         /// <summary>Süzülmüş koşu tablosu özeti.</summary>
         public static string Filter_RunCountOf { get { return Get("Filter_RunCountOf"); } }
 
-        /// <summary>Koşu süzgeci etiketi.</summary>
-        public static string Filter_Result { get { return Get("Filter_Result"); } }
-
-        /// <summary>Koşu süzgeci etiketi.</summary>
-        public static string Filter_System { get { return Get("Filter_System"); } }
-
-        /// <summary>Süzgeç temizleme düğmesi.</summary>
-        public static string Filter_Clear { get { return Get("Filter_Clear"); } }
-
-        /// <summary>Koşu arama yer tutucusu.</summary>
-        public static string Filter_RunSearch { get { return Get("Filter_RunSearch"); } }
-
-        /// <summary>Stok arama yer tutucusu.</summary>
-        public static string Filter_StockSearch { get { return Get("Filter_StockSearch"); } }
-
         /// <summary>Son yapılan iş: mesaj ve saat.</summary>
         public static string LastAction_Format { get { return Get("LastAction_Format"); } }
-
-        /// <summary>Durum çubuğu ipucu.</summary>
-        public static string LastAction_Hint { get { return Get("LastAction_Hint"); } }
 
         /// <summary>Not penceresinde kaydedildi.</summary>
         public static string Note_SavedAction { get { return Get("Note_SavedAction"); } }
@@ -2097,9 +1821,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Sayı alanı ipucu.</summary>
         public static string Placeholder_Number { get { return Get("Placeholder_Number"); } }
 
-        /// <summary>Birimli sayı alanı ipucu.</summary>
-        public static string Placeholder_NumberUnit { get { return Get("Placeholder_NumberUnit"); } }
-
         /// <summary>Yazı alanı ipucu.</summary>
         public static string Placeholder_Text { get { return Get("Placeholder_Text"); } }
 
@@ -2136,12 +1857,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Türler: kişiler açıklaması.</summary>
         public static string Types_PeopleHint { get { return Get("Types_PeopleHint"); } }
 
-        /// <summary>Türler: rol listesi başlığı.</summary>
-        public static string Types_Roles { get { return Get("Types_Roles"); } }
-
-        /// <summary>Türler: rol listesi açıklaması.</summary>
-        public static string Types_RolesHint { get { return Get("Types_RolesHint"); } }
-
         /// <summary>Tanım ipucu: test gereci.</summary>
         public static string Placeholder_NameEquipment { get { return Get("Placeholder_NameEquipment"); } }
 
@@ -2171,15 +1886,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Türler: kişi ayrıldı sütunu (önerilerde çıkmaz).</summary>
         public static string Types_PersonLeft { get { return Get("Types_PersonLeft"); } }
-
-        /// <summary>Yapılacaklar: iş kutusu ipucu.</summary>
-        public static string Task_Placeholder { get { return Get("Task_Placeholder"); } }
-
-        /// <summary>Yapılacaklar: son tarih kutusu ipucu.</summary>
-        public static string Task_DuePlaceholder { get { return Get("Task_DuePlaceholder"); } }
-
-        /// <summary>Yapılacaklar: ekle düğmesi.</summary>
-        public static string Task_Add { get { return Get("Task_Add"); } }
 
         /// <summary>Yapılacaklar süzgeci: açık işler.</summary>
         public static string Task_FilterOpen { get { return Get("Task_FilterOpen"); } }
@@ -2214,20 +1920,11 @@ namespace Pusula.Wpf.Properties
         /// <summary>Yapılacaklar: açıklama.</summary>
         public static string Task_Hint { get { return Get("Task_Hint"); } }
 
-        /// <summary>Yapılacak iş kutusunun ipucu</summary>
-        public static string Task_InputHint { get { return Get("Task_InputHint"); } }
-
         /// <summary>Özellikler kartı: hiçbir alan dolu değil</summary>
         public static string Inv_PropertiesEmpty { get { return Get("Inv_PropertiesEmpty"); } }
 
         /// <summary>Başlangıç sayfası: son açılan proje, stok ve kayıtlar</summary>
         public static string Home_Recent { get { return Get("Home_Recent"); } }
-
-        /// <summary>Başlangıç sayfası: son tarihi geçmiş açık işler</summary>
-        public static string Home_Late { get { return Get("Home_Late"); } }
-
-        /// <summary>Başlangıç sayfası: kullanıcının açık işleri</summary>
-        public static string Home_Mine { get { return Get("Home_Mine"); } }
 
         /// <summary>Başlangıç sayfası: iş satırının ipucu</summary>
         public static string Home_TaskHint { get { return Get("Home_TaskHint"); } }
@@ -2246,12 +1943,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Başlangıç sayfası: proje sayısı (tür adı yoksa)</summary>
         public static string Home_Projects { get { return Get("Home_Projects"); } }
-
-        /// <summary>Başlangıç sayfası: en genel sayılar başlığı</summary>
-        public static string Home_All { get { return Get("Home_All"); } }
-
-        /// <summary>Başlangıç sayfası: kullanıcının sayıları başlığı</summary>
-        public static string Home_Me { get { return Get("Home_Me"); } }
 
         /// <summary>Başlangıç sayfası: kullanıcının açık işleri</summary>
         public static string Home_MyOpen { get { return Get("Home_MyOpen"); } }
@@ -2278,95 +1969,14 @@ namespace Pusula.Wpf.Properties
 
         #region Doğrulamalar
 
-        /// <summary>Doğrulama grubu: İşlevsel</summary>
-        public static string Verify_GroupFunctional { get { return Get("Verify_GroupFunctional"); } }
-
-        /// <summary>Doğrulama grubu: Özellik</summary>
-        public static string Verify_GroupFeature { get { return Get("Verify_GroupFeature"); } }
-
-        /// <summary>Doğrulama grubu: ÇK (26.11.2026 öncesi ÇK/EMC)</summary>
-        public static string Verify_GroupEmc { get { return Get("Verify_GroupEmc"); } }
-
-        /// <summary>Doğrulama grubu: Diğer</summary>
-        public static string Verify_GroupOther { get { return Get("Verify_GroupOther"); } }
-
-        /// <summary>Doğrulama durumu: Bekliyor</summary>
-        public static string Verify_StatusPending { get { return Get("Verify_StatusPending"); } }
-
         /// <summary>Doğrulama durumu: Geçti</summary>
         public static string Verify_StatusPassed { get { return Get("Verify_StatusPassed"); } }
 
         /// <summary>Doğrulama durumu: Kaldı</summary>
         public static string Verify_StatusFailed { get { return Get("Verify_StatusFailed"); } }
 
-        /// <summary>Doğrulama grubu başlığında geçen madde sayısı; {0} sayı.</summary>
-        public static string Verify_Passed { get { return Get("Verify_Passed"); } }
-
-        /// <summary>Stok sayı satırı: geçen / toplam madde.</summary>
-        public static string Verify_Summary { get { return Get("Verify_Summary"); } }
-
-        /// <summary>Doğrulamalar: madde ekleme düğmesi (+ simgesiyle).</summary>
-        public static string Verify_Add { get { return Get("Verify_Add"); } }
-
-        /// <summary>Madde ekleme penceresinin başlığı.</summary>
-        public static string Verify_DialogTitle { get { return Get("Verify_DialogTitle"); } }
-
-        /// <summary>Pencere alanı: madde metni.</summary>
-        public static string Verify_FieldText { get { return Get("Verify_FieldText"); } }
-
-        /// <summary>Pencere alanı: grup.</summary>
-        public static string Verify_FieldGroup { get { return Get("Verify_FieldGroup"); } }
-
-        /// <summary>Pencere alanı ve sütun: alt grup.</summary>
-        public static string Verify_FieldSubGroup { get { return Get("Verify_FieldSubGroup"); } }
-
-        /// <summary>Pencere alanı ve sütun: altyapı.</summary>
-        public static string Verify_FieldFacility { get { return Get("Verify_FieldFacility"); } }
-
-        /// <summary>Pencere alanı ve sütun: TG no.</summary>
-        public static string Verify_FieldTgNo { get { return Get("Verify_FieldTgNo"); } }
-
-        /// <summary>Pencere alanı ve sütun: durum.</summary>
-        public static string Verify_FieldStatus { get { return Get("Verify_FieldStatus"); } }
-
-        /// <summary>Sütun: sıra numarası.</summary>
-        public static string Verify_ColumnNo { get { return Get("Verify_ColumnNo"); } }
-
-        /// <summary>Madde metni ipucu.</summary>
-        public static string Verify_PlaceholderText { get { return Get("Verify_PlaceholderText"); } }
-
-        /// <summary>Alt grup ipucu.</summary>
-        public static string Verify_PlaceholderSubGroup { get { return Get("Verify_PlaceholderSubGroup"); } }
-
-        /// <summary>Altyapı ipucu.</summary>
-        public static string Verify_PlaceholderFacility { get { return Get("Verify_PlaceholderFacility"); } }
-
-        /// <summary>TG no ipucu.</summary>
-        public static string Verify_PlaceholderTgNo { get { return Get("Verify_PlaceholderTgNo"); } }
-
-        /// <summary>Altyapı alanının altındaki açıklama.</summary>
-        public static string Verify_FacilityHint { get { return Get("Verify_FacilityHint"); } }
-
-        /// <summary>Pencerede: arka arkaya madde girme kutusu.</summary>
-        public static string Verify_KeepOpen { get { return Get("Verify_KeepOpen"); } }
-
-        /// <summary>Madde metni boşken hata.</summary>
-        public static string Verify_TextRequired { get { return Get("Verify_TextRequired"); } }
-
         /// <summary>Md yazılamadığında hata; {0} ayrıntı.</summary>
         public static string Verify_WriteFailed { get { return Get("Verify_WriteFailed"); } }
-
-        /// <summary>Durum çubuğu: madde eklendi; {0} numara, {1} metin.</summary>
-        public static string Verify_Added { get { return Get("Verify_Added"); } }
-
-        /// <summary>Doğrulamalar boşken.</summary>
-        public static string Verify_Empty { get { return Get("Verify_Empty"); } }
-
-        /// <summary>Yeni doğrulama dosyasının içeriği; {0} stok no.</summary>
-        public static string Verify_FileTemplate { get { return Get("Verify_FileTemplate"); } }
-
-        /// <summary>Yeni altyapı listesinin içeriği.</summary>
-        public static string Verify_FacilityTemplate { get { return Get("Verify_FacilityTemplate"); } }
 
         /// <summary>Seçim listesinde boş seçenek.</summary>
         public static string Verify_None { get { return Get("Verify_None"); } }
@@ -2524,12 +2134,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Karar veren alanının açıklaması.</summary>
         public static string Journal_DecidedByHint { get { return Get("Journal_DecidedByHint"); } }
 
-        /// <summary>Kararda ilgili madde açıklaması.</summary>
-        public static string Journal_DecisionItemHint { get { return Get("Journal_DecisionItemHint"); } }
-
-        /// <summary>Karar: ilgili madde alanı.</summary>
-        public static string Journal_DecisionItem { get { return Get("Journal_DecisionItem"); } }
-
         /// <summary>Ortam: Outlook (e-postayla yazışma).</summary>
         public static string Setting_Email { get { return Get("Setting_Email"); } }
 
@@ -2569,9 +2173,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Kartta kararlar kutusunun başlığı.</summary>
         public static string Timeline_Decisions { get { return Get("Timeline_Decisions"); } }
 
-        /// <summary>Kart kapalıyken kararlar rozeti.</summary>
-        public static string Timeline_HasDecisions { get { return Get("Timeline_HasDecisions"); } }
-
         /// <summary>Ölçüm kutusu: klasör alanı.</summary>
         public static string Journal_FolderLabel { get { return Get("Journal_FolderLabel"); } }
 
@@ -2593,23 +2194,8 @@ namespace Pusula.Wpf.Properties
         /// <summary>Kartın klasör düğmesinin ipucu.</summary>
         public static string Timeline_OpenFolder { get { return Get("Timeline_OpenFolder"); } }
 
-        /// <summary>Doğrulama satırında deneme sayısı.</summary>
-        public static string Verify_AttemptCount { get { return Get("Verify_AttemptCount"); } }
-
         /// <summary>&quot;Ölçüm&quot; işlemi.</summary>
         public static string Event_Measurement { get { return Get("Event_Measurement"); } }
-
-        /// <summary>Kayıt penceresi: bağlı doğrulama maddesi alanı.</summary>
-        public static string Journal_Item { get { return Get("Journal_Item"); } }
-
-        /// <summary>Madde listesi: maddeye bağlı olmayan ölçüm.</summary>
-        public static string Journal_ItemNone { get { return Get("Journal_ItemNone"); } }
-
-        /// <summary>Madde listesi: yeni ek madde açma seçeneği.</summary>
-        public static string Journal_ItemNew { get { return Get("Journal_ItemNew"); } }
-
-        /// <summary>Madde alanının açıklaması.</summary>
-        public static string Journal_ItemHint { get { return Get("Journal_ItemHint"); } }
 
         /// <summary>Kayıt penceresi: ölçüm sonucu alanı.</summary>
         public static string Journal_Result { get { return Get("Journal_Result"); } }
@@ -2617,41 +2203,8 @@ namespace Pusula.Wpf.Properties
         /// <summary>Ölçüm sonucu: bilgi amaçlı.</summary>
         public static string Journal_ResultInfo { get { return Get("Journal_ResultInfo"); } }
 
-        /// <summary>Sonuç seçilince maddenin durum değişimi.</summary>
-        public static string Journal_ResultChange { get { return Get("Journal_ResultChange"); } }
-
         /// <summary>Madde yokken sonuç açıklaması.</summary>
         public static string Journal_ResultNoItem { get { return Get("Journal_ResultNoItem"); } }
-
-        /// <summary>Madde seçiliyken sonuç açıklaması.</summary>
-        public static string Journal_ResultHint { get { return Get("Journal_ResultHint"); } }
-
-        /// <summary>Yeni ek madde kutusunun başlığı.</summary>
-        public static string Journal_NewItemCaption { get { return Get("Journal_NewItemCaption"); } }
-
-        /// <summary>Yeni ek madde: metin alanı.</summary>
-        public static string Journal_NewItemText { get { return Get("Journal_NewItemText"); } }
-
-        /// <summary>Yeni ek madde: kaynak alanı.</summary>
-        public static string Journal_NewItemSource { get { return Get("Journal_NewItemSource"); } }
-
-        /// <summary>Yeni ek madde: kaynak ipucu.</summary>
-        public static string Journal_NewItemSourceHint { get { return Get("Journal_NewItemSourceHint"); } }
-
-        /// <summary>Yeni ek madde: metin ipucu.</summary>
-        public static string Journal_NewItemPlaceholder { get { return Get("Journal_NewItemPlaceholder"); } }
-
-        /// <summary>Doğrulama satırı: ölçüm kaydı ekleme düğmesi.</summary>
-        public static string Verify_AddAttempt { get { return Get("Verify_AddAttempt"); } }
-
-        /// <summary>Deneme düğmesinin ipucu.</summary>
-        public static string Verify_AddAttemptHint { get { return Get("Verify_AddAttemptHint"); } }
-
-        /// <summary>Açık satırda deneme listesi başlığı.</summary>
-        public static string Verify_Attempts { get { return Get("Verify_Attempts"); } }
-
-        /// <summary>Açık satırda deneme yoksa.</summary>
-        public static string Verify_NoAttempts { get { return Get("Verify_NoAttempts"); } }
 
         /// <summary>Yapılacak iş penceresi: başlık.</summary>
         public static string TaskDialog_Title { get { return Get("TaskDialog_Title"); } }
@@ -2698,15 +2251,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Son tarih kısayolu: tarihsiz.</summary>
         public static string Task_DueNone { get { return Get("Task_DueNone"); } }
 
-        /// <summary>Yapılacak iş penceresi: ilgili doğrulama maddesi.</summary>
-        public static string Task_FieldItem { get { return Get("Task_FieldItem"); } }
-
-        /// <summary>Yapılacak iş penceresi: ilgili madde ipucu.</summary>
-        public static string Task_ItemHint { get { return Get("Task_ItemHint"); } }
-
-        /// <summary>İlgili madde: seçilmedi.</summary>
-        public static string Task_NoItem { get { return Get("Task_NoItem"); } }
-
         /// <summary>Zaman çizelgesi: yapılacak iş ekle düğmesi.</summary>
         public static string Timeline_AddTask { get { return Get("Timeline_AddTask"); } }
 
@@ -2739,9 +2283,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Zaman çizelgesi kartı: notta aç düğmesinin ipucu.</summary>
         public static string Timeline_OpenNote { get { return Get("Timeline_OpenNote"); } }
-
-        /// <summary>Doğrulama satırı menüsü: maddenin dosyasını aç.</summary>
-        public static string Verify_OpenInFile { get { return Get("Verify_OpenInFile"); } }
 
         /// <summary>Kayıt penceresi: olay seçiliyken açıklama.</summary>
         public static string Journal_RecordHintDone { get { return Get("Journal_RecordHintDone"); } }
@@ -2791,38 +2332,11 @@ namespace Pusula.Wpf.Properties
         /// <summary>Süzgeç.</summary>
         public static string Timeline_FilterImportant { get { return Get("Timeline_FilterImportant"); } }
 
-        /// <summary>Pencere: yapıldı / yapılacak.</summary>
-        public static string Journal_Record { get { return Get("Journal_Record"); } }
-
-        /// <summary>Pencere.</summary>
-        public static string Journal_Done { get { return Get("Journal_Done"); } }
-
-        /// <summary>Pencere.</summary>
-        public static string Journal_PlannedChoice { get { return Get("Journal_PlannedChoice"); } }
-
         /// <summary>Pencere alanı.</summary>
         public static string Journal_DateTime { get { return Get("Journal_DateTime"); } }
 
         /// <summary>Pencere ipucu.</summary>
         public static string Journal_DateTimeHint { get { return Get("Journal_DateTimeHint"); } }
-
-        /// <summary>Yapılacak seçilince ipucu.</summary>
-        public static string Journal_PlannedHint { get { return Get("Journal_PlannedHint"); } }
-
-        /// <summary>+ Yeni işlem.</summary>
-        public static string Journal_NewKind { get { return Get("Journal_NewKind"); } }
-
-        /// <summary>Yeni işlem adı yer tutucu.</summary>
-        public static string Journal_NewKindName { get { return Get("Journal_NewKindName"); } }
-
-        /// <summary>Yeni işlemi ekle.</summary>
-        public static string Journal_NewKindAdd { get { return Get("Journal_NewKindAdd"); } }
-
-        /// <summary>Yeni işlem açıklaması.</summary>
-        public static string Journal_NewKindHint { get { return Get("Journal_NewKindHint"); } }
-
-        /// <summary>Doğrulama tablosu sütun ayırıcısının ipucu.</summary>
-        public static string Verify_ColumnGripHint { get { return Get("Verify_ColumnGripHint"); } }
 
         /// <summary>Doğrulama durumu: hazırlık (jig, kablo, yazılım, altyapı).</summary>
         public static string Verify_StatusPreparing { get { return Get("Verify_StatusPreparing"); } }
@@ -2845,149 +2359,14 @@ namespace Pusula.Wpf.Properties
         /// <summary>Yöntem.</summary>
         public static string Verify_MethodDemonstration { get { return Get("Verify_MethodDemonstration"); } }
 
-        /// <summary>Yöntem.</summary>
-        public static string Verify_MethodOther { get { return Get("Verify_MethodOther"); } }
-
         /// <summary>Tür: şartnamede yazan.</summary>
         public static string Verify_KindBasic { get { return Get("Verify_KindBasic"); } }
 
         /// <summary>Tür: temel için tasarımcının koyduğu.</summary>
         public static string Verify_KindDerived { get { return Get("Verify_KindDerived"); } }
 
-        /// <summary>Grup özeti; {0} madde sayısı.</summary>
-        public static string Verify_GroupCount { get { return Get("Verify_GroupCount"); } }
-
-        /// <summary>Grup özeti; {0} kalan.</summary>
-        public static string Verify_Failed { get { return Get("Verify_Failed"); } }
-
-        /// <summary>Açılan satır: plan özeti altyapı.</summary>
-        public static string Verify_PlanFacility { get { return Get("Verify_PlanFacility"); } }
-
-        /// <summary>Açılan satır: plan yok.</summary>
-        public static string Verify_PlanEmpty { get { return Get("Verify_PlanEmpty"); } }
-
-        /// <summary>Açılan satır: rapor yok.</summary>
-        public static string Verify_ReportEmpty { get { return Get("Verify_ReportEmpty"); } }
-
-        /// <summary>Doküman numarası yok.</summary>
-        public static string Verify_DocNone { get { return Get("Verify_DocNone"); } }
-
-        /// <summary>Doküman yayınlandı (revizyon eki).</summary>
-        public static string Verify_DocPublished { get { return Get("Verify_DocPublished"); } }
-
-        /// <summary>Doküman hazırlanıyor (_XX ya da sonu rakamlı).</summary>
-        public static string Verify_DocDraft { get { return Get("Verify_DocDraft"); } }
-
-        /// <summary>Doküman türü.</summary>
-        public static string Verify_DocRequirement { get { return Get("Verify_DocRequirement"); } }
-
-        /// <summary>Doküman türü.</summary>
-        public static string Verify_DocDesigner { get { return Get("Verify_DocDesigner"); } }
-
-        /// <summary>Doküman türü.</summary>
-        public static string Verify_DocPlan { get { return Get("Verify_DocPlan"); } }
-
-        /// <summary>Doküman türü.</summary>
-        public static string Verify_DocReport { get { return Get("Verify_DocReport"); } }
-
-        /// <summary>Doküman alanı yer tutucusu.</summary>
-        public static string Verify_DocRequirementHint { get { return Get("Verify_DocRequirementHint"); } }
-
-        /// <summary>Doküman alanı yer tutucusu.</summary>
-        public static string Verify_DocDesignerHint { get { return Get("Verify_DocDesignerHint"); } }
-
-        /// <summary>Doküman alanı yer tutucusu.</summary>
-        public static string Verify_DocPlanHint { get { return Get("Verify_DocPlanHint"); } }
-
-        /// <summary>Doküman alanı yer tutucusu.</summary>
-        public static string Verify_DocReportHint { get { return Get("Verify_DocReportHint"); } }
-
-        /// <summary>Durum çubuğu.</summary>
-        public static string Verify_DocsSaved { get { return Get("Verify_DocsSaved"); } }
-
-        /// <summary>Doküman düğmesi ve pencere başlığı.</summary>
-        public static string Verify_Documents { get { return Get("Verify_Documents"); } }
-
-        /// <summary>Açılan satır: bu temele bağlı türetilmiş maddeler.</summary>
-        public static string Verify_Children { get { return Get("Verify_Children"); } }
-
-        /// <summary>Sütun başlığı.</summary>
-        public static string Verify_ColRequirement { get { return Get("Verify_ColRequirement"); } }
-
-        /// <summary>Sütun başlığı.</summary>
-        public static string Verify_ColKind { get { return Get("Verify_ColKind"); } }
-
-        /// <summary>Sütun başlığı.</summary>
-        public static string Verify_ColMethod { get { return Get("Verify_ColMethod"); } }
-
-        /// <summary>Sütun başlığı.</summary>
-        public static string Verify_ColPlan { get { return Get("Verify_ColPlan"); } }
-
-        /// <summary>Sütun başlığı.</summary>
-        public static string Verify_ColReport { get { return Get("Verify_ColReport"); } }
-
-        /// <summary>Pencere alanı.</summary>
-        public static string Verify_FieldTitle { get { return Get("Verify_FieldTitle"); } }
-
-        /// <summary>Pencere alanı.</summary>
-        public static string Verify_FieldDescription { get { return Get("Verify_FieldDescription"); } }
-
-        /// <summary>Pencere alanı.</summary>
-        public static string Verify_FieldRequirement { get { return Get("Verify_FieldRequirement"); } }
-
-        /// <summary>Pencere alanı.</summary>
-        public static string Verify_FieldSource { get { return Get("Verify_FieldSource"); } }
-
-        /// <summary>Pencere alanı.</summary>
-        public static string Verify_FieldKind { get { return Get("Verify_FieldKind"); } }
-
-        /// <summary>Pencere alanı.</summary>
-        public static string Verify_FieldParent { get { return Get("Verify_FieldParent"); } }
-
-        /// <summary>Pencere alanı.</summary>
-        public static string Verify_FieldMethod { get { return Get("Verify_FieldMethod"); } }
-
-        /// <summary>Pencere alanı.</summary>
-        public static string Verify_FieldPlanReport { get { return Get("Verify_FieldPlanReport"); } }
-
-        /// <summary>Yer tutucu.</summary>
-        public static string Verify_PlaceholderTitle { get { return Get("Verify_PlaceholderTitle"); } }
-
-        /// <summary>Yer tutucu.</summary>
-        public static string Verify_PlaceholderDescription { get { return Get("Verify_PlaceholderDescription"); } }
-
-        /// <summary>Yer tutucu.</summary>
-        public static string Verify_PlaceholderRequirement { get { return Get("Verify_PlaceholderRequirement"); } }
-
-        /// <summary>Yer tutucu.</summary>
-        public static string Verify_PlaceholderSource { get { return Get("Verify_PlaceholderSource"); } }
-
-        /// <summary>Yer tutucu.</summary>
-        public static string Verify_PlaceholderTp { get { return Get("Verify_PlaceholderTp"); } }
-
-        /// <summary>Yer tutucu.</summary>
-        public static string Verify_PlaceholderTr { get { return Get("Verify_PlaceholderTr"); } }
-
         /// <summary>Doğrulama durumu: Planlandı.</summary>
         public static string Verify_StatusPlanned { get { return Get("Verify_StatusPlanned"); } }
-
-        /// <summary>Sütun / alan: test planı numarası.</summary>
-        public static string Verify_FieldTpNo { get { return Get("Verify_FieldTpNo"); } }
-
-        /// <summary>Sütun / alan: test raporu numarası.</summary>
-        public static string Verify_FieldTrNo { get { return Get("Verify_FieldTrNo"); } }
-
-        /// <summary>Pencerede TG / TP / TR numaralarının alanı.</summary>
-        public static string Verify_FieldDocs { get { return Get("Verify_FieldDocs"); } }
-
-        /// <summary>Doküman no alanının açıklaması.</summary>
-        public static string Verify_DocsHint { get { return Get("Verify_DocsHint"); } }
-
-        /// <summary>Metni boş satırda (yalnız alt grup) gösterilen yazı.</summary>
-        public static string Verify_TextLater { get { return Get("Verify_TextLater"); } }
-
-        /// <summary>Metin ve alt grup boşken hata.</summary>
-        public static string Verify_TextOrSubGroup { get { return Get("Verify_TextOrSubGroup"); } }
 
         /// <summary>Doğrulama durumu: Yapılıyor.</summary>
         public static string Verify_StatusInProgress { get { return Get("Verify_StatusInProgress"); } }
@@ -2998,65 +2377,11 @@ namespace Pusula.Wpf.Properties
         /// <summary>Doğrulama durumu: Kapsam dışı (ilerlemeye sayılmaz).</summary>
         public static string Verify_StatusNotApplicable { get { return Get("Verify_StatusNotApplicable"); } }
 
-        /// <summary>Düzenleme penceresi başlığı.</summary>
-        public static string Verify_EditTitle { get { return Get("Verify_EditTitle"); } }
-
-        /// <summary>Düzenleme penceresi onay düğmesi.</summary>
-        public static string Verify_Save { get { return Get("Verify_Save"); } }
-
-        /// <summary>Satır menüsü: düzenle.</summary>
-        public static string Verify_Edit { get { return Get("Verify_Edit"); } }
-
-        /// <summary>Satır menüsü / onay düğmesi: sil.</summary>
-        public static string Verify_Delete { get { return Get("Verify_Delete"); } }
-
-        /// <summary>Silme onayı başlığı.</summary>
-        public static string Verify_DeleteTitle { get { return Get("Verify_DeleteTitle"); } }
-
-        /// <summary>Silme onayı metni; {0} numara, {1} madde.</summary>
-        public static string Verify_DeleteText { get { return Get("Verify_DeleteText"); } }
-
-        /// <summary>Durum çubuğu: madde silindi.</summary>
-        public static string Verify_Deleted { get { return Get("Verify_Deleted"); } }
-
-        /// <summary>Durum çubuğu: madde güncellendi.</summary>
-        public static string Verify_Updated { get { return Get("Verify_Updated"); } }
-
-        /// <summary>Durum çubuğu: durum değişti; {0} numara, {1} yeni durum.</summary>
-        public static string Verify_StatusSet { get { return Get("Verify_StatusSet"); } }
-
-        /// <summary>Satır bulunamadı.</summary>
-        public static string Verify_Missing { get { return Get("Verify_Missing"); } }
-
-        /// <summary>Gereksinim md dosyasını açan düğme.</summary>
-        public static string Verify_OpenFile { get { return Get("Verify_OpenFile"); } }
-
-        /// <summary>Dosyayı aç ipucu.</summary>
-        public static string Verify_OpenFileHint { get { return Get("Verify_OpenFileHint"); } }
-
-        /// <summary>Durum etiketinin ipucu.</summary>
-        public static string Verify_StatusHint { get { return Get("Verify_StatusHint"); } }
-
-        /// <summary>Satır menü düğmesinin ipucu.</summary>
-        public static string Verify_RowMenuHint { get { return Get("Verify_RowMenuHint"); } }
-
-        /// <summary>Alt grup listesinin sonundaki yeni ekleme seçeneği.</summary>
-        public static string Verify_NewSubGroup { get { return Get("Verify_NewSubGroup"); } }
-
-        /// <summary>Altyapı listesinin sonundaki yeni ekleme seçeneği.</summary>
-        public static string Verify_NewFacility { get { return Get("Verify_NewFacility"); } }
-
         /// <summary>Sorun: birim alanı.</summary>
         public static string Issue_Unit { get { return Get("Issue_Unit"); } }
 
         /// <summary>Sorun: birim alanının açıklaması.</summary>
         public static string Issue_UnitHint { get { return Get("Issue_UnitHint"); } }
-
-        /// <summary>Sorun: ilgili madde alanı.</summary>
-        public static string Issue_Item { get { return Get("Issue_Item"); } }
-
-        /// <summary>Sorun: ilgili madde alanının açıklaması.</summary>
-        public static string Issue_ItemHint { get { return Get("Issue_ItemHint"); } }
 
         /// <summary>Sorun: durum alanı.</summary>
         public static string Issue_Status { get { return Get("Issue_Status"); } }
@@ -3111,9 +2436,6 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>Fotoğraf görünüşü: etiket (_etiket).</summary>
         public static string Photo_Label { get { return Get("Photo_Label"); } }
-
-        /// <summary>TEÜ görünümünde fotoğraf klasörünü açan düğme.</summary>
-        public static string Photo_Folder { get { return Get("Photo_Folder"); } }
 
         /// <summary>İş penceresi (ana sayfadan): stok alanı.</summary>
         public static string Task_Stock { get { return Get("Task_Stock"); } }
@@ -3205,266 +2527,14 @@ namespace Pusula.Wpf.Properties
         /// <summary>Ekleme penceresi: kullanım yeri arama kutusunun ipucu.</summary>
         public static string Inv_UsePlacePlaceholder { get { return Get("Inv_UsePlacePlaceholder"); } }
 
-        /// <summary>Doğrulamalar: durum süzgecinin etiketi.</summary>
-        public static string Verify_FilterStatus { get { return Get("Verify_FilterStatus"); } }
-
-        /// <summary>Doğrulamalar: sıralama etiketi.</summary>
-        public static string Verify_SortBy { get { return Get("Verify_SortBy"); } }
-
-        /// <summary>Sıralama: tablodaki # sırası.</summary>
-        public static string Verify_SortNumber { get { return Get("Verify_SortNumber"); } }
-
-        /// <summary>Sıralama: TG no (DGÖ-2, DGÖ-10 sayı sırasıyla).</summary>
-        public static string Verify_SortTg { get { return Get("Verify_SortTg"); } }
-
-        /// <summary>Sıralama: önce Kaldı / Tekrarlanacak, sonda Geçti / Kapsam dışı.</summary>
-        public static string Verify_SortStatus { get { return Get("Verify_SortStatus"); } }
-
-        /// <summary>Sıralama: başlığa göre.</summary>
-        public static string Verify_SortTitle { get { return Get("Verify_SortTitle"); } }
-
-        /// <summary>Durum süzgeci kutusu: birden çok durum seçiliyken; {0} sayı.</summary>
-        public static string Verify_FilterStatusCount { get { return Get("Verify_FilterStatusCount"); } }
-
-        /// <summary>Doğrulamalar: görünen / toplam madde.</summary>
-        public static string Verify_Shown { get { return Get("Verify_Shown"); } }
-
         /// <summary>Durum süzgeci: bütün işaretleri kaldırır.</summary>
         public static string Verify_FilterClear { get { return Get("Verify_FilterClear"); } }
-
-        /// <summary>Test planı penceresi başlığı; {0} madde (TG no).</summary>
-        public static string Verify_PlanTitle { get { return Get("Verify_PlanTitle"); } }
-
-        /// <summary>Test planı penceresi: plan madde numarası.</summary>
-        public static string Verify_PlanNo { get { return Get("Verify_PlanNo"); } }
-
-        /// <summary>Test planı penceresi: plandaki açıklama.</summary>
-        public static string Verify_PlanDescription { get { return Get("Verify_PlanDescription"); } }
-
-        /// <summary>Test planı penceresi: not (jig, SN, dikkat edilecekler).</summary>
-        public static string Verify_PlanNote { get { return Get("Verify_PlanNote"); } }
-
-        /// <summary>Test planı penceresi: alt ipucu.</summary>
-        public static string Verify_PlanHint { get { return Get("Verify_PlanHint"); } }
-
-        /// <summary>Test planı kartı: Düzenle ipucu.</summary>
-        public static string Verify_PlanEditHint { get { return Get("Verify_PlanEditHint"); } }
-
-        /// <summary>Test planı kartı: plan yokken düğme.</summary>
-        public static string Verify_PlanAdd { get { return Get("Verify_PlanAdd"); } }
-
-        /// <summary>Durum çubuğu: plan kaydedildi; {0} madde.</summary>
-        public static string Verify_PlanSaved { get { return Get("Verify_PlanSaved"); } }
-
-        /// <summary>Satır menüsü: test planı penceresini açar.</summary>
-        public static string Verify_PlanMenu { get { return Get("Verify_PlanMenu"); } }
-
-        /// <summary>Açık satır: madde penceresini açar.</summary>
-        public static string Verify_EditItem { get { return Get("Verify_EditItem"); } }
-
-        /// <summary>Test planı kartı: plan yokken.</summary>
-        public static string Verify_PlanNone { get { return Get("Verify_PlanNone"); } }
-
-        /// <summary>Test raporu kartı: rapor yokken.</summary>
-        public static string Verify_ReportNone { get { return Get("Verify_ReportNone"); } }
-
-        /// <summary>Test raporu kartı: rapor yokken düğme.</summary>
-        public static string Verify_ReportAdd { get { return Get("Verify_ReportAdd"); } }
-
-        /// <summary>Test raporu kartı: düzenle ipucu.</summary>
-        public static string Verify_ReportEditHint { get { return Get("Verify_ReportEditHint"); } }
-
-        /// <summary>Test raporu kartı: sonucun yerini açar.</summary>
-        public static string Verify_ResultOpen { get { return Get("Verify_ResultOpen"); } }
-
-        /// <summary>Test raporu penceresi başlığı; {0} madde.</summary>
-        public static string Verify_ReportTitle { get { return Get("Verify_ReportTitle"); } }
-
-        /// <summary>Test sonucu: rapor / sonuç hazırlanmadı (durumu değiştirmez).</summary>
-        public static string Verify_ResultNotReady { get { return Get("Verify_ResultNotReady"); } }
-
-        /// <summary>Durum çubuğu: rapor kaydedildi; {0} madde.</summary>
-        public static string Verify_ReportSaved { get { return Get("Verify_ReportSaved"); } }
-
-        /// <summary>Durum çubuğu: sonuç klasörü / dosyası yok; {0} yol.</summary>
-        public static string Verify_ResultPathMissing { get { return Get("Verify_ResultPathMissing"); } }
-
-        /// <summary>Test raporu penceresi: rapor madde numarası.</summary>
-        public static string Verify_ReportNo { get { return Get("Verify_ReportNo"); } }
-
-        /// <summary>Test raporu penceresi: test sonucu.</summary>
-        public static string Verify_ReportResult { get { return Get("Verify_ReportResult"); } }
-
-        /// <summary>Test raporu penceresi: ölçüm klasörü ya da dosya.</summary>
-        public static string Verify_ResultPath { get { return Get("Verify_ResultPath"); } }
-
-        /// <summary>Sonucun yeri kutusu ipucu.</summary>
-        public static string Verify_ResultPathPlaceholder { get { return Get("Verify_ResultPathPlaceholder"); } }
-
-        /// <summary>Sonucun yeri: alt ipucu.</summary>
-        public static string Verify_ResultPathHint { get { return Get("Verify_ResultPathHint"); } }
-
-        /// <summary>Test raporu penceresi: alt ipucu.</summary>
-        public static string Verify_ReportHint { get { return Get("Verify_ReportHint"); } }
-
-        /// <summary>Satır menüsü: test raporu penceresini açar.</summary>
-        public static string Verify_ReportMenu { get { return Get("Verify_ReportMenu"); } }
 
         /// <summary>Fotoğraflar: kapak yokken genel resmin altındaki ipucu; {0} stok no.</summary>
         public static string Stock_NoCoverPattern { get { return Get("Stock_NoCoverPattern"); } }
 
         /// <summary>Fotoğraflar: numarasız (görünmeyen) fotoğraf sayısı.</summary>
         public static string Stock_PhotosHidden { get { return Get("Stock_PhotosHidden"); } }
-
-        /// <summary>Fotoğraflar: görünmeyenler ipucu.</summary>
-        public static string Stock_PhotosHiddenHint { get { return Get("Stock_PhotosHiddenHint"); } }
-
-        /// <summary>Plan / rapor kartı: md dosyasını açar (madde bölümü orada).</summary>
-        public static string Verify_Detail { get { return Get("Verify_Detail"); } }
-
-        /// <summary>Plan / rapor kartı: Ayrıntı ipucu.</summary>
-        public static string Verify_DetailHint { get { return Get("Verify_DetailHint"); } }
-
-        /// <summary>Kapsama uyarısı; {0} sayı, {1} TG no listesi.</summary>
-        public static string Verify_CoverageNoPlan { get { return Get("Verify_CoverageNoPlan"); } }
-
-        /// <summary>Kapsama uyarısı; {0} sayı, {1} TP no listesi.</summary>
-        public static string Verify_CoverageNoReport { get { return Get("Verify_CoverageNoReport"); } }
-
-        /// <summary>Kapsama uyarısı; {0} sayı, {1} TR no listesi.</summary>
-        public static string Verify_CoverageReportNoPlan { get { return Get("Verify_CoverageReportNoPlan"); } }
-
-        /// <summary>Plan satırı: bağlı gereksinim yok.</summary>
-        public static string Verify_NoRequirement { get { return Get("Verify_NoRequirement"); } }
-
-        /// <summary>Plan / gereksinim satırı: bağlı rapor yok.</summary>
-        public static string Verify_NoReport { get { return Get("Verify_NoReport"); } }
-
-        /// <summary>Gereksinim / rapor satırı: bağlı plan yok.</summary>
-        public static string Verify_NoPlan { get { return Get("Verify_NoPlan"); } }
-
-        /// <summary>Excel'e aktarma: Export_Button.</summary>
-        public static string Export_Button { get { return Get("Export_Button"); } }
-
-        /// <summary>Excel'e aktarma: Export_Hint.</summary>
-        public static string Export_Hint { get { return Get("Export_Hint"); } }
-
-        /// <summary>Excel'e aktarma: Export_PlanSuffix.</summary>
-        public static string Export_PlanSuffix { get { return Get("Export_PlanSuffix"); } }
-
-        /// <summary>Excel'e aktarma: Export_ReportSuffix.</summary>
-        public static string Export_ReportSuffix { get { return Get("Export_ReportSuffix"); } }
-
-        /// <summary>Excel'e aktarma: Export_RequirementTexts.</summary>
-        public static string Export_RequirementTexts { get { return Get("Export_RequirementTexts"); } }
-
-        /// <summary>Excel'e aktarma: Export_Done.</summary>
-        public static string Export_Done { get { return Get("Export_Done"); } }
-
-        /// <summary>Bağ seçimi: Link_ReqCount.</summary>
-        public static string Link_ReqCount { get { return Get("Link_ReqCount"); } }
-
-        /// <summary>Bağ seçimi: Link_ReqNone.</summary>
-        public static string Link_ReqNone { get { return Get("Link_ReqNone"); } }
-
-        /// <summary>Bağ seçimi: Link_PlanCount.</summary>
-        public static string Link_PlanCount { get { return Get("Link_PlanCount"); } }
-
-        /// <summary>Bağ seçimi: Link_PlanNone.</summary>
-        public static string Link_PlanNone { get { return Get("Link_PlanNone"); } }
-
-        /// <summary>Bağ seçimi: Link_AddReq.</summary>
-        public static string Link_AddReq { get { return Get("Link_AddReq"); } }
-
-        /// <summary>Bağ seçimi: Link_AddPlan.</summary>
-        public static string Link_AddPlan { get { return Get("Link_AddPlan"); } }
-
-        /// <summary>Bağ seçimi: Link_ReqEmptyHint.</summary>
-        public static string Link_ReqEmptyHint { get { return Get("Link_ReqEmptyHint"); } }
-
-        /// <summary>Bağ seçimi: Link_PlanEmptyHint.</summary>
-        public static string Link_PlanEmptyHint { get { return Get("Link_PlanEmptyHint"); } }
-
-        /// <summary>Bağ seçimi: Link_Remove.</summary>
-        public static string Link_Remove { get { return Get("Link_Remove"); } }
-
-        /// <summary>Bağ seçimi: Link_NothingToAdd.</summary>
-        public static string Link_NothingToAdd { get { return Get("Link_NothingToAdd"); } }
-
-        /// <summary>Plan / rapor penceresi ipucu: Verify_TpPlaceholder.</summary>
-        public static string Verify_TpPlaceholder { get { return Get("Verify_TpPlaceholder"); } }
-
-        /// <summary>Plan / rapor penceresi ipucu: Verify_TrPlaceholder.</summary>
-        public static string Verify_TrPlaceholder { get { return Get("Verify_TrPlaceholder"); } }
-
-        /// <summary>Plan / rapor penceresi ipucu: Verify_PlanDescPlaceholder.</summary>
-        public static string Verify_PlanDescPlaceholder { get { return Get("Verify_PlanDescPlaceholder"); } }
-
-        /// <summary>Plan / rapor penceresi ipucu: Verify_PlanNotePlaceholder.</summary>
-        public static string Verify_PlanNotePlaceholder { get { return Get("Verify_PlanNotePlaceholder"); } }
-
-        /// <summary>Plan / rapor penceresi ipucu: Verify_ReportDescPlaceholder.</summary>
-        public static string Verify_ReportDescPlaceholder { get { return Get("Verify_ReportDescPlaceholder"); } }
-
-        /// <summary>Plan / rapor penceresi ipucu: Verify_ReportNotePlaceholder.</summary>
-        public static string Verify_ReportNotePlaceholder { get { return Get("Verify_ReportNotePlaceholder"); } }
-
-        /// <summary>Bağ durumu: Verify_PillNoResult.</summary>
-        public static string Verify_PillNoResult { get { return Get("Verify_PillNoResult"); } }
-
-        /// <summary>Bağ durumu: Verify_CoverageReqNoResult.</summary>
-        public static string Verify_CoverageReqNoResult { get { return Get("Verify_CoverageReqNoResult"); } }
-
-        /// <summary>Bağ durumu: Verify_CoveragePlanNoResult.</summary>
-        public static string Verify_CoveragePlanNoResult { get { return Get("Verify_CoveragePlanNoResult"); } }
-
-        /// <summary>Rapor ayrıntısı: Verify_DetailPlans.</summary>
-        public static string Verify_DetailPlans { get { return Get("Verify_DetailPlans"); } }
-
-        /// <summary>Rapor ayrıntısı: Verify_ReportDetailEmpty.</summary>
-        public static string Verify_ReportDetailEmpty { get { return Get("Verify_ReportDetailEmpty"); } }
-
-        /// <summary>Rapor ayrıntısı: Verify_OpenResultFolder.</summary>
-        public static string Verify_OpenResultFolder { get { return Get("Verify_OpenResultFolder"); } }
-
-        /// <summary>Standart / aramalı kutu: Verify_TypeFunctional.</summary>
-        public static string Verify_TypeFunctional { get { return Get("Verify_TypeFunctional"); } }
-
-        /// <summary>Standart / aramalı kutu: Verify_TypeEnvironment.</summary>
-        public static string Verify_TypeEnvironment { get { return Get("Verify_TypeEnvironment"); } }
-
-        /// <summary>Standart / aramalı kutu: Verify_TypeEmc.</summary>
-        public static string Verify_TypeEmc { get { return Get("Verify_TypeEmc"); } }
-
-        /// <summary>Standart / aramalı kutu: Verify_TypeOther.</summary>
-        public static string Verify_TypeOther { get { return Get("Verify_TypeOther"); } }
-
-        /// <summary>Standart / aramalı kutu: Verify_FieldTestType.</summary>
-        public static string Verify_FieldTestType { get { return Get("Verify_FieldTestType"); } }
-
-        /// <summary>Standart / aramalı kutu: Verify_FieldStandard.</summary>
-        public static string Verify_FieldStandard { get { return Get("Verify_FieldStandard"); } }
-
-        /// <summary>Standart / aramalı kutu: Verify_FieldStandardMethod.</summary>
-        public static string Verify_FieldStandardMethod { get { return Get("Verify_FieldStandardMethod"); } }
-
-        /// <summary>Standart / aramalı kutu: Verify_FieldProcedure.</summary>
-        public static string Verify_FieldProcedure { get { return Get("Verify_FieldProcedure"); } }
-
-        /// <summary>Standart / aramalı kutu: Standard_Placeholder.</summary>
-        public static string Standard_Placeholder { get { return Get("Standard_Placeholder"); } }
-
-        /// <summary>Standart / aramalı kutu: Standard_MethodPlaceholder.</summary>
-        public static string Standard_MethodPlaceholder { get { return Get("Standard_MethodPlaceholder"); } }
-
-        /// <summary>Standart / aramalı kutu: Standard_ProcedurePlaceholder.</summary>
-        public static string Standard_ProcedurePlaceholder { get { return Get("Standard_ProcedurePlaceholder"); } }
-
-        /// <summary>Standart / aramalı kutu: Standard_FileHeader.</summary>
-        public static string Standard_FileHeader { get { return Get("Standard_FileHeader"); } }
-
-        /// <summary>Standart / aramalı kutu: Standard_Procedure.</summary>
-        public static string Standard_Procedure { get { return Get("Standard_Procedure"); } }
 
         /// <summary>Standart / aramalı kutu: SearchPick_Placeholder.</summary>
         public static string SearchPick_Placeholder { get { return Get("SearchPick_Placeholder"); } }
@@ -3475,242 +2545,8 @@ namespace Pusula.Wpf.Properties
         /// <summary>Standart / aramalı kutu: SearchPick_Add.</summary>
         public static string SearchPick_Add { get { return Get("SearchPick_Add"); } }
 
-        /// <summary>Standart / aramalı kutu: Export_Standard.</summary>
-        public static string Export_Standard { get { return Get("Export_Standard"); } }
-
         /// <summary>Excel içe aktarma: dosya seçme süzgeci.</summary>
         public static string Import_Filter { get { return Get("Import_Filter"); } }
-
-        /// <summary>Excel içe aktarma: Import_Button.</summary>
-        public static string Import_Button { get { return Get("Import_Button"); } }
-
-        /// <summary>Excel içe aktarma: Import_Hint.</summary>
-        public static string Import_Hint { get { return Get("Import_Hint"); } }
-
-        /// <summary>Excel içe aktarma: Import_Title.</summary>
-        public static string Import_Title { get { return Get("Import_Title"); } }
-
-        /// <summary>Excel içe aktarma: Import_Confirm.</summary>
-        public static string Import_Confirm { get { return Get("Import_Confirm"); } }
-
-        /// <summary>Excel içe aktarma: Import_Summary.</summary>
-        public static string Import_Summary { get { return Get("Import_Summary"); } }
-
-        /// <summary>Excel içe aktarma: Import_Rule.</summary>
-        public static string Import_Rule { get { return Get("Import_Rule"); } }
-
-        /// <summary>Excel içe aktarma: Import_NoHeader.</summary>
-        public static string Import_NoHeader { get { return Get("Import_NoHeader"); } }
-
-        /// <summary>Excel içe aktarma: Import_Done.</summary>
-        public static string Import_Done { get { return Get("Import_Done"); } }
-
-        /// <summary>Plan ayrıntısı: gereksinimler başlığı.</summary>
-        public static string Verify_DetailRequirements { get { return Get("Verify_DetailRequirements"); } }
-
-        /// <summary>Plan ayrıntısı: raporlar başlığı.</summary>
-        public static string Verify_DetailReports { get { return Get("Verify_DetailReports"); } }
-
-        /// <summary>Plan ayrıntısı: md ayrıntısı başlığı.</summary>
-        public static string Verify_DetailText { get { return Get("Verify_DetailText"); } }
-
-        /// <summary>Plan ayrıntısı: md ayrıntısı yokken ipucu.</summary>
-        public static string Verify_DetailEmpty { get { return Get("Verify_DetailEmpty"); } }
-
-        /// <summary>Rapor tablosu: tarih sütunu.</summary>
-        public static string Verify_ColDate { get { return Get("Verify_ColDate"); } }
-
-        /// <summary>Rapor tablosu: birim (seri no) sütunu.</summary>
-        public static string Verify_ColUnit { get { return Get("Verify_ColUnit"); } }
-
-        /// <summary>Rapor penceresi: birim kutusu ipucu.</summary>
-        public static string Verify_UnitPlaceholder { get { return Get("Verify_UnitPlaceholder"); } }
-
-        /// <summary>Doğrulama: elle durumun yanında hesaplanan durum ("hesap: Geçti").</summary>
-        public static string Verify_AutoStatus { get { return Get("Verify_AutoStatus"); } }
-
-        /// <summary>Doğrulama: elle durum ipucu.</summary>
-        public static string Verify_ManualStatusHint { get { return Get("Verify_ManualStatusHint"); } }
-
-        /// <summary>Durum çubuğu: taşıma yapıldı.</summary>
-        public static string Verify_Migrated { get { return Get("Verify_Migrated"); } }
-
-        /// <summary>Doğrulama sekmesi: gereksinimler görünümü.</summary>
-        public static string Verify_ViewRequirements { get { return Get("Verify_ViewRequirements"); } }
-
-        /// <summary>Doğrulama sekmesi: gereksinimler alt yazısı.</summary>
-        public static string Verify_ViewRequirementsHint { get { return Get("Verify_ViewRequirementsHint"); } }
-
-        /// <summary>Doğrulama sekmesi: plan görünümü.</summary>
-        public static string Verify_ViewPlan { get { return Get("Verify_ViewPlan"); } }
-
-        /// <summary>Doğrulama sekmesi: plan alt yazısı.</summary>
-        public static string Verify_ViewPlanHint { get { return Get("Verify_ViewPlanHint"); } }
-
-        /// <summary>Doğrulama sekmesi: rapor görünümü.</summary>
-        public static string Verify_ViewReport { get { return Get("Verify_ViewReport"); } }
-
-        /// <summary>Doğrulama sekmesi: rapor alt yazısı.</summary>
-        public static string Verify_ViewReportHint { get { return Get("Verify_ViewReportHint"); } }
-
-        /// <summary>Gereksinimler görünümü: Rapor sütununu açar.</summary>
-        public static string Verify_ShowReports { get { return Get("Verify_ShowReports"); } }
-
-        /// <summary>Rapor görünümü: Gereksinimler sütununu açar.</summary>
-        public static string Verify_ShowRequirements { get { return Get("Verify_ShowRequirements"); } }
-
-        /// <summary>Plan / rapor tablosu: gereksinimler sütunu.</summary>
-        public static string Verify_ColRequirements { get { return Get("Verify_ColRequirements"); } }
-
-        /// <summary>Plan / rapor tablosu: açıklama sütunu.</summary>
-        public static string Verify_ColDescription { get { return Get("Verify_ColDescription"); } }
-
-        /// <summary>Rapor tablosu: sonuç sütunu.</summary>
-        public static string Verify_ColResult { get { return Get("Verify_ColResult"); } }
-
-        /// <summary>Rapor tablosu: sonucun yeri sütunu.</summary>
-        public static string Verify_ColResultPath { get { return Get("Verify_ColResultPath"); } }
-
-        /// <summary>Plan görünümü: boş.</summary>
-        public static string Verify_PlanEmptyList { get { return Get("Verify_PlanEmptyList"); } }
-
-        /// <summary>Rapor görünümü: boş.</summary>
-        public static string Verify_ReportEmptyList { get { return Get("Verify_ReportEmptyList"); } }
-
-        /// <summary>Plan maddesi penceresi başlığı (yeni).</summary>
-        public static string Verify_PlanItemTitle { get { return Get("Verify_PlanItemTitle"); } }
-
-        /// <summary>Plan maddesi penceresi başlığı; {0} TP no.</summary>
-        public static string Verify_PlanItemTitleFor { get { return Get("Verify_PlanItemTitleFor"); } }
-
-        /// <summary>Rapor maddesi penceresi başlığı (yeni).</summary>
-        public static string Verify_ReportItemTitle { get { return Get("Verify_ReportItemTitle"); } }
-
-        /// <summary>Rapor maddesi penceresi başlığı; {0} TR no.</summary>
-        public static string Verify_ReportItemTitleFor { get { return Get("Verify_ReportItemTitleFor"); } }
-
-        /// <summary>Plan sekmesi: yeni plan maddesi düğmesi.</summary>
-        public static string Verify_PlanItemAdd { get { return Get("Verify_PlanItemAdd"); } }
-
-        /// <summary>Rapor sekmesi: yeni rapor maddesi düğmesi.</summary>
-        public static string Verify_ReportItemAdd { get { return Get("Verify_ReportItemAdd"); } }
-
-        /// <summary>Plan maddesi penceresi: gereksinim seçimi.</summary>
-        public static string Verify_FieldRequirements { get { return Get("Verify_FieldRequirements"); } }
-
-        /// <summary>Rapor maddesi penceresi: plan seçimi.</summary>
-        public static string Verify_FieldPlans { get { return Get("Verify_FieldPlans"); } }
-
-        /// <summary>Çoklu seçim: seçili yok.</summary>
-        public static string Verify_SelectedNone { get { return Get("Verify_SelectedNone"); } }
-
-        /// <summary>Çoklu seçim; {0} sayı, {1} numaralar.</summary>
-        public static string Verify_SelectedCount { get { return Get("Verify_SelectedCount"); } }
-
-        /// <summary>Çoklu seçim arama kutusu.</summary>
-        public static string Verify_SearchPlaceholder { get { return Get("Verify_SearchPlaceholder"); } }
-
-        /// <summary>Çoklu seçim: tabloda bağlı ama listede olmayan numara.</summary>
-        public static string Verify_LinkMissing { get { return Get("Verify_LinkMissing"); } }
-
-        /// <summary>Plan maddesi hatası.</summary>
-        public static string Verify_TpRequired { get { return Get("Verify_TpRequired"); } }
-
-        /// <summary>Rapor maddesi hatası.</summary>
-        public static string Verify_TrRequired { get { return Get("Verify_TrRequired"); } }
-
-        /// <summary>Madde no tekrar hatası; {0} numara.</summary>
-        public static string Verify_NoDuplicate { get { return Get("Verify_NoDuplicate"); } }
-
-        /// <summary>Durum çubuğu; {0} TP no.</summary>
-        public static string Verify_PlanItemSaved { get { return Get("Verify_PlanItemSaved"); } }
-
-        /// <summary>Durum çubuğu; {0} TR no.</summary>
-        public static string Verify_ReportItemSaved { get { return Get("Verify_ReportItemSaved"); } }
-
-        /// <summary>Durum çubuğu; {0} TP no.</summary>
-        public static string Verify_PlanItemDeleted { get { return Get("Verify_PlanItemDeleted"); } }
-
-        /// <summary>Durum çubuğu; {0} TR no.</summary>
-        public static string Verify_ReportItemDeleted { get { return Get("Verify_ReportItemDeleted"); } }
-
-        /// <summary>Durum çubuğu ek; {0} sayı.</summary>
-        public static string Verify_StatusSynced { get { return Get("Verify_StatusSynced"); } }
-
-        /// <summary>Plan / rapor maddesi silme onayı başlığı.</summary>
-        public static string Verify_DeleteLinkTitle { get { return Get("Verify_DeleteLinkTitle"); } }
-
-        /// <summary>Silme onayı; {0} TP no.</summary>
-        public static string Verify_DeletePlanText { get { return Get("Verify_DeletePlanText"); } }
-
-        /// <summary>Silme onayı; {0} TR no.</summary>
-        public static string Verify_DeleteReportText { get { return Get("Verify_DeleteReportText"); } }
-
-        /// <summary>Plan maddesi penceresi alt notu.</summary>
-        public static string Verify_PlanItemHint { get { return Get("Verify_PlanItemHint"); } }
-
-        /// <summary>Rapor maddesi penceresi alt notu.</summary>
-        public static string Verify_ReportItemHint { get { return Get("Verify_ReportItemHint"); } }
-
-        /// <summary>Plan / rapor satırı: düzenle düğmesi ipucu.</summary>
-        public static string Verify_EditHint { get { return Get("Verify_EditHint"); } }
-
-        /// <summary>Bağ süzgeci: bağlı.</summary>
-        public static string Verify_LinkHave { get { return Get("Verify_LinkHave"); } }
-
-        /// <summary>Bağ süzgeci: bağsız ya da sonuçsuz.</summary>
-        public static string Verify_LinkNone { get { return Get("Verify_LinkNone"); } }
-
-        /// <summary>Bağ süzgeci grubu: test planı.</summary>
-        public static string Verify_PillPlan { get { return Get("Verify_PillPlan"); } }
-
-        /// <summary>Bağ süzgeci grubu: test raporu.</summary>
-        public static string Verify_PillReport { get { return Get("Verify_PillReport"); } }
-
-        /// <summary>Bağ süzgeci grubu: gereksinim.</summary>
-        public static string Verify_PillRequirement { get { return Get("Verify_PillRequirement"); } }
-
-        /// <summary>Bağ süzgeci grubu: sonuç.</summary>
-        public static string Verify_PillResult { get { return Get("Verify_PillResult"); } }
-
-        /// <summary>Test planı listesinde arama.</summary>
-        public static string Verify_SearchPlans { get { return Get("Verify_SearchPlans"); } }
-
-        /// <summary>Test raporu listesinde arama.</summary>
-        public static string Verify_SearchReports { get { return Get("Verify_SearchReports"); } }
-
-        /// <summary>Kapsama uyarısı; {0} sayı, {1} TG no listesi.</summary>
-        public static string Verify_CoverageReqNoReport { get { return Get("Verify_CoverageReqNoReport"); } }
-
-        /// <summary>Kapsama uyarısı; {0} sayı, {1} TP no listesi.</summary>
-        public static string Verify_CoveragePlanNoReq { get { return Get("Verify_CoveragePlanNoReq"); } }
-
-        /// <summary>Kapsama uyarısı; {0} sayı, {1} TR no listesi.</summary>
-        public static string Verify_CoverageReportNoResult { get { return Get("Verify_CoverageReportNoResult"); } }
-
-        /// <summary>Kapsama uyarısı parçasının ipucu.</summary>
-        public static string Verify_CoverageHint { get { return Get("Verify_CoverageHint"); } }
-
-        /// <summary>Bağ kutusu: birden çok seçim; {0} sayı.</summary>
-        public static string Verify_LinkSelections { get { return Get("Verify_LinkSelections"); } }
-
-        /// <summary>Araç satırı: bağ süzgeci etiketi.</summary>
-        public static string Verify_LinkFilter { get { return Get("Verify_LinkFilter"); } }
-
-        /// <summary>Test planı sıralaması: TP no.</summary>
-        public static string Verify_SortTp { get { return Get("Verify_SortTp"); } }
-
-        /// <summary>Test planı sıralaması: önce bağı eksikler.</summary>
-        public static string Verify_SortLink { get { return Get("Verify_SortLink"); } }
-
-        /// <summary>Test raporu sıralaması: TR no.</summary>
-        public static string Verify_SortTr { get { return Get("Verify_SortTr"); } }
-
-        /// <summary>Test raporu sıralaması: önce Kaldı.</summary>
-        public static string Verify_SortResult { get { return Get("Verify_SortResult"); } }
-
-        /// <summary>Gereksinimler listesinde arama.</summary>
-        public static string Verify_SearchRequirements { get { return Get("Verify_SearchRequirements"); } }
 
         #endregion
 
@@ -3759,103 +2595,8 @@ namespace Pusula.Wpf.Properties
         /// <summary>istatistik: bekleyen talep</summary>
         public static string Stats_OpenRequests { get { return Get("Stats_OpenRequests"); } }
 
-        /// <summary>istatistik: geçti (şartlı kabul dahil)</summary>
-        public static string Stats_Passed { get { return Get("Stats_Passed"); } }
-
-        /// <summary>istatistik: kaldı (tekrarlanacak dahil)</summary>
-        public static string Stats_Failed { get { return Get("Stats_Failed"); } }
-
-        /// <summary>istatistik: planlandı, hazırlık, yapılıyor, değerlendiriliyor</summary>
-        public static string Stats_Running { get { return Get("Stats_Running"); } }
-
-        /// <summary>istatistik: bekliyor</summary>
-        public static string Stats_Pending { get { return Get("Stats_Pending"); } }
-
-        /// <summary>istatistik: plansız gereksinim</summary>
-        public static string Stats_NoPlan { get { return Get("Stats_NoPlan"); } }
-
-        /// <summary>istatistik: raporsuz plan</summary>
-        public static string Stats_NoReport { get { return Get("Stats_NoReport"); } }
-
         /// <summary>istatistik: ana sayfa ipucu</summary>
         public static string Stats_Hint { get { return Get("Stats_Hint"); } }
-
-        /// <summary>Stok doğrulama özeti: "{0} gereksinim".</summary>
-        public static string Stats_Requirements { get { return Get("Stats_Requirements"); } }
-
-        /// <summary>Stok doğrulama özeti: geçme yüzdesi "%{0}".</summary>
-        public static string Stats_Percent { get { return Get("Stats_Percent"); } }
-
-        /// <summary>Stok doğrulama özeti: sayının ipucu.</summary>
-        public static string Stats_SummaryHint { get { return Get("Stats_SummaryHint"); } }
-        /// <summary>Doküman (25.11.2026): Editor_Documents.</summary>
-        public static string Editor_Documents { get { return Get("Editor_Documents"); } }
-
-        /// <summary>Doküman (25.11.2026): Editor_DocumentsHint.</summary>
-        public static string Editor_DocumentsHint { get { return Get("Editor_DocumentsHint"); } }
-
-        /// <summary>Doküman (25.11.2026): Editor_DocumentCode.</summary>
-        public static string Editor_DocumentCode { get { return Get("Editor_DocumentCode"); } }
-
-        /// <summary>Doküman (25.11.2026): Editor_DocumentName.</summary>
-        public static string Editor_DocumentName { get { return Get("Editor_DocumentName"); } }
-
-        /// <summary>Doküman (25.11.2026): Editor_DocumentPrefix.</summary>
-        public static string Editor_DocumentPrefix { get { return Get("Editor_DocumentPrefix"); } }
-
-        /// <summary>Doküman (25.11.2026): Editor_ErrorDocumentCode.</summary>
-        public static string Editor_ErrorDocumentCode { get { return Get("Editor_ErrorDocumentCode"); } }
-
-        /// <summary>Doküman (25.11.2026): Editor_ErrorDocumentName.</summary>
-        public static string Editor_ErrorDocumentName { get { return Get("Editor_ErrorDocumentName"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_Strip.</summary>
-        public static string Doc_Strip { get { return Get("Doc_Strip"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_NotHere.</summary>
-        public static string Doc_NotHere { get { return Get("Doc_NotHere"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_NotHereHint.</summary>
-        public static string Doc_NotHereHint { get { return Get("Doc_NotHereHint"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_Draft.</summary>
-        public static string Doc_Draft { get { return Get("Doc_Draft"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_Released.</summary>
-        public static string Doc_Released { get { return Get("Doc_Released"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_PrototypeDraft.</summary>
-        public static string Doc_PrototypeDraft { get { return Get("Doc_PrototypeDraft"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_PrototypeReleased.</summary>
-        public static string Doc_PrototypeReleased { get { return Get("Doc_PrototypeReleased"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_ChangePending.</summary>
-        public static string Doc_ChangePending { get { return Get("Doc_ChangePending"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_261NotDefined.</summary>
-        public static string Doc_261NotDefined { get { return Get("Doc_261NotDefined"); } }
-
-        /// <summary>Doküman (25.11.2026): Verify_Method261.</summary>
-        public static string Verify_Method261 { get { return Get("Verify_Method261"); } }
-
-        /// <summary>Doküman (25.11.2026): Stats_Document261.</summary>
-        public static string Stats_Document261 { get { return Get("Stats_Document261"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_ChipReleased.</summary>
-        public static string Doc_ChipReleased { get { return Get("Doc_ChipReleased"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_ChipDraft.</summary>
-        public static string Doc_ChipDraft { get { return Get("Doc_ChipDraft"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_ChipMissing.</summary>
-        public static string Doc_ChipMissing { get { return Get("Doc_ChipMissing"); } }
-
-        /// <summary>Doküman (25.11.2026): Doc_ChipPreparing.</summary>
-        public static string Doc_ChipPreparing { get { return Get("Doc_ChipPreparing"); } }
-
-        /// <summary>Doküman (25.11.2026): Editor_DocumentGroup.</summary>
-        public static string Editor_DocumentGroup { get { return Get("Editor_DocumentGroup"); } }
 
         /// <summary>Envanter listesi (25.11.2026): kayıt · stoka bağlı · genel sayıları.</summary>
         public static string Inv_ListSummary { get { return Get("Inv_ListSummary"); } }
@@ -3926,9 +2667,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Alt / üst stok (25.11.2026): Stock_ComponentCycle.</summary>
         public static string Stock_ComponentCycle { get { return Get("Stock_ComponentCycle"); } }
 
-        /// <summary>Alt / üst stok (25.11.2026): Stock_ComponentMissing.</summary>
-        public static string Stock_ComponentMissing { get { return Get("Stock_ComponentMissing"); } }
-
         /// <summary>@ önerisinde mail dosyası türü (25.11.2026).</summary>
         public static string Note_KindMail { get { return Get("Note_KindMail"); } }
 
@@ -3947,18 +2685,6 @@ namespace Pusula.Wpf.Properties
         /// <summary>Sorumlular (25.11.2026): Placeholder_ResponsibleRole.</summary>
         public static string Placeholder_ResponsibleRole { get { return Get("Placeholder_ResponsibleRole"); } }
 
-        /// <summary>Süzgeç kutusu etiketi (25.11.2026): Filter_SortCaption.</summary>
-        public static string Filter_SortCaption { get { return Get("Filter_SortCaption"); } }
-
-        /// <summary>Süzgeç kutusu etiketi (25.11.2026): Verify_LinkCaptionReq.</summary>
-        public static string Verify_LinkCaptionReq { get { return Get("Verify_LinkCaptionReq"); } }
-
-        /// <summary>Süzgeç kutusu etiketi (25.11.2026): Verify_LinkCaptionPlan.</summary>
-        public static string Verify_LinkCaptionPlan { get { return Get("Verify_LinkCaptionPlan"); } }
-
-        /// <summary>Süzgeç kutusu etiketi (25.11.2026): Verify_LinkCaptionReport.</summary>
-        public static string Verify_LinkCaptionReport { get { return Get("Verify_LinkCaptionReport"); } }
-
         /// <summary>Sol liste (25.11.2026): Tree_InventoryHint.</summary>
         public static string Tree_InventoryHint { get { return Get("Tree_InventoryHint"); } }
 
@@ -3971,38 +2697,14 @@ namespace Pusula.Wpf.Properties
         /// <summary>Ana sayfa boşken özet (25.11.2026): Home_OpenTasks.</summary>
         public static string Home_OpenTasks { get { return Get("Home_OpenTasks"); } }
 
-        /// <summary>Ana sayfa boşken özet (25.11.2026): Home_PendingDocuments.</summary>
-        public static string Home_PendingDocuments { get { return Get("Home_PendingDocuments"); } }
-
         /// <summary>Ana sayfa boşken özet (25.11.2026): Home_ShowAll.</summary>
         public static string Home_ShowAll { get { return Get("Home_ShowAll"); } }
-
-        /// <summary>Gereksinim penceresi (26.11.2026): Verify_GroupEmcOnly.</summary>
-        public static string Verify_GroupEmcOnly { get { return Get("Verify_GroupEmcOnly"); } }
-
-        /// <summary>Gereksinim penceresi (26.11.2026): Verify_FieldVerification.</summary>
-        public static string Verify_FieldVerification { get { return Get("Verify_FieldVerification"); } }
-
-        /// <summary>Gereksinim penceresi (26.11.2026): Verify_ByPlan.</summary>
-        public static string Verify_ByPlan { get { return Get("Verify_ByPlan"); } }
-
-        /// <summary>Gereksinim penceresi (26.11.2026): Verify_By261.</summary>
-        public static string Verify_By261 { get { return Get("Verify_By261"); } }
-
-        /// <summary>Gereksinim penceresi (26.11.2026): Verify_261Hint.</summary>
-        public static string Verify_261Hint { get { return Get("Verify_261Hint"); } }
 
         /// <summary>İş raporu: İş raporu</summary>
         public static string Report_Open { get { return Get("Report_Open"); } }
 
         /// <summary>İş raporu: Seçilen dönemin işlerini Excel&apos;e aktarır (proje ve stoka göre süzülebilir)</summary>
         public static string Report_OpenHint { get { return Get("Report_OpenHint"); } }
-
-        /// <summary>İş raporu: İş raporu</summary>
-        public static string Report_DialogTitle { get { return Get("Report_DialogTitle"); } }
-
-        /// <summary>İş raporu: Dönem</summary>
-        public static string Report_Period { get { return Get("Report_Period"); } }
 
         /// <summary>İş raporu: Tarih</summary>
         public static string Report_Date { get { return Get("Report_Date"); } }
