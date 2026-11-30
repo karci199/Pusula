@@ -456,3 +456,15 @@ Deneme kökü: `C:\PusulaDeneme`.
 - **Kalır:** proje + stok klasörü, ana md (çoğu şey oraya yazılır), zaman çizelgesi, yapılacaklar, talepler, hangi stokta hangi jig, yazılım bilgisi (stokta, yalnız bilgi: no · tanım · rev · tarih), Rapor + Excel.
 - **Klasörler kullanıcının:** Pusula yalnız proje, stok, ana not ve `_TAKIP` açar; DOORS dokümanı vb. kullanıcı koyar. Araç ve yazılım kaydının klasörü yok; numarayla başlayan klasör varsa "Klasör" düğmesi.
 - Mock: `docs/mock/sade_stok.png` (pasif tekil anten AB-7000-0005). Adım planı onay bekliyor.
+
+### 30.11.2026 — Klasör ve araç kuralları (kullanıcı kararı)
+
+- Stok eklenince **her zaman** stok klasörü + stok md açılır (zorunlu: stok no, tanım). Alt klasörler isteğe bağlı kutular, varsayılanda işaretsiz.
+- **Stoka özel araç** (örn. o stok için yaptırılan kablaj): kaydı stokta durur, **hiç klasör açılmaz** (05_Kablaj bile); yine de tüm Kablajlar listesinde görünür ("AB-7000-0001 · stoka özel"). Ayrıntı alanları sonra, isteğe bağlı.
+- Stok md'sine tek satır bilgi (`## Kullanılanlar`): `- KB-7000-0001 · Kablaj · RF kablo seti 1 m (stoka özel) · 20.11.2026`. Pusula yalnız bu bölümü yazar.
+- **Klasörleri kullanıcı açar.** Uymaya çalışılacak düzen (Pusula zorlamaz):
+  1. Ad: `NN_Kelime_Kelime`, boşluk ve Türkçe karakter yok.
+  2. Stok altı (açtığın kadar): `01_Dokumanlar`, `02_Test_Sonuclari`, `03_Fotograflar`, `04_Kalifikasyon`, `05_Kablaj`, `06_Jigler`, `07_Yazilim`, `_ARSIV`.
+  3. Bir kayda ait klasör numarayla başlar: `05_Kablaj\KB-7000-0001_RF_set\`, `07_Yazilim\JY-7200-0101_AB\` (yazılımda sonda revizyon).
+  4. Test klasörü tarihle başlar: `02_Test_Sonuclari\2026-11-25_Yuksek_Sicaklik_SN02\`.
+  5. Ortak araçlar: `ENVANTER\Kablolar`, `Mekanik_Jigler`, `Cihazlar`, `Yazilimlar`.
