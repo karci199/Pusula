@@ -224,296 +224,6 @@ namespace Pusula.Wpf
             }
         }
 
-        // Doğrulama maddesi: hata varsa ya da "yenisini aç" işaretliyse pencere hemen yeniden açılır (metin kutusu odakta).
-        private void VerificationDialog_PrimaryButtonClick(object sender, RoutedEventArgs e)
-        {
-            if (!viewModel.ConfirmNewVerification())
-            {
-                ((FormDialog)sender).KeepOpen();
-            }
-        }
-
-        private void VerPlan_PrimaryButtonClick(object sender, RoutedEventArgs e)
-        {
-            if (!viewModel.ConfirmVerPlan())
-            {
-                ((FormDialog)sender).KeepOpen();
-            }
-        }
-
-        private void VerReport_PrimaryButtonClick(object sender, RoutedEventArgs e)
-        {
-            if (!viewModel.ConfirmVerReport())
-            {
-                ((FormDialog)sender).KeepOpen();
-            }
-        }
-
-        // Satırdaki Test raporu kartı: Rapor ekle / Düzenle.
-        private void VerReportOpen_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is VerificationRow row)
-            {
-                viewModel.OpenVerReport(row);
-            }
-        }
-
-        // Açık satırdaki Maddeyi düzenle.
-        private void VerEditRow_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is VerificationRow row)
-            {
-                viewModel.EditVerification(row);
-            }
-        }
-
-        // Satırdaki Test planı kartı: Test planı ekle / Düzenle.
-        private void VerPlanOpen_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is VerificationRow row)
-            {
-                viewModel.OpenVerPlan(row);
-            }
-        }
-
-        private void VerificationDelete_PrimaryButtonClick(object sender, RoutedEventArgs e)
-        {
-            viewModel.ConfirmDeleteVerification();
-        }
-
-        // Plan sekmesi: "+ Plan maddesi".
-        private void VerPlanNew_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.NewPlanItem();
-        }
-
-        // Rapor sekmesi: "+ Rapor maddesi".
-        private void VerReportNew_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.NewReportItem();
-        }
-
-        // Plan satırı ya da kartındaki kalem: maddeyi düzenle.
-        private void VerPlanEdit_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is PlanItem plan)
-            {
-                viewModel.EditPlanItem(plan);
-            }
-        }
-
-        // Rapor satırı ya da kartındaki kalem: maddeyi düzenle.
-        private void VerReportEdit_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is ReportItem report)
-            {
-                viewModel.EditReportItem(report);
-            }
-        }
-
-        // Bağ seçimi: ekleme kutusunda satıra tık → bağlanır (kutu açık kalır, birkaç tane art arda seçilebilir).
-        private void LinkPick_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is LinkOption option)
-            {
-                option.IsChecked = true;
-            }
-        }
-
-        // Bağ seçimi: bağlı satırdaki ✕ → bağ kalkar (madde silinmez).
-        private void LinkUnpick_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is LinkOption option)
-            {
-                option.IsChecked = false;
-            }
-        }
-
-        // Ekleme kutusu açılınca arama kutusu odaklanır.
-        private void LinkPickPopup_Opened(object sender, EventArgs e)
-        {
-            if ((sender as System.Windows.Controls.Primitives.Popup)?.Child is Border border && border.Child is StackPanel panel && panel.Children.Count > 0 && panel.Children[0] is TextBox box)
-            {
-                Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => Keyboard.Focus(box)));
-            }
-        }
-
-        // Excel'den gereksinim al (deneme): dosya seçilir, özet onaya gelir.
-        private void VerImportExcel_Click(object sender, RoutedEventArgs e)
-        {
-            var dialog = new Microsoft.Win32.OpenFileDialog { Filter = Properties.Resources.Import_Filter, CheckFileExists = true };
-            if (dialog.ShowDialog(this) == true)
-            {
-                viewModel.PrepareImport(dialog.FileName);
-            }
-        }
-
-        // Test planı / raporu: Excel'e aktar (kaydetme yeri sorulur; var olan dosyanın üzerine yazmayı pencere sorar).
-        private void VerExportPlan_Click(object sender, RoutedEventArgs e)
-        {
-            ExportTo(false);
-        }
-
-        private void VerExportReport_Click(object sender, RoutedEventArgs e)
-        {
-            ExportTo(true);
-        }
-
-        private void ExportTo(bool report)
-        {
-            var dialog = new Microsoft.Win32.SaveFileDialog
-            {
-                Filter = Properties.Resources.Import_Filter,
-                FileName = viewModel.ExportFileName(report),
-                InitialDirectory = viewModel.ExportFolder,
-                OverwritePrompt = true,
-            };
-            if (dialog.ShowDialog(this) == true)
-            {
-                if (report)
-                {
-                    viewModel.ExportReports(dialog.FileName);
-                }
-                else
-                {
-                    viewModel.ExportPlans(dialog.FileName);
-                }
-            }
-        }
-
-        private void VerImport_PrimaryButtonClick(object sender, RoutedEventArgs e)
-        {
-            viewModel.ConfirmImport();
-        }
-
-        // Plan satırına tek tık: ayrıntıyı aç / kapat; çift tık: düzenle.
-        private void VerPlanRow_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            var element = sender as FrameworkElement;
-            if (e.ClickCount == 2 && element?.Tag is PlanItem plan)
-            {
-                if (element.DataContext is PlanRow open)
-                {
-                    open.IsExpanded = false;
-                }
-
-                viewModel.EditPlanItem(plan);
-                e.Handled = true;
-            }
-            else if (e.ClickCount == 1 && element?.DataContext is PlanRow row)
-            {
-                row.IsExpanded = !row.IsExpanded;
-            }
-        }
-
-        // Rapor satırına tek tık: ayrıntıyı aç / kapat; çift tık: düzenle.
-        private void VerReportRow_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            var element = sender as FrameworkElement;
-            if (e.ClickCount == 2 && element?.Tag is ReportItem report)
-            {
-                if (element.DataContext is ReportRow open)
-                {
-                    open.IsExpanded = false;
-                }
-
-                viewModel.EditReportItem(report);
-                e.Handled = true;
-            }
-            else if (e.ClickCount == 1 && element?.DataContext is ReportRow row)
-            {
-                row.IsExpanded = !row.IsExpanded;
-            }
-        }
-
-        // Rapor kartındaki sonucun yeri: Aç.
-        private void VerReportPathOpen_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is ReportItem report)
-            {
-                viewModel.OpenReportPath(report);
-            }
-        }
-
-        // Plan maddesi penceresindeki Sil: onay sorulur.
-        private void VerPlanDelete_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.RequestDeletePlanItem();
-        }
-
-        // Rapor maddesi penceresindeki Sil: onay sorulur.
-        private void VerReportDelete_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.RequestDeleteReportItem();
-        }
-
-        private void VerLinkDelete_PrimaryButtonClick(object sender, RoutedEventArgs e)
-        {
-            viewModel.ConfirmDeleteVerLink();
-        }
-
-        // Kapsama uyarısının bir parçası: o maddeleri listeleyen süzgeç.
-        private void CoveragePart_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is CoveragePart part)
-            {
-                viewModel.ApplyCoveragePart(part);
-            }
-        }
-
-        // Bağ kutusundaki Temizle: yalnız o kutunun seçimleri.
-        private void VerLinkBoxClear_Click(object sender, RoutedEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is LinkFilterBox box)
-            {
-                viewModel.ClearLinkBox(box);
-            }
-        }
-        // Bağ süzgecini (ve aramayı) temizle.
-        private void VerLinkClear_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.ClearLinkFilter();
-        }
-
-        // Doğrulama satırı: tek tık açar / kapar (tam gereksinim, plan / rapor özeti), çift tık düzenleme penceresi.
-        private void VerificationRow_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            if (!((sender as FrameworkElement)?.DataContext is VerificationRow row))
-            {
-                return;
-            }
-
-            e.Handled = true;
-            viewModel.ToggleVerification(row);
-            if (e.ClickCount == 2)
-            {
-                // İlk tık açmıştı; çift tıkta satır eski hâline döner, düzenleme açılır.
-                viewModel.EditVerification(row);
-            }
-        }
-
-        // Doğrulama tablosu: başlıktaki ayırıcı sürüklenince sütun genişliği değişir. TG no ayırıcısı sağ kenarda (sağa çekince
-        // genişler); diğerleri sütunun sol kenarında (sola çekince genişler, gereksinim sütunu daralır).
-        private void VerificationColumn_DragDelta(object sender, DragDeltaEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.Tag is string key)
-            {
-                viewModel.VerificationColumns.Resize(key, VerificationColumns.IsLeading(key) ? e.HorizontalChange : -e.HorizontalChange);
-            }
-        }
-
-        private void VerificationColumn_DragCompleted(object sender, DragCompletedEventArgs e)
-        {
-            viewModel.SaveVerificationColumns();
-        }
-
-        // Ayırıcıya çift tık: bütün sütunlar varsayılan genişliğe döner.
-        private void VerificationColumn_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            e.Handled = true;
-            viewModel.VerificationColumns.Reset();
-            viewModel.SaveVerificationColumns();
-        }
         // Zaman çizelgesi: "+ Kayıt" penceresi (yapıldı ya da yapılacak).
         // "+ İş": gösterilen kaydın notuna yapılacak iş ekleme penceresi.
         private void TaskDialogOpen_Click(object sender, RoutedEventArgs e)
@@ -597,13 +307,6 @@ namespace Pusula.Wpf
                 var path = card.Item?.NotePath ?? card.Task?.NotePath ?? string.Empty;
                 viewModel.OpenInPusula(path);
             }
-        }
-
-        // Doğrulama satırının MD düğmesi: test gereksinimleri dosyası Pusula'nın not düzenleyicisinde açılır.
-        private void VerificationOpenNote_Click(object sender, RoutedEventArgs e)
-        {
-            e.Handled = true;
-            viewModel.OpenVerificationFileCommand.Execute(null);
         }
 
         // Kart: ölçüm klasörünü aç; sonradan dosya / klasör ekle (menü ya da sürükle-bırak).
@@ -691,15 +394,6 @@ namespace Pusula.Wpf
             }
         }
 
-        private void AttemptFolder_Click(object sender, RoutedEventArgs e)
-        {
-            e.Handled = true;
-            if (((FrameworkElement)sender).DataContext is VerificationAttempt attempt)
-            {
-                viewModel.OpenPath(attempt.FolderPath);
-            }
-        }
-
         private void TimelineCard_ContextMenuOpening(object sender, ContextMenuEventArgs e)
         {
             var element = (FrameworkElement)sender;
@@ -720,15 +414,6 @@ namespace Pusula.Wpf
             menu.Items.Add(folder);
         }
 
-        // Doğrulama satırında "+ Deneme": kayıt penceresi Ölçüm ve bu madde seçili açılır.
-        private void VerificationAttempt_Click(object sender, RoutedEventArgs e)
-        {
-            e.Handled = true;
-            if (((FrameworkElement)sender).DataContext is VerificationRow row)
-            {
-                viewModel.OpenMeasurementFor(row);
-            }
-        }
         // Yapılacak kartın kutusu: iş kapatılmadan önce sorulur (Yapılacaklar sekmesiyle aynı).
         private void TimelineTask_Click(object sender, RoutedEventArgs e)
         {
@@ -738,80 +423,6 @@ namespace Pusula.Wpf
             {
                 viewModel.RequestTaskDone(card.Task, true);
             }
-        }
-        // Durum etiketine basmak satırı açıp kapamaz (menüsü açılır).
-        private void VerificationStatus_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            e.Handled = true;
-        }
-
-        // Satırın sağ tık menüsü: Düzenle · Sil.
-        private void VerificationRow_ContextMenuOpening(object sender, ContextMenuEventArgs e)
-        {
-            var element = (FrameworkElement)sender;
-            if (element.DataContext is VerificationRow row && element.ContextMenu != null)
-            {
-                FillVerificationRowMenu(element.ContextMenu, row);
-            }
-        }
-
-        // Satır sonundaki ⋯ düğmesi: aynı menü düğmenin altında açılır.
-        private void VerificationRowMenu_Click(object sender, RoutedEventArgs e)
-        {
-            var button = (FrameworkElement)sender;
-            if (button.DataContext is VerificationRow row)
-            {
-                var menu = new ContextMenu { PlacementTarget = button, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-                FillVerificationRowMenu(menu, row);
-                menu.IsOpen = true;
-            }
-        }
-
-        private void FillVerificationRowMenu(ContextMenu menu, VerificationRow row)
-        {
-            menu.Items.Clear();
-            var open = new MenuItem { Header = Properties.Resources.Verify_OpenInFile, Icon = new AppIcon { Glyph = AppIcons.Note } };
-            open.Click += (s, a) => viewModel.OpenVerificationFileCommand.Execute(null);
-            menu.Items.Add(open);
-            var edit = new MenuItem { Header = Properties.Resources.Verify_Edit, Icon = new AppIcon { Glyph = AppIcons.Edit } };
-            edit.Click += (s, a) => viewModel.EditVerification(row);
-            var delete = new MenuItem { Header = Properties.Resources.Verify_Delete, Icon = new AppIcon { Glyph = AppIcons.Delete } };
-            delete.Click += (s, a) => viewModel.RequestDeleteVerification(row);
-            var plan = new MenuItem { Header = Properties.Resources.Verify_PlanMenu, Icon = new AppIcon { Glyph = AppIcons.Edit } };
-            plan.Click += (s, a) => viewModel.OpenVerPlan(row);
-            menu.Items.Add(edit);
-            menu.Items.Add(plan);
-            var report = new MenuItem { Header = Properties.Resources.Verify_ReportMenu, Icon = new AppIcon { Glyph = AppIcons.Check } };
-            report.Click += (s, a) => viewModel.OpenVerReport(row);
-            menu.Items.Add(report);
-            menu.Items.Add(delete);
-        }
-
-        // Durum etiketine basınca durum menüsü: seçilen durum yalnız o satırın durum hücresine yazılır.
-        private void VerificationStatus_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            var pill = (FrameworkElement)sender;
-            if (!(pill.DataContext is VerificationRow row))
-            {
-                return;
-            }
-
-            e.Handled = true;
-            var menu = new ContextMenu { PlacementTarget = pill, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
-            foreach (var status in viewModel.VerificationStatuses)
-            {
-                var value = status;
-                var item = new MenuItem
-                {
-                    Header = value,
-                    IsCheckable = false,
-                    IsChecked = string.Equals(value, row.StatusText, StringComparison.CurrentCultureIgnoreCase),
-                };
-                item.Click += (s, a) => viewModel.SetVerificationStatus(row, value);
-                menu.Items.Add(item);
-            }
-
-            menu.IsOpen = true;
         }
 
         // Durum menüsü her açılışta tür kalıbından kurulur: sıralı durumlar, ayraç, sıra dışı durumlar.
@@ -1274,12 +885,6 @@ namespace Pusula.Wpf
             }
         }
 
-        private void StockDocuments_Click(object sender, RoutedEventArgs e)
-        {
-            var cover = viewModel.Detail.Cover;
-            viewModel.OpenPath(cover.HasDocumentsFolder ? cover.DocumentsFolder : cover.StockFolder);
-        }
-
         private void EditTemplates_Click(object sender, RoutedEventArgs e)
         {
             EditTemplates(this);
@@ -1539,12 +1144,6 @@ namespace Pusula.Wpf
                 viewModel.IsAddingSubType = false;
                 e.Handled = true;
             }
-        }
-
-        // Doğrulamalar, durum süzgeci: Temizle bütün işaretleri kaldırır (hepsi görünür).
-        private void VerStatusClear_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.ClearVerificationStatusFilter();
         }
 
         // Kullanım yeri arama kutusu: ↓ ↑ listede gezer, Enter seçer (seçili yoksa ilkini), Esc listeyi kapatır.

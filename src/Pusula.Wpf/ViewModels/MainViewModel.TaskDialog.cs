@@ -25,7 +25,6 @@ namespace Pusula.Wpf.ViewModels
         private string taskBody = string.Empty;
         private string taskPeople = string.Empty;
         private string taskDueText = string.Empty;
-        private string taskItem = string.Empty;
         private string taskTags = string.Empty;
         private string taskTarget = string.Empty;
         private bool isTaskStockPick;
@@ -148,15 +147,6 @@ namespace Pusula.Wpf.ViewModels
             }
         }
 
-        /// <summary>İlgili madde seçenekleri: "— Yok" ve bu stoktaki TG no'lu maddeler ("DGÖ-1 · Yanca hüzme genişliği").</summary>
-        public ObservableCollection<ChoiceOption> TaskItemOptions { get; } = new ObservableCollection<ChoiceOption>();
-
-        /// <summary>Seçili ilgili madde (anahtarı TG no; boş = yok).</summary>
-        public ChoiceOption? TaskItemOption
-        {
-            get { return TaskItemOptions.FirstOrDefault(o => o.Key == taskItem) ?? TaskItemOptions.FirstOrDefault(); }
-            set { taskItem = value?.Key ?? string.Empty; }
-        }
 
         /// <summary>Etiketler (<c>#SATIMO #VNA</c>).</summary>
         public string TaskTags
@@ -219,7 +209,7 @@ namespace Pusula.Wpf.ViewModels
         /// <summary>Ana sayfadan açılınca seçilebilen stoklar ("AB-7000-0002 · SH2000").</summary>
         public ObservableCollection<ChoiceOption> TaskStockOptions { get; } = new ObservableCollection<ChoiceOption>();
 
-        /// <summary>Seçili stok (anahtarı klasör yolu); seçilince ilgili madde listesi o stokun maddeleriyle dolar.</summary>
+        /// <summary>Seçili stok (anahtarı klasör yolu); iş o stokun notuna yazılır.</summary>
         public ChoiceOption? TaskStockOption
         {
             get
@@ -237,7 +227,6 @@ namespace Pusula.Wpf.ViewModels
 
                 taskFolder = value.Key;
                 TaskTarget = string.Format(Resources.TaskDialog_Target, Path.GetFileName(taskFolder.TrimEnd('\\')));
-                FillTaskItems(taskFolder);
                 OnPropertyChanged(nameof(TaskStockOption));
                 OnPropertyChanged(nameof(TaskPrimaryText));
             }
@@ -255,37 +244,7 @@ namespace Pusula.Wpf.ViewModels
             TaskPeople = CurrentUser.Length > 0 ? "@" + CurrentUser.Replace(' ', '_') : string.Empty;
             TaskDueText = string.Empty;
             TaskTags = string.Empty;
-            FillTaskItems(folder);
             OnPropertyChanged(nameof(TaskPrimaryText));
-        }
-
-        // İlgili madde seçenekleri: "— Yok" ve stoktaki TG no'lu maddeler (gösterilen stoksa bellekteki, değilse dosyadan).
-        private void FillTaskItems(string folder)
-        {
-            taskItem = string.Empty;
-            TaskItemOptions.Clear();
-            TaskItemOptions.Add(new ChoiceOption(string.Empty, Resources.Task_NoItem, true, o => { }));
-            IList<Pusula.Core.Testing.VerificationItem> items;
-            if (folder.Length == 0)
-            {
-                items = new List<Pusula.Core.Testing.VerificationItem>();
-            }
-            else if (string.Equals(verificationStock, folder, StringComparison.OrdinalIgnoreCase))
-            {
-                items = verificationItems;
-            }
-            else
-            {
-                items = KindOf(folder) == RecordKind.Stock ? Pusula.Core.Testing.VerificationList.Read(folder) : new List<Pusula.Core.Testing.VerificationItem>();
-            }
-
-            foreach (var item in items.Where(i => i.TgNo.Length > 0))
-            {
-                var title = item.Text.Length > 0 ? item.Text : item.SubGroup;
-                TaskItemOptions.Add(new ChoiceOption(item.TgNo, title.Length > 0 ? item.TgNo + " · " + title : item.TgNo, false, o => { }));
-            }
-
-            OnPropertyChanged(nameof(TaskItemOption));
         }
 
         /// <summary>İşi nota yazar; yazıldıysa <c>true</c> (pencere kapanır).</summary>
@@ -308,16 +267,12 @@ namespace Pusula.Wpf.ViewModels
                 }
             }
 
-            // Satır: "Hazırlık: iş @kişi … #etiket … [[DGÖ-1]]" (ilk kişi sorumlu; bağ satırın sonunda).
+            // Satır: "Hazırlık: iş @kişi … #etiket …" (ilk kişi sorumlu).
             var parts = new List<string>();
             parts.Add((taskKind.Trim().Length > 0 ? taskKind.Trim() + ": " : string.Empty) + title);
             parts.AddRange(taskPeople.Split(new[] { ' ', ',', ';', '\t' }, StringSplitOptions.RemoveEmptyEntries).Select(p => p.Trim().TrimStart('@', '#')).Where(p => p.Length > 0)
                 .Distinct(StringComparer.CurrentCultureIgnoreCase).Select(p => "@" + p));
             parts.AddRange(Pusula.Core.Markdown.MarkdownEditing.ParseTags(taskTags).Select(t => "#" + t));
-            if (taskItem.Length > 0)
-            {
-                parts.Add("[[" + taskItem + "]]");
-            }
 
             var notePath = TaskNotePath(taskFolder);
             var error = TaskList.Add(notePath, string.Join(" ", parts), string.Empty, due, taskBody);

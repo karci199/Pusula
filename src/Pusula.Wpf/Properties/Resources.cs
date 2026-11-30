@@ -4135,5 +4135,8 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>İş raporu sütunu: Açıklama (kısa açıklama, Ayrıntı hariç).</summary>
         public static string Report_ColNote { get { return Get("Report_ColNote"); } }
+
+        /// <summary>Ölçüm sonucu seçilmemiş (—).</summary>
+        public static string Journal_ResultNone { get { return Get("Journal_ResultNone"); } }
     }
 }

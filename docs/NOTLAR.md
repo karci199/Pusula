@@ -468,3 +468,9 @@ Deneme kökü: `C:\PusulaDeneme`.
   3. Bir kayda ait klasör numarayla başlar: `05_Kablaj\KB-7000-0001_RF_set\`, `07_Yazilim\JY-7200-0101_AB\` (yazılımda sonda revizyon).
   4. Test klasörü tarihle başlar: `02_Test_Sonuclari\2026-11-25_Yuksek_Sicaklik_SN02\`.
   5. Ortak araçlar: `ENVANTER\Kablolar`, `Mekanik_Jigler`, `Cihazlar`, `Yazilimlar`.
+
+### 30.11.2026 — Sade düzen 1. adım: doğrulama altyapısı kaldırıldı
+
+- Kalktı: Doğrulamalar sekmesi ve pencereleri, plan / rapor, Excel'den gereksinim alma, 261 doküman izleme, stok başlığındaki ilerleme çubuğu, kayıt / sorun / karar / iş pencerelerindeki madde seçimi, ilgili 9 test senaryosu.
+- Ölçüm kaydında Sonuç isteğe bağlı (— / Geçti / Kaldı / Bilgi). Eski kayıttaki `madde:` bilgisi korunur, gösterilmez. Eski doğrulama md'lerine dokunulmaz.
+- Sırada: fotoğraf kartı, stok ekleme (klasör kutuları), stoka özel araç + md'de `## Kullanılanlar`, araçlarda klasörsüz kayıt. Kullanılmayan resx metinleri sonra temizlenecek.

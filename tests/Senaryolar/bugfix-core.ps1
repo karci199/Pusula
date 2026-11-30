@@ -1,7 +1,7 @@
 ﻿param([string]$Bin, [string]$Out, [string]$Data, [string]$Sample)
 . (Join-Path $PSScriptRoot '..\_Ortak.ps1')
 # 22.11.2026 hata avı: aynı başlıklı iki Günlük girdisinde doğru olanın değişmesi; Excel'e yazımda geçersiz denetim
-# karakterleri; Excel'den okumada sayı hücrelerinin kayan nokta artığı; doğrulama dosyası önbelleğinin yazımdan sonra tazelenmesi.
+# karakterleri; Excel'den okumada sayı hücrelerinin kayan nokta artığı.
 Add-Type -AssemblyName System.IO.Compression; Add-Type -AssemblyName System.IO.Compression.FileSystem
 $J = [Pusula.Core.Notes.Journal]
 
@@ -49,28 +49,5 @@ Put 'xl/worksheets/sheet1.xml' '<?xml version="1.0" encoding="UTF-8"?><worksheet
 $zip.Dispose()
 $r3 = [Pusula.Core.Office.XlsxReader]::ReadFirstSheet($y)
 Check 'sayı hücreleri Excel''de göründüğü gibi' ($r3[0][0] -eq '3.1' -and $r3[0][1] -eq '12' -and $r3[0][2] -eq '0.3' -and $r3[0][3] -eq '1.5E-3') ($r3[0] -join ' | ')
-
-"--- 3. Doğrulama dosyası önbelleği"
-$stock = (Get-ChildItem $Data -Recurse -Directory | Where-Object { $_.Name -eq 'AB-7000-0003' } | Select-Object -First 1).FullName
-$VL = [Pusula.Core.Testing.VerificationList]
-$before = @($VL::Read($stock)).Count
-$item = New-Object Pusula.Core.Testing.VerificationItem; $item.Text = 'Önbellek denemesi'; $item.Group = 'Diğer'
-$tpl = "| # | TG no | Gereksinim | Grup | Durum |`r`n|---|---|---|---|---|`r`n"
-$err = $VL::Add($stock, $item, $tpl)
-$after = @($VL::Read($stock)).Count
-Check 'uygulamanın yazımından sonra yeni satır okunur' ($err -eq '' -and $after -eq $before + 1) ("$before → $after $err")
-$path = $VL::PathFor($stock)
-$t2 = [IO.File]::ReadAllText($path).Replace('Önbellek denemesi', 'Dışarıdan değişti')
-Start-Sleep -Milliseconds 30
-[IO.File]::WriteAllText($path, $t2, (New-Object Text.UTF8Encoding $true))
-$again = @($VL::Read($stock)) | Where-Object { $_.Text -eq 'Dışarıdan değişti' }
-Check 'dışarıdan (Obsidian) değişiklik okunur' ($again -ne $null)
-
-"--- 4. Plan ayrıntısı: #### alt başlık ve #etiket satırı kesmez"
-$t3 = [IO.File]::ReadAllText($path).TrimEnd() + "`r`n`r`n## Plan`r`n`r`n### 4.1 · Kütle`r`nbir`r`n#### Adımlar`r`niki`r`n#etiket`r`nüç`r`n`r`n### 4.2 · Boy`r`ndört`r`n"
-[IO.File]::WriteAllText($path, $t3, (New-Object Text.UTF8Encoding $true))
-$det = [Pusula.Core.Testing.PlanReportList]::ReadDetails($stock, 'Plan')
-Check '4.1 ayrıntısı tam' ($det['4.1'] -match 'bir' -and $det['4.1'] -match 'iki' -and $det['4.1'] -match 'üç' -and -not ($det['4.1'] -match 'dört')) $det['4.1']
-Check '4.2 ayrıntısı ayrı' ($det['4.2'] -eq 'dört') $det['4.2']
 
 "SONUÇ OK=$ok HATA=$fail"

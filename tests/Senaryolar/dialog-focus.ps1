@@ -60,10 +60,10 @@ SnapDialog "$Out\stock-dialog.png"
 $vm.IsStockDialogOpen = $false; Wait
 Check 'kapanınca gizlenir' (@(OpenDialogs).Count -eq 0)
 
-"--- Gereksinim penceresi"
+"--- Yapılacak iş penceresi"
 $vm.SelectNodeByPath((Join-Path $Data '7000_MILKON\AB-7000-0002')); Wait; Wait
-$vm.AddVerificationCommand.Execute($null); Wait; Wait
-CheckDialog 'gereksinim'
-$vm.IsVerificationDialogOpen = $false; Wait
+$vm.OpenTaskDialogHere() | Out-Null; Wait; Wait
+CheckDialog 'yapılacak iş'
+$vm.IsTaskDialogOpen = $false; Wait
 
 $win.Close()

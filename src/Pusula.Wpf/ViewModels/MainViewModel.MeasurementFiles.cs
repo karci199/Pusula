@@ -128,8 +128,7 @@ namespace Pusula.Wpf.ViewModels
         private string TargetRelative()
         {
             var record = journalNotePath.Length > 0 ? Path.GetDirectoryName(journalNotePath) ?? journalFolder : journalFolder;
-            var item = journalItem == NewItemKey ? journalNewItemNo : journalItem;
-            var name = MeasurementFiles.NameFor(JournalDate ?? DateTime.Today, item, JournalHeading);
+            var name = MeasurementFiles.NameFor(JournalDate ?? DateTime.Today, journalItem, JournalHeading);
             var baseFolder = MeasurementFiles.BaseFolder(record, KindOf(journalFolder) == RecordKind.Stock);
             return MeasurementFiles.Relative(record, Path.Combine(baseFolder, name)).Replace('/', '\\');
         }

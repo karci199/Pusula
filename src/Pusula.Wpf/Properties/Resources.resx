@@ -3930,4 +3930,7 @@ Ortak liste (ÇK / EMC): &quot;## standart&quot; başlığı altında &quot;- nu
   <data name="Report_ColNote" xml:space="preserve">
     <value>Açıklama</value>
   </data>
+  <data name="Journal_ResultNone" xml:space="preserve">
+    <value>—</value>
+  </data>
 </root>

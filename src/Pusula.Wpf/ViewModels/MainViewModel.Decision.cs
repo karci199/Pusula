@@ -50,7 +50,7 @@ namespace Pusula.Wpf.ViewModels
 
             entry.DecidedBy.AddRange(journalDecidedBy.Split(new[] { ' ', ',', ';', '\t' }, StringSplitOptions.RemoveEmptyEntries)
                 .Select(p => p.Trim().TrimStart('@', '#')).Where(p => p.Length > 0).Distinct(StringComparer.CurrentCultureIgnoreCase));
-            entry.Item = journalItem == NewItemKey ? string.Empty : journalItem;
+            entry.Item = journalItem;
             entry.Result = string.Empty;
         }
 

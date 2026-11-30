@@ -24,7 +24,7 @@ namespace Pusula.Core.Notes
         public static string BaseFolder(string recordFolder, bool isStock)
         {
             return isStock
-                ? Path.Combine(recordFolder, Testing.VerificationList.FolderName, FolderName)
+                ? Path.Combine(recordFolder, Testing.TestRunReader.TestsFolder, FolderName)
                 : Path.Combine(recordFolder, FolderName);
         }
 

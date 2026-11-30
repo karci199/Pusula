@@ -544,7 +544,6 @@ namespace Pusula.Wpf.ViewModels
                     OnPropertyChanged(nameof(JournalPrimaryText));
                     OnPropertyChanged(nameof(JournalRecordHint));
                     OnPropertyChanged(nameof(IsJournalMeasurement));
-                    OnPropertyChanged(nameof(IsJournalNewItem));
                     OnMeetingChanged();
                     OnDecisionChanged();
                     OnRequestChanged();

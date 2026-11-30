@@ -33,6 +33,9 @@ namespace Pusula.Core.Testing
         /// <summary>Geliştirme testlerinin klasörü (stoka göre).</summary>
         public const string DevelopmentFolder = "03_Test_Sonuclari";
 
+        /// <summary>Stokta testlerin klasörü (eski düzen; doğrulama altyapısı 30.11.2026'da kalktı, klasör okunmaya devam eder).</summary>
+        public const string TestsFolder = "03_Testler";
+
         /// <summary>Kalifikasyon testlerinin klasörü (stoka göre).</summary>
         public static readonly string QualificationFolder = Path.Combine("04_Kalifikasyon", "03_Test_Sonuclari");
 
@@ -42,7 +45,7 @@ namespace Pusula.Core.Testing
             var runs = new List<TestRun>();
             ReadArea(Path.Combine(stockFolder, DevelopmentFolder), false, runs);
             ReadArea(Path.Combine(stockFolder, QualificationFolder), true, runs);
-            ReadTests(Path.Combine(stockFolder, VerificationList.FolderName), runs);
+            ReadTests(Path.Combine(stockFolder, TestsFolder), runs);
             return runs.OrderByDescending(r => r.Date).ThenBy(r => r.System).ThenBy(r => r.SerialNo).ToList();
         }
 

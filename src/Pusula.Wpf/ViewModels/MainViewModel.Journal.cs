@@ -180,7 +180,7 @@ namespace Pusula.Wpf.ViewModels
         /// <summary>Ekle düğmesinin yazısı: başlık yazılmadan boş (düğme görünmez).</summary>
         public string JournalPrimaryText
         {
-            get { return journalHeading.Trim().Length > 0 && JournalDate.HasValue && JournalMeasurementReady && JournalRevisionReady ? (editing != null ? Resources.Edit_Save : Resources.Journal_Add) : string.Empty; }
+            get { return journalHeading.Trim().Length > 0 && JournalDate.HasValue && JournalRevisionReady ? (editing != null ? Resources.Edit_Save : Resources.Journal_Add) : string.Empty; }
         }
 
         private EventNote? editing;
@@ -450,12 +450,7 @@ namespace Pusula.Wpf.ViewModels
                 return false;
             }
 
-            ApplyJournalMeasurement(entry);
             CloseResolvedIssue(entry);
-            if (entry.Item.Length > 0 && string.Equals(journalItemStock, verificationStock, StringComparison.OrdinalIgnoreCase))
-            {
-                LoadVerifications();
-            }
 
             Done(string.Format(Resources.Journal_Added, Path.GetFileName(journalNotePath)), journalNotePath);
             RefreshShowing(journalFolder);

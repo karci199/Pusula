@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
@@ -214,7 +214,7 @@ namespace Pusula.Wpf.ViewModels
         {
             if (IsJournalIssue)
             {
-                entry.Item = journalItem == NewItemKey ? string.Empty : journalItem;
+                entry.Item = journalItem;
                 entry.Result = string.Empty;
                 entry.IssueUnit = journalIssueUnit.Trim();
                 if (journalIssueStatus == Resources.Issue_Solved)
