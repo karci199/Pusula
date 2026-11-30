@@ -17,22 +17,22 @@ function Link-Tools([string]$stockPath, [string[]]$numbers)
 function New-ToolCopy([string]$from, [string]$to, [string]$oldNo, [string]$newNo)
 {
     New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null
-    Copy-Item $from $to -Recurse
-    $kj = Get-ChildItem $to -Recurse -Filter 'kayit.json' | Select-Object -First 1
+    Copy-Item $from $to -Recurse -Force
+    $kj = Get-ChildItem $to -Recurse -Force -Filter 'kayit.json' | Select-Object -First 1
     [IO.File]::WriteAllText($kj.FullName, [IO.File]::ReadAllText($kj.FullName).Replace($oldNo, $newNo))
 }
 
 "--- Hazırlık: iki proje, stok düzeyi, proje düzeyi ve genel araçlar"
 $made = & (Join-Path $PSScriptRoot '..\..\tools\Ornek-Araclar.ps1') -Kok $Data -Bin $Bin
 $stock3 = Join-Path $Data '7000_MILKON\AB-7000-0003'
-$cableDir = Join-Path $stock3 '02_Test_Araclari\Kablo\JT-7000-0101'
+$cableDir = Join-Path $stock3 '_TAKIP\Araclar\JT-7000-0101'
 $other = Join-Path $Data '8000_DENEME'
 New-Item -ItemType Directory -Force (Join-Path $other '_TAKIP') | Out-Null
 [IO.File]::WriteAllText((Join-Path $other '_TAKIP\proje.json'), '{ "schemaVersion": 1, "projectNo": "8000", "name": "DENEME" }')
 $stock8 = Join-Path $other 'AB-8000-0001'
 Copy-Item (Join-Path $Data '7000_MILKON\AB-7000-0001') $stock8 -Recurse
 $sj = [Pusula.Core.Tracking.TrackingFiles]::StockFile($stock8); [IO.File]::WriteAllText($sj, [IO.File]::ReadAllText($sj).Replace('AB-7000-0001', 'AB-8000-0001'))
-New-ToolCopy $cableDir (Join-Path $stock8 '02_Test_Araclari\Kablo\JT-8000-0011') 'JT-7000-0101' 'JT-8000-0011'
+New-ToolCopy $cableDir (Join-Path $stock8 '_TAKIP\Araclar\JT-8000-0011') 'JT-7000-0101' 'JT-8000-0011'
 
 [System.Threading.SynchronizationContext]::SetSynchronizationContext((New-Object System.Windows.Threading.DispatcherSynchronizationContext))
 $app = New-Object Pusula.Wpf.App; $app.InitializeComponent(); $app.ShutdownMode = 'OnExplicitShutdown'

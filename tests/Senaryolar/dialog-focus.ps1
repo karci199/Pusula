@@ -55,7 +55,7 @@ $vm.NewStockCommand.Execute($null); Wait; Wait
 CheckDialog 'stok ekleme'
 # 27.11.2026: ekleme pencereleri genişledi; stokta modüller iki sütun, içerik kayar.
 $sd = @(OpenDialogs)[0]
-Check 'stok penceresi 680 geniş, şablon modülleri listede' ($sd.DialogWidth -eq 680 -and $vm.StockModules.Count -gt 0) ([string]$sd.DialogWidth)
+Check 'stok penceresi 680 geniş, isteğe bağlı 4 klasör kutusu' ($sd.DialogWidth -eq 680 -and $vm.StockFolderOptions.Count -eq 4) ([string]$sd.DialogWidth)
 SnapDialog "$Out\stock-dialog.png"
 $vm.IsStockDialogOpen = $false; Wait
 Check 'kapanınca gizlenir' (@(OpenDialogs).Count -eq 0)

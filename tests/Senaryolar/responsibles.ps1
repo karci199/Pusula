@@ -11,7 +11,7 @@ $vm = $win.DataContext; $vm.RootPath = $Data; Wait
 $made = & (Join-Path $PSScriptRoot '..\..\tools\Ornek-Araclar.ps1') -Kok $Data -Bin $Bin
 $vm.Refresh(); Wait
 $stock = Join-Path $Data '7000_MILKON\AB-7000-0003'
-$tool = Join-Path $stock '02_Test_Araclari\Kablo\JT-7000-0101'
+$tool = Join-Path $stock '_TAKIP\Araclar\JT-7000-0101'
 
 "--- 1. Stok"
 Check 'stok düzenlenir, sorumlu bölümü görünür, başta boş' ($vm.OpenEdit($stock) -and $vm.IsEditResponsibles -and $vm.EditResponsibles.Count -eq 0)

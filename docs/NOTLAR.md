@@ -474,3 +474,12 @@ Deneme kökü: `C:\PusulaDeneme`.
 - Kalktı: Doğrulamalar sekmesi ve pencereleri, plan / rapor, Excel'den gereksinim alma, 261 doküman izleme, stok başlığındaki ilerleme çubuğu, kayıt / sorun / karar / iş pencerelerindeki madde seçimi, ilgili 9 test senaryosu.
 - Ölçüm kaydında Sonuç isteğe bağlı (— / Geçti / Kaldı / Bilgi). Eski kayıttaki `madde:` bilgisi korunur, gösterilmez. Eski doğrulama md'lerine dokunulmaz.
 - Sırada: fotoğraf kartı, stok ekleme (klasör kutuları), stoka özel araç + md'de `## Kullanılanlar`, araçlarda klasörsüz kayıt. Kullanılmayan resx metinleri sonra temizlenecek.
+
+### 30.11.2026 — Sade düzen tamamlandı (2–5. adımlar)
+
+- Fotoğraf kartı (stok, araç) kalktı. Şablon / modül / Modül ekle ve şablon düzenleyici kalktı; proje alt klasör açmaz.
+- Stok ekleme: stok no + tanım zorunlu; stok klasörü + md her zaman; isteğe bağlı kutular: 01_Dokumanlar, 02_Test_Sonuclari, 03_Fotograflar, 04_Kalifikasyon.
+- Araç kaydı görünür klasör ve not açmaz: kayıt gizli `ENVANTER\_TAKIP\Kayitlar` ya da stok / proje `_TAKIP\Araclar`. Numarayla başlayan kullanıcı klasörü varsa "Klasör" oraya gider. Eski araç klasörleri okunur.
+- Stok md `## Kullanılanlar`: araç eklenince / bağlanınca tek satır, bağ kalkınca silinir. Araç adı sonradan değişirse satır güncellenmez (açık).
+- Açık: klasörsüz araçta "not oluştur" notu gizli klasöre yazar (Obsidian görmez).
+- Test: tam takım bir kez koşuldu; eski davranışı arayanlar güncellendi ve geçti; yeni `simple-layout.ps1` 14/14.

@@ -107,7 +107,7 @@ Check 'geri dönünce değer korunur' ($vm.NewInventoryFields[0].Value -eq '7')
 Snap $win "$Out\dialog-new-jig.png"
 $fkey = $vm.NewInventoryFields[0].Key
 Check 'oluşturuldu' ($vm.ConfirmNewInventory()); Wait
-$folder = @(Get-ChildItem (Join-Path $Data 'ENVANTER\Jigler') -Directory | Where-Object { $_.Name -like 'JIG-1000-0099*' })[0].FullName
+$folder = Join-Path $Data 'ENVANTER\_TAKIP\Kayitlar\JIG-1000-0099'
 $rec = [IO.File]::ReadAllText((Join-Path $folder '_TAKIP\kayit.json'))
 Check 'talep olayı girilen tarih ve kişiyle' ($rec -match '"date":\s*"2026-11-03"' -and $rec -match '"person":\s*"A. Test"')
 Check 'alan değeri kayda yazıldı' ($rec -match ('"Key":\s*"' + $fkey + '",\s*"Value":\s*"7"')) $rec.Substring(0, [Math]::Min(300, $rec.Length))
@@ -150,7 +150,7 @@ Check 'güç kablosu: #faz_kararli önerilmez' (-not (@($vm.TagSuggestions() | F
 $vm.NewInventorySubType = 'RF'; Pump
 $vm.NewInventoryNumber = 'JT-0001-0099'; $vm.NewInventoryName = 'Etiketli kablo'; $vm.NewInventoryTags = '#faz_kararli #SATIMO'
 Check 'oluşturuldu (etiketli)' ($vm.ConfirmNewInventory()); Wait
-$cf = @(Get-ChildItem (Join-Path $Data 'ENVANTER') -Recurse -Directory | Where-Object { $_.Name -like 'JT-0001-0099*' })[0].FullName
+$cf = Join-Path $Data 'ENVANTER\_TAKIP\Kayitlar\JT-0001-0099'
 $ck = [IO.File]::ReadAllText((Join-Path $cf '_TAKIP\kayit.json'))
 Check 'etiketler kayıtta' ($ck -match '"tags"\s*:\s*\[\s*"faz_kararli",\s*"SATIMO"') $ck.Substring(0, [Math]::Min(400, $ck.Length))
 $cmd = @(Get-ChildItem $cf -Filter 'JT-0001-0099*.md')

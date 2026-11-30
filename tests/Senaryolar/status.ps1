@@ -55,7 +55,7 @@ try {
 
     $vm.SelectedNode = $project; WaitDetail $vm
     $vm.NewStockCommand.Execute($null)
-    $vm.NewStockNo = 'STOK1'
+    $vm.NewStockNo = 'STOK1'; $vm.NewStockName = 'Deneme'
     Check 'gecersiz numara reddedilir' (-not $vm.ConfirmNewStock() -and $vm.StockError -match 'JY-0000-0000') $vm.StockError
     $vm.NewStockNo = 'JY-7000-0001'
     Check 'JY numarasiyla stok acilir' ($vm.ConfirmNewStock())

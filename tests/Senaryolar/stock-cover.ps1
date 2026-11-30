@@ -42,13 +42,6 @@ try {
     $cv.Show($c, (Join-Path $tmp 'AB-9'))
     Check 'kapak yoksa genel resim ve ipucu' ($c.Cover -eq '' -and -not $cv.HasSelectedPhoto -and $cv.NoCoverText -like '*AB-9_kapak.jpg*' -and $cv.Thumbs.Count -eq 5) $cv.NoCoverText} finally { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }
 
-"--- 1c. Şablon: yeni stokta 01_Ortak\Fotograflar"
-$ts = [Pusula.Core.Templates.TemplateSet]::CreateDefault()
-$common = $ts.Modules | Where-Object Key -eq 'common'
-Check 'Ortak modülünde Fotograflar' (@($common.AllFolders()) -contains '01_Ortak\Fotograflar') (@($common.AllFolders()) -join ',')
-$common.SubFolders.Clear(); $ts.SchemaVersion = 4; $ts.Normalize()
-Check 'sürüm 4 → 6: Fotograflar eklendi (Dokumanlar, Girdiler de)' ($ts.SchemaVersion -eq 6 -and @($common.SubFolders) -contains 'Fotograflar')
-
 "--- 2. Arayüz (deneme verisi)"
 $settingsFile = Join-Path $env:LOCALAPPDATA 'Pusula\ayarlar.json'
 $savedSettings = if (Test-Path $settingsFile) { [IO.File]::ReadAllText($settingsFile) } else { $null }
@@ -71,8 +64,6 @@ try {
     Snap $win "$Out\sh2000-general.png"
     $s3 = FindNode $vm.Nodes 'AB-7000-0003'; $vm.SelectedNode = $s3; Wait
     Check 'notu olmayan stok: Not oluştur' (-not $vm.Detail.Cover.HasNote)
-    $home3 = $vm.Detail.Cover.PhotosHome
-    Check 'fotoğrafsız stok: genel resim, 📁 klasörü boş açılır' (-not $vm.Detail.Cover.HasCover -and -not $vm.Detail.Cover.HasSelectedPhoto -and $home3 -like '*AB-7000-0003\01_Ortak\Fotograflar' -and $vm.EnsureStockPhotosFolder() -eq $home3 -and (Test-Path $home3)) $home3
     $vm.IsTimelineDone = $true; Wait
     Snap $win "$Out\photos-empty.png"
     $jig = @($vm.InventoryTypes | Where-Object Key -eq 'jig')[0]

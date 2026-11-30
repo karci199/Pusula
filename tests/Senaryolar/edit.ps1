@@ -24,12 +24,12 @@ try {
     "--- 2. Düzenle: stok"
     $stock = Join-Path $project 'AB-7000-0002'
     $vm.SelectNodeByPath($stock); Wait
-    Check 'stok diyaloğu: şablon görünür' ($vm.OpenEdit($stock) -and $vm.IsEditStock -and $vm.EditNumber -eq 'AB-7000-0002' -and $vm.EditTemplates.Count -ge 2)
-    $vm.EditName = 'TAKIM ANTEN BOYNUZ Z'; $vm.EditTemplate = $vm.EditTemplates[1]
+    Check 'stok diyaloğu açılır' ($vm.OpenEdit($stock) -and $vm.IsEditStock -and $vm.EditNumber -eq 'AB-7000-0002')
+    $vm.EditName = 'TAKIM ANTEN BOYNUZ Z'
     Snap $win "$Out\edit-stock.png"
     Check 'kaydedildi' ($vm.ConfirmEdit())
     $info = $readStock.Invoke($null, @([Pusula.Core.Tracking.TrackingFiles]::StockFile($stock)))
-    Check 'stok.json ad + şablon' ($info.Name -eq 'TAKIM ANTEN BOYNUZ Z' -and $info.Template -eq $vm.EditTemplates[1]) ($info.Name + ' / ' + $info.Template)
+    Check 'stok.json ad' ($info.Name -eq 'TAKIM ANTEN BOYNUZ Z') ($info.Name + ' / ' + $info.Template)
     Check 'notlar ve durum korundu' ($info.Notes.Count -eq 3 -and $info.Status -eq 'Ölçüm bekliyor')
     Check 'seçim korundu' ($vm.SelectedNode.Path -eq $stock)
 

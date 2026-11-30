@@ -24,10 +24,10 @@ $project = Join-Path $Data '7000_MILKON'
 $res = [Pusula.Core.Tracking.ProjectService]::CreateStock($project, 'AB-7000-0099', 'Deneme anteni', 'Döner anten', [string[]]$paths, '')
 $stock = $res.Folder
 Check 'stok açıldı' ($res.Succeeded) ([string]$res.Error)
-Check 'birim bilgisi notu ve 01_Ortak her stokta' ((Test-Path (Join-Path $stock 'AB-7000-0099.md')) -and (Test-Path (Join-Path $stock '01_Ortak')))
+Check 'stok notu her stokta' (Test-Path (Join-Path $stock 'AB-7000-0099.md'))
 Check 'şablon klasörleri' ((Test-Path (Join-Path $stock '02_Test_Araclari\Jig')) -and (Test-Path (Join-Path $stock '03_Testler\04_Diger')) -and -not (Test-Path (Join-Path $stock '05_Jigler')))
 $res2 = [Pusula.Core.Tracking.ProjectService]::CreateStock($project, 'AB-7000-0098', '', 'Pasif anten', [string[]]@(), '')
-Check 'şablonsuz da 01_Ortak açılır' ($res2.Succeeded -and (Test-Path (Join-Path $res2.Folder '01_Ortak')))
+Check 'klasör istenmezse yalnız not ve _TAKIP' ($res2.Succeeded -and @(Get-ChildItem $res2.Folder -Directory).Count -eq 0)
 
 "--- koşular 03_Testler'den"
 W "$stock\03_Testler\01_Islevsel\Anten_Oruntu\SNP1_T1\test.md" "---`nsonuc: Geçti`ntarih: 2026-11-10`n---`nKazanç limit içinde.`n"
@@ -42,6 +42,7 @@ Check 'grup altındaki koşu: sistem = grup adı' ($b -and $b.System -eq 'CK EMC
 $legacyRuns = @([Pusula.Core.Testing.TestRunReader]::ReadStock((Join-Path $project 'AB-7000-0002')))
 Check 'eski stokta 03_Test_Sonuclari okunmaya devam' ($legacyRuns.Count -gt 0) ([string]$legacyRuns.Count)
 
+New-Item -ItemType Directory -Force (Join-Path $stock '01_Ortak') | Out-Null
 "--- kapak 01_Ortak'tan"
 W "$stock\01_Ortak\AB-7000-0099_kapak.png" "x"
 W "$stock\01_Ortak\cizim.png" "x"
@@ -55,9 +56,9 @@ $jig = $types.Find('jig'); $sw = $types.Find('software'); $eq = $types.Find('equ
 Check 'stok klasörleri 02_Test_Araclari altında' ($jig.StockFolder -eq '02_Test_Araclari\Jig' -and $sw.StockFolder -eq '02_Test_Araclari\Yazilim' -and $eq.StockFolder -eq '02_Test_Araclari\Cihaz' -and $types.Find('other').StockFolder -eq '02_Test_Araclari\Diger' -and $types.Find('cable').StockFolder -eq '02_Test_Araclari\Kablo')
 Check 'yazılım numarası JY-####-####' ($sw.AcceptsNumber('JY-7000-0005') -and -not $sw.AcceptsNumber('YZ-7000-0005'))
 $made = [Pusula.Core.Inventory.InventoryService]::Create($Data, $jig, [Pusula.Core.Inventory.InventoryLevel]::Stock, $stock, 'JIG-7000-0001', 'Adaptör plakası', '', '', 'deneme', $null)
-Check 'jig açıldı: klasör adı yalnız numara' ($made.Succeeded -and $made.Folder -eq (Join-Path $stock '02_Test_Araclari\Jig\JIG-7000-0001')) ([string]$made.Folder)
+Check 'jig kaydı klasörsüz (gizli yerde)' ($made.Succeeded -and $made.Folder -eq (Join-Path $stock '_TAKIP\Araclar\JIG-7000-0001') -and -not (Test-Path (Join-Path $stock '02_Test_Araclari\Jig\JIG-7000-0001'))) ([string]$made.Folder)
 $madeSw = [Pusula.Core.Inventory.InventoryService]::Create($Data, $sw, [Pusula.Core.Inventory.InventoryLevel]::Stock, $stock, 'JY-7000-0005', 'Döner tabla yazılımı', '', '', 'deneme', $null)
-Check 'yazılım: 02_Test_Araclari\Yazilim\JY-7000-0005' ($madeSw.Succeeded -and $madeSw.Folder -eq (Join-Path $stock '02_Test_Araclari\Yazilim\JY-7000-0005')) ([string]$madeSw.Folder)
+Check 'yazılım kaydı klasörsüz' ($madeSw.Succeeded -and $madeSw.Folder -eq (Join-Path $stock '_TAKIP\Araclar\JY-7000-0005')) ([string]$madeSw.Folder)
 $all = @([Pusula.Core.Inventory.InventoryService]::ReadAll($Data, [Pusula.Core.Types.TypeDefinition[]]@($jig)))
 Check 'yeni ve eski (05_Jigler) jigler birlikte okunur' (($all | Where-Object { $_.Record.Number -eq 'JIG-7000-0001' }) -and ($all | Where-Object { $_.Folder -like '*\05_Jigler\*' })) (@($all | ForEach-Object Folder) -join ' | ')
 

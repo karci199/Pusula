@@ -78,8 +78,8 @@ if ($dlg) {
     $bmp.Render($dlg); $enc = New-Object System.Windows.Media.Imaging.PngBitmapEncoder; $enc.Frames.Add([System.Windows.Media.Imaging.BitmapFrame]::Create($bmp))
     $fs = [IO.File]::Create("$Out\tool-dialog.png"); $enc.Save($fs); $fs.Close()
 }
-Check 'stoka açılır: 02_Test_Araclari\Jig' ($vm.ConfirmNewInventory() -and (Test-Path "$Data\7000_MILKON\AB-7000-0002\02_Test_Araclari\Jig\JT-7000-0011\_TAKIP\kayit.json"))
-$rec = [IO.File]::ReadAllText("$Data\7000_MILKON\AB-7000-0002\02_Test_Araclari\Jig\JT-7000-0011\_TAKIP\kayit.json")
+Check 'stoka özel kayıt klasörsüz' ($vm.ConfirmNewInventory() -and (Test-Path "$Data\7000_MILKON\AB-7000-0002\_TAKIP\Araclar\JT-7000-0011\_TAKIP\kayit.json"))
+$rec = [IO.File]::ReadAllText("$Data\7000_MILKON\AB-7000-0002\_TAKIP\Araclar\JT-7000-0011\_TAKIP\kayit.json")
 Check 'kayıtta tanım ve çok satırlı not' ($rec.Contains('TEST MEKANIK SATIMO AB-7000-0002') -and $rec.Contains('Satır 2'))
 
 "--- Proje seçiliyken; Genel"
@@ -91,7 +91,7 @@ Check 'varsayılan kullanım yeri: proje' ($vm.NewInventoryLevel.Level -eq 'Proj
 $vm.InventoryTypeChoice = $cable
 $vm.NewInventoryLevel = @($vm.InventoryLevels)[0]
 $vm.NewInventoryName = 'RF TEST KABLOSU'; $vm.NewInventoryNumber = 'JT-1000-0031'
-Check 'Genel: ENVANTER\Kablolar' ($vm.ConfirmNewInventory() -and (@(Get-ChildItem "$Data\ENVANTER\Kablolar" -Directory | Where-Object { $_.Name -like 'JT-1000-0031*' }).Count -eq 1))
+Check 'Genel: klasörsüz kayıt' ($vm.ConfirmNewInventory() -and (Test-Path "$Data\ENVANTER\_TAKIP\Kayitlar\JT-1000-0031\_TAKIP\kayit.json"))
 
 "--- Stok sayfası: Ekle düğmesi"
 $vm.SelectedNode = (FindNode $vm.Nodes 'AB-7000-0003'); Wait

@@ -32,13 +32,13 @@ Check 'göç iki kez çalışsa da aynı' ((@($old.Find('cable').Fields | ForEac
 $made = & (Join-Path $PSScriptRoot '..\..\tools\Ornek-Araclar.ps1') -Kok $Data -Bin $Bin
 Check 'yedi örnek araç açıldı' (@($made | Where-Object { $_ -like 'açıldı*' }).Count -eq 7) ($made -join ' | ')
 $stock = (Get-ChildItem $Data -Recurse -Directory -Filter 'AB-7000-0003' | Select-Object -First 1).FullName
-$cableDir = Join-Path $stock '02_Test_Araclari\Kablo\JT-7000-0101'
+$cableDir = Join-Path $stock '_TAKIP\Araclar\JT-7000-0101'
 $g = [Pusula.Core.Notes.StockCover]::ReadRecord($cableDir, 'JT-7000-0101')
 Check 'kapak: <numara>_kapak' ([IO.Path]::GetFileName($g.Cover) -eq 'JT-7000-0101_kapak.png') $g.Cover
 Check 'şerit: 1_, 2_, 3_ sırasıyla' ((@($g.Strip | ForEach-Object { [IO.Path]::GetFileName($_) }) -join ',') -eq '1_SMA_ucu.png,2_N_ucu.png,3_Etiket.png') (@($g.Strip) -join ',')
 Check 'numarasız görünmez, sayılır' ($g.HiddenCount -eq 1)
 Check 'şerit adı: 1_SMA_ucu → SMA ucu' ([Pusula.Core.Notes.StockCover]::StripLabelOf($g.Strip[0]) -eq 'SMA ucu')
-$legacy = Join-Path $stock '02_Test_Araclari\Kablo\JT-7000-0102\02_Fotograflar'
+$legacy = Join-Path $stock '_TAKIP\Araclar\JT-7000-0102\02_Fotograflar'
 New-Item -ItemType Directory -Force $legacy | Out-Null; Copy-Item (Join-Path $cableDir '2_N_ucu.png') (Join-Path $legacy '5_eski.png')
 $g2 = [Pusula.Core.Notes.StockCover]::ReadRecord((Split-Path $legacy), 'JT-7000-0102')
 Check 'eski fotoğraf klasörü de okunur' (@($g2.Strip | ForEach-Object { [IO.Path]::GetFileName($_) }) -contains '5_eski.png')
