@@ -755,16 +755,6 @@ namespace Pusula.Wpf
             e.Handled = true;
         }
 
-        // Stok sayfası: TEÜ görünümündeki büyük fotoğrafa tıklayınca tam boy açılır.
-        private void StockCover_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            var cover = viewModel.Detail.Cover;
-            if (cover.SelectedPhoto.Length > 0)
-            {
-                viewModel.OpenNoteOrFolder(cover.SelectedPhoto, cover.HasPhotosFolder ? cover.PhotosFolder : cover.StockFolder);
-            }
-        }
-
         // Stok sayfası · Test yardımcı araçları: satıra tıklayınca kayıt açılır.
         private void StockToolRow_Click(object sender, RoutedEventArgs e)
         {
@@ -860,29 +850,6 @@ namespace Pusula.Wpf
         private void StockCreateNote_Click(object sender, RoutedEventArgs e)
         {
             viewModel.CreateStockNote();
-        }
-
-        // TEÜ görünümünde 📁: 01_Ortak\Fotograflar açılır (yoksa boş olarak oluşturulur).
-        private void StockPhotos_Click(object sender, RoutedEventArgs e)
-        {
-            viewModel.OpenStockPhotosFolder();
-        }
-
-        // Şeritteki küçük resim: büyükte gösterilir; "+N" klasörü açar.
-        private void PhotoThumb_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.DataContext is PhotoThumb thumb)
-            {
-                e.Handled = true;
-                if (thumb.IsMore)
-                {
-                    viewModel.OpenStockPhotosFolder();
-                }
-                else
-                {
-                    viewModel.Detail.Cover.Select(thumb);
-                }
-            }
         }
 
         private void EditTemplates_Click(object sender, RoutedEventArgs e)
@@ -1028,44 +995,6 @@ namespace Pusula.Wpf
             if ((sender as FrameworkElement)?.Tag is string path)
             {
                 viewModel.OpenPath(path);
-            }
-        }
-
-        // Araç sayfası · Fotoğraflar: büyük resme tıklayınca dosya açılır.
-        private void RecordCover_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            var shown = viewModel.Inventory.Item;
-            var gallery = viewModel.Inventory.Gallery;
-            if (shown != null && gallery.SelectedPhoto.Length > 0)
-            {
-                viewModel.OpenNoteOrFolder(gallery.SelectedPhoto, shown.Folder);
-            }
-        }
-
-        // Araç sayfası · şeritteki küçük resim büyükte gösterilir; "+N" klasörü açar.
-        private void RecordPhotoThumb_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            if ((sender as FrameworkElement)?.DataContext is PhotoThumb thumb)
-            {
-                e.Handled = true;
-                if (thumb.IsMore)
-                {
-                    RecordPhotos_Click(sender, e);
-                }
-                else
-                {
-                    viewModel.Inventory.Gallery.Select(thumb);
-                }
-            }
-        }
-
-        // Araç sayfası · Fotoğraflar: kayıt klasörü açılır (fotoğraflar orada durur).
-        private void RecordPhotos_Click(object sender, RoutedEventArgs e)
-        {
-            var shown = viewModel.Inventory.Item;
-            if (shown != null)
-            {
-                viewModel.OpenPath(shown.Folder);
             }
         }
 
