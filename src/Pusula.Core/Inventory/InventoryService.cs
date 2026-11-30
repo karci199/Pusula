@@ -64,7 +64,75 @@ namespace Pusula.Core.Inventory
         }
 
         /// <summary>
-        /// Kayıt açar: <c>&lt;düzey klasörü&gt;\&lt;numara&gt;_&lt;tanım&gt;\_TAKIP\kayit.json</c> (gizli _TAKIP) ve ilk olay.
+        /// Klasörsüz kayıtların gizli yeri (30.11.2026): genelde <c>ENVANTER\_TAKIP\Kayitlar</c>, proje ve stokta
+        /// <c>_TAKIP\Araclar</c>. Kullanıcıya görünen klasör açılmaz.
+        /// </summary>
+        public static string StoreFolder(TypeDefinition type, InventoryLevel level, string root, string owner)
+        {
+            if (LevelFolder(type, level, root, owner).Length == 0)
+            {
+                return string.Empty;
+            }
+
+            return level == InventoryLevel.General
+                ? Path.Combine(root, type.GeneralFolder.Split('\\', '/')[0], TrackingFiles.FolderName, "Kayitlar")
+                : Path.Combine(owner, TrackingFiles.FolderName, "Araclar");
+        }
+
+        /// <summary>Kayıt gizli yerde mi (kendi görünür klasörü yok).</summary>
+        public static bool IsFolderless(string folder)
+        {
+            var parent = Path.GetDirectoryName((folder ?? string.Empty).TrimEnd('\\')) ?? string.Empty;
+            var grand = Path.GetFileName(Path.GetDirectoryName(parent) ?? string.Empty);
+            var name = Path.GetFileName(parent);
+            return string.Equals(grand, TrackingFiles.FolderName, StringComparison.OrdinalIgnoreCase)
+                && (string.Equals(name, "Kayitlar", StringComparison.OrdinalIgnoreCase) || string.Equals(name, "Araclar", StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>
+        /// Klasörsüz kayıt için kullanıcının kendi açtığı klasör: adı numarayla başlayan, kayıt yerinin (genelde
+        /// <c>ENVANTER</c>, projede ve stokta kendi klasörü) en çok iki düzey altındaki ilk klasör; yoksa boş.
+        /// </summary>
+        public static string FindUserFolder(string folder, string number)
+        {
+            if (!IsFolderless(folder) || string.IsNullOrWhiteSpace(number))
+            {
+                return string.Empty;
+            }
+
+            var home = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(folder.TrimEnd('\\')) ?? string.Empty) ?? string.Empty) ?? string.Empty;
+            var level = new List<string> { home };
+            for (var depth = 0; depth < 2; depth++)
+            {
+                var next = new List<string>();
+                foreach (var parent in level)
+                {
+                    foreach (var child in FolderReader.ListChildren(parent))
+                    {
+                        if (StartsWithNumber(child.Title, number))
+                        {
+                            return child.Path;
+                        }
+
+                        next.Add(child.Path);
+                    }
+                }
+
+                level = next;
+            }
+
+            return string.Empty;
+        }
+
+        // Klasör adı numaranın kendisi ya da "numara_…" mi ("JIG-1000-0009_plaka"; JIG-1000-00091 değil).
+        private static bool StartsWithNumber(string name, string number)
+        {
+            return name.StartsWith(number, StringComparison.OrdinalIgnoreCase)
+                && (name.Length == number.Length || name[number.Length] == '_' || name[number.Length] == ' ');
+        }
+
+        /// <summary>
+        /// Kayıt açar (klasörsüz: gizli kayıt yerinde yalnız <c>_TAKIP\kayit.json</c>) ve ilk olay.
         /// Numara biçime uymuyorsa ya da aynı numara kökte zaten varsa açmaz.
         /// </summary>
         public static CreateResult Create(string root, TypeDefinition type, InventoryLevel level, string owner, string number, string name, string subType, string note, string person, DateTime? requestDate = null)
@@ -92,13 +160,13 @@ namespace Pusula.Core.Inventory
                 return CreateResult.Fail(CreateError.AlreadyExists, existing.Folder);
             }
 
-            var parent = LevelFolder(type, level, root, owner);
+            var parent = StoreFolder(type, level, root, owner);
             if (parent.Length == 0)
             {
                 return CreateResult.Fail(CreateError.ParentMissing, string.Empty);
             }
 
-            // Klasör adı yalnız numara (16.11.2026: "yazılım ve diğer araçlarda klasör adı stok numarası"); tanım kayıtta durur.
+            // Görünür klasör ve not açılmaz (30.11.2026): klasörü kullanıcı isterse kendisi açar.
             var folder = Path.Combine(parent, number);
             if (Directory.Exists(folder) || File.Exists(folder))
             {
@@ -125,8 +193,7 @@ namespace Pusula.Core.Inventory
                 Directory.CreateDirectory(folder);
                 JsonFile.WriteAtomic(RecordFile(folder), record);
                 TrackingFiles.HideTrackingFolder(folder);
-                ProjectService.AddFolders(folder, type.RecordFolders);
-                CreateNote(folder, record);
+                TrackingFiles.HideTrackingFolder(Path.GetDirectoryName(Path.GetDirectoryName(parent) ?? string.Empty) ?? string.Empty);
                 return CreateResult.Success(folder);
             }
             catch (IOException ex)
@@ -220,7 +287,9 @@ namespace Pusula.Core.Inventory
         public static List<InventoryItem> ReadUnmarked(string root, IEnumerable<TypeDefinition> types)
         {
             var result = new List<InventoryItem>();
-            foreach (var type in types)
+            var typeList = types.ToList();
+            var known = ReadAll(root, typeList).Select(i => i.Record.Number).ToList();
+            foreach (var type in typeList)
             {
                 foreach (var level in LevelFolders(root, type))
                 {
@@ -243,7 +312,8 @@ namespace Pusula.Core.Inventory
                         var name = Path.GetFileName(child);
                         // Aynı klasörü iki tür okuyabilir (Diğer ve eski cihaz klasörü 02_Test_Araclari\Diger): ilk tür alır.
                         if (name.StartsWith("_", StringComparison.Ordinal) || File.Exists(RecordFile(child))
-                            || result.Any(r => string.Equals(r.Folder, child, StringComparison.OrdinalIgnoreCase)))
+                            || result.Any(r => string.Equals(r.Folder, child, StringComparison.OrdinalIgnoreCase))
+                            || known.Any(n => StartsWithNumber(name, n)))
                         {
                             continue;
                         }
@@ -404,6 +474,7 @@ namespace Pusula.Core.Inventory
             foreach (var type in typeList)
             {
                 Collect(LevelFolder(type, InventoryLevel.General, root, string.Empty), type, InventoryLevel.General, string.Empty, result);
+                Collect(StoreFolder(type, InventoryLevel.General, root, string.Empty), type, InventoryLevel.General, string.Empty, result);
             }
 
             foreach (var entry in FolderReader.ListChildren(root))
@@ -413,6 +484,7 @@ namespace Pusula.Core.Inventory
                     foreach (var type in typeList)
                     {
                         Collect(LevelFolder(type, InventoryLevel.Project, root, entry.Path), type, InventoryLevel.Project, entry.Title, result);
+                        Collect(StoreFolder(type, InventoryLevel.Project, root, entry.Path), type, InventoryLevel.Project, entry.Title, result);
                     }
 
                     foreach (var stock in FolderReader.ListChildren(entry.Path).Where(c => c.Kind == FolderKind.Stock))
@@ -423,6 +495,8 @@ namespace Pusula.Core.Inventory
                             {
                                 Collect(folder, type, InventoryLevel.Stock, stock.Title, result);
                             }
+
+                            Collect(StoreFolder(type, InventoryLevel.Stock, root, stock.Path), type, InventoryLevel.Stock, stock.Title, result);
                         }
                     }
                 }
@@ -434,6 +508,8 @@ namespace Pusula.Core.Inventory
                         {
                             Collect(folder, type, InventoryLevel.Stock, entry.Title, result);
                         }
+
+                        Collect(StoreFolder(type, InventoryLevel.Stock, root, entry.Path), type, InventoryLevel.Stock, entry.Title, result);
                     }
                 }
             }

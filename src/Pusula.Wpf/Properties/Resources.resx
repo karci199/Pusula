@@ -3942,4 +3942,10 @@ Ortak liste (ÇK / EMC): &quot;## standart&quot; başlığı altında &quot;- nu
   <data name="Field_FoldersHint" xml:space="preserve">
     <value>İsteğe bağlı. Stok klasörü ve stok notu her zaman açılır; diğer klasörleri sonradan kendiniz de açabilirsiniz.</value>
   </data>
+  <data name="Status_NoToolFolder" xml:space="preserve">
+    <value>Bu kaydın klasörü yok. İsterseniz adı {0} ile başlayan bir klasör açın.</value>
+  </data>
+  <data name="Used_OwnSuffix" xml:space="preserve">
+    <value>(stoka özel)</value>
+  </data>
 </root>

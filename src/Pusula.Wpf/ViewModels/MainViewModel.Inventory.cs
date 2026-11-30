@@ -1002,6 +1002,13 @@ namespace Pusula.Wpf.ViewModels
             Refresh();
             ShowInventory(result.Folder);
             Done(string.Format(Resources.Inv_Created, result.Folder));
+
+            // Stoka özel araç: stok notuna tek satır bilgi.
+            if (!isInventoryMarkMode && newInventoryLevel!.Level == InventoryLevel.Stock)
+            {
+                WriteUsedLine(newInventoryLevel.Owner, NewInventoryNumber.Trim().ToUpperInvariant(), true);
+            }
+
             return true;
         }
 
@@ -1112,6 +1119,7 @@ namespace Pusula.Wpf.ViewModels
             }
 
             Status = string.Format(linked ? Resources.StockInv_Linked : Resources.StockInv_Unlinked, number, stock.Title);
+            WriteUsedLine(stock.Path, number, linked);
             Detail.Reload();
         }
 
@@ -1205,6 +1213,32 @@ namespace Pusula.Wpf.ViewModels
             OnPropertyChanged(nameof(HasNoUsingStocks));
         }
 
+        // Stok notunun "## Kullanılanlar" bölümünde aracın tek satırını yazar ya da kaldırır:
+        // "- KB-0001 · Kablaj · RF set (stoka özel) · 20.11.2026". Notun geri kalanına dokunulmaz.
+        private void WriteUsedLine(string stockPath, string number, bool linked)
+        {
+            var note = Pusula.Core.Notes.NoteFile.Find(stockPath, Path.GetFileName(stockPath.TrimEnd('\\')));
+            var text = string.Empty;
+            if (linked)
+            {
+                var item = inventoryItems.FirstOrDefault(i => string.Equals(i.Record.Number, number, StringComparison.OrdinalIgnoreCase));
+                if (item == null)
+                {
+                    return;
+                }
+
+                var type = types.InventoryTypes.FirstOrDefault(x => string.Equals(x.Key, item.Record.Type, StringComparison.OrdinalIgnoreCase));
+                var name = item.Record.Name + (item.Level == InventoryLevel.Stock ? " " + Resources.Used_OwnSuffix : string.Empty);
+                text = string.Join(" · ", new[] { type?.Name ?? item.Record.Type, name, DateTime.Today.ToString("dd.MM.yyyy", System.Globalization.CultureInfo.InvariantCulture) });
+            }
+
+            var error = Pusula.Core.Notes.UsedList.Set(note, number, text);
+            if (error.Length > 0)
+            {
+                Status = string.Format(Resources.Error_Io, error);
+            }
+        }
+
         // Gösterilen kaydı stoka bağlar (stok.json); kaydın klasörüne dokunulmaz.
         private bool LinkShownToStock(string stockPath)
         {
@@ -1221,6 +1255,7 @@ namespace Pusula.Wpf.ViewModels
             }
 
             Status = string.Format(Resources.StockInv_Linked, shown.Record.Number, Path.GetFileName(stockPath));
+            WriteUsedLine(stockPath, shown.Record.Number, true);
             FillUsingStocks();
             return true;
         }
@@ -1255,6 +1290,7 @@ namespace Pusula.Wpf.ViewModels
             }
 
             Status = string.Format(Resources.StockInv_Unlinked, shown.Record.Number, row.Number);
+            WriteUsedLine(row.Path, shown.Record.Number, false);
             FillUsingStocks();
             return true;
         }

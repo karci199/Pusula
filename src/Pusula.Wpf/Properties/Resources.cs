@@ -4147,5 +4147,11 @@ namespace Pusula.Wpf.Properties
 
         /// <summary>İsteğe bağlı. Stok klasörü ve stok notu her zaman açılır; diğer klasörleri sonradan kendiniz de açabilirsiniz.</summary>
         public static string Field_FoldersHint { get { return Get("Field_FoldersHint"); } }
+
+        /// <summary>Klasörsüz kayıtta Klasör düğmesi: klasör yok.</summary>
+        public static string Status_NoToolFolder { get { return Get("Status_NoToolFolder"); } }
+
+        /// <summary>Stok notundaki satırda stoka özel araç eki.</summary>
+        public static string Used_OwnSuffix { get { return Get("Used_OwnSuffix"); } }
     }
 }

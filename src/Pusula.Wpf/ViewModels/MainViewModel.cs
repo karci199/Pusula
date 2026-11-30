@@ -972,7 +972,18 @@ namespace Pusula.Wpf.ViewModels
                 return;
             }
 
-            System.Diagnostics.Process.Start("explorer.exe", "\"" + selectedNode.Path + "\"");
+            var path = selectedNode.Path;
+            if (Pusula.Core.Inventory.InventoryService.IsFolderless(path))
+            {
+                path = Pusula.Core.Inventory.InventoryService.FindUserFolder(path, selectedNode.Title);
+                if (path.Length == 0)
+                {
+                    Status = string.Format(Resources.Status_NoToolFolder, selectedNode.Title);
+                    return;
+                }
+            }
+
+            System.Diagnostics.Process.Start("explorer.exe", "\"" + path + "\"");
         }
 
         #endregion
