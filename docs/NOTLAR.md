@@ -449,3 +449,10 @@ Deneme kökü: `C:\PusulaDeneme`.
 - **Klasör adı kuralı (karar):** `NN_Kelime_Kelime` — boşluk yok, Türkçe karakter yok, alt çizgi, başta sıra no (`03_Test_Sonuclari`, `01_Dokumanlar`). Ekranda güzel ad gösterilir ("Test sonuçları"). Eski klasörler taşınmaz.
 - **OneNote yok;** md kalır. Fotoğraf: Obsidian'da Ctrl+V; Pusula'ya yapıştırma eklenebilir (soru).
 - **Öneri (mock: `docs/mock/esnek_araclar.png`, `esnek_izleme.png`):** araçlar ENVANTER'de tek liste, kullanıldığı yer isteğe bağlı (stok / proje / Genel), klasör yalnız "+ Klasör aç" ile; stok sayfasında yargısız izleme (son kayıt, "—"), kayıt birden çok maddeye bağlanabilir, plan / rapor isteğe bağlı. Onay bekliyor.
+
+### 30.11.2026 — Sade düzen kararı (kullanıcı)
+
+- **Kalkar:** doğrulama maddeleri (gereksinim / plan / rapor tamamen), fotoğraf kartı, şablon klasörleri / modüller (katı klasör yapısı), 261 / doküman izleme.
+- **Kalır:** proje + stok klasörü, ana md (çoğu şey oraya yazılır), zaman çizelgesi, yapılacaklar, talepler, hangi stokta hangi jig, yazılım bilgisi (stokta, yalnız bilgi: no · tanım · rev · tarih), Rapor + Excel.
+- **Klasörler kullanıcının:** Pusula yalnız proje, stok, ana not ve `_TAKIP` açar; DOORS dokümanı vb. kullanıcı koyar. Araç ve yazılım kaydının klasörü yok; numarayla başlayan klasör varsa "Klasör" düğmesi.
+- Mock: `docs/mock/sade_stok.png` (pasif tekil anten AB-7000-0005). Adım planı onay bekliyor.
