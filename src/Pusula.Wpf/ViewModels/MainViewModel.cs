@@ -270,6 +270,18 @@ namespace Pusula.Wpf.ViewModels
         /// <summary>Bir satırın klasörünü Windows Gezgini'nde açar (yoksa bir şey yapmaz).</summary>
         public void OpenPath(string path)
         {
+            // Klasörsüz araçta gizli kayıt yeri açılmaz: kullanıcının kendi açtığı klasör, yoksa bilgi.
+            if (Pusula.Core.Inventory.InventoryService.IsFolderless(path))
+            {
+                var number = Path.GetFileName(path.TrimEnd('\\'));
+                path = Pusula.Core.Inventory.InventoryService.FindUserFolder(path, number);
+                if (path.Length == 0)
+                {
+                    Status = string.Format(Resources.Status_NoToolFolder, number);
+                    return;
+                }
+            }
+
             if (Directory.Exists(path))
             {
                 System.Diagnostics.Process.Start("explorer.exe", "\"" + path + "\"");
@@ -972,18 +984,7 @@ namespace Pusula.Wpf.ViewModels
                 return;
             }
 
-            var path = selectedNode.Path;
-            if (Pusula.Core.Inventory.InventoryService.IsFolderless(path))
-            {
-                path = Pusula.Core.Inventory.InventoryService.FindUserFolder(path, selectedNode.Title);
-                if (path.Length == 0)
-                {
-                    Status = string.Format(Resources.Status_NoToolFolder, selectedNode.Title);
-                    return;
-                }
-            }
-
-            System.Diagnostics.Process.Start("explorer.exe", "\"" + path + "\"");
+            OpenPath(selectedNode.Path);
         }
 
         #endregion

@@ -184,8 +184,7 @@ namespace Pusula.Wpf
             {
                 Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    ComponentBox.Focus();
-                    ComponentBox.IsDropDownOpen = true;
+                    ComponentBox.Open();
                 }), System.Windows.Threading.DispatcherPriority.Input);
             }
         }
@@ -1125,8 +1124,7 @@ namespace Pusula.Wpf
             {
                 Dispatcher.BeginInvoke(new Action(() =>
                 {
-                    StockLinkBox.Focus();
-                    StockLinkBox.IsDropDownOpen = true;
+                    StockLinkBox.Open();
                 }), System.Windows.Threading.DispatcherPriority.Input);
             }
         }

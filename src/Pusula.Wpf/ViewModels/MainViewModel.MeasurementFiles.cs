@@ -14,12 +14,12 @@ namespace Pusula.Wpf.ViewModels
     public sealed partial class MainViewModel
     {
         private string journalFolderRelative = string.Empty;
-        private bool journalCreateFolder = true;
+        private bool journalCreateFolder;
 
         /// <summary>Oluşturulan klasör Gezgini'nde açılsın mı (testlerde kapatılır).</summary>
         public bool OpenCreatedFolders { get; set; } = true;
 
-        /// <summary>Pencerede: kayıtla birlikte ölçüm klasörü oluşturulup açılsın mı (varsayılan evet).</summary>
+        /// <summary>Pencerede: kayıtla birlikte ölçüm klasörü oluşturulup açılsın mı (varsayılan hayır).</summary>
         public bool JournalCreateFolder
         {
             get { return journalCreateFolder; }
@@ -84,11 +84,11 @@ namespace Pusula.Wpf.ViewModels
             return true;
         }
 
-        // Pencere açılınca: düzenlemede kaydın klasörü korunur; yeni kayıtta kutu işaretli.
+        // Pencere açılınca: düzenlemede kaydın klasörü korunur; yeni kayıtta kutu boş.
         private void ResetJournalFiles(EventNote? note)
         {
             journalFolderRelative = note?.Folder ?? string.Empty;
-            JournalCreateFolder = true;
+            JournalCreateFolder = false;
             OnPropertyChanged(nameof(HasJournalFolder));
             OnPropertyChanged(nameof(JournalFolderText));
         }

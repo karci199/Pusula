@@ -69,8 +69,7 @@ function Add-Tool($t)
     }
 
     # Notun gövdesi (yeni açılan notun sonuna) ve Günlük olayları.
-    $IS::CreateNote($folder, $record) | Out-Null
-    $note = [Pusula.Core.Inventory.RecordContents]::NotePath($folder, $t.No)
+    $note = $IS::CreateNote($folder, $record)
     $text = [IO.File]::ReadAllText($note).TrimEnd() + "`r`n`r`n" + ($t.Body -join "`r`n") + "`r`n"
     [IO.File]::WriteAllText($note, $text, (New-Object Text.UTF8Encoding $false))
     foreach ($j in $t.Journal)

@@ -459,7 +459,7 @@ namespace Pusula.Wpf.ViewModels
 
         private bool Matches(params string[] fields)
         {
-            return recordSearch.Length == 0 || fields.Any(f => f != null && f.IndexOf(recordSearch, StringComparison.CurrentCultureIgnoreCase) >= 0);
+            return recordSearch.Length == 0 || fields.Any(f => f != null && SearchMatch.Contains(f, recordSearch));
         }
 
         private void ApplyRecords()

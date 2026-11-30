@@ -75,11 +75,18 @@ namespace Pusula.Core.Inventory
             }
 
             // Not: önce <numara>.md, yoksa kökteki ilk .md.
-            var note = Notes.NoteFile.Find(folder, number);
+            var note = InventoryService.NoteOf(folder, number);
             if (note.Length > 0)
             {
                 result.NoteFile = note;
                 result.NoteExcerpt = Notes.NoteFile.Excerpt(note);
+            }
+
+            // Klasörsüz kayıtta dosyalar kullanıcının açtığı klasördendir (yoksa gizli yer boştur).
+            var user = InventoryService.FindUserFolder(folder, number);
+            if (user.Length > 0)
+            {
+                folder = user;
             }
 
             result.Photos.AddRange(SafeFiles(folder, "*").Where(IsImage).OrderBy(f => f, StringComparer.OrdinalIgnoreCase));

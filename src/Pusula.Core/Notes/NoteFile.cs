@@ -68,7 +68,7 @@ namespace Pusula.Core.Notes
 
             try
             {
-                return Fs.GetFiles(folder, "*.md").OrderBy(f => f, StringComparer.OrdinalIgnoreCase).FirstOrDefault() ?? string.Empty;
+                return Fs.GetFiles(folder, "*.md").Where(f => !IsToolNote(folder, f)).OrderBy(f => f, StringComparer.OrdinalIgnoreCase).FirstOrDefault() ?? string.Empty;
             }
             catch (IOException)
             {
@@ -78,6 +78,14 @@ namespace Pusula.Core.Notes
             {
                 return string.Empty;
             }
+        }
+
+        // Klasörün gizli kayıt yerinde aynı adlı klasörsüz araç var mı (varsa <ad>.md o aracın notudur).
+        private static bool IsToolNote(string folder, string file)
+        {
+            var name = Path.GetFileNameWithoutExtension(file);
+            var takip = Path.Combine(folder, Pusula.Core.Tracking.TrackingFiles.FolderName);
+            return Fs.DirectoryExists(Path.Combine(takip, "Araclar", name)) || Fs.DirectoryExists(Path.Combine(takip, "Kayitlar", name));
         }
 
         /// <summary>

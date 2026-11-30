@@ -483,3 +483,12 @@ Deneme kökü: `C:\PusulaDeneme`.
 - Stok md `## Kullanılanlar`: araç eklenince / bağlanınca tek satır, bağ kalkınca silinir. Araç adı sonradan değişirse satır güncellenmez (açık).
 - Açık: klasörsüz araçta "not oluştur" notu gizli klasöre yazar (Obsidian görmez).
 - Test: tam takım bir kez koşuldu; eski davranışı arayanlar güncellendi ve geçti; yeni `simple-layout.ps1` 14/14.
+
+### 01.12.2026 — Açık noktalar ve hata avı
+
+- Araç adı değişince stok notundaki `## Kullanılanlar` satırı güncellenir (tarih ve elle eklenenler kalır). Stoka özel araç silinince / takipten çıkınca satırı kalkar.
+- Klasörsüz aracın notu artık gizli klasöre yazılmaz: kullanıcının açtığı klasöre, yoksa stok / proje / `ENVANTER` altına `<numara>.md` (klasör açılmaz). Önceden araca eklenen iş ana sayfada görünmüyordu.
+- Satırlardaki "Klasör" düğmeleri gizli kayıt yerini açmaz. Takipten çıkan numara yeniden açılabilir.
+- Bileşen ve stok bağlama: yeni aramalı kutu (`StockSearchBox`). Bütün aramalar Türkçe harf duyarsız. Araç listesinde Tanım sütunu genişler. Ölçüm klasörü kutusu işaretsiz gelir.
+- Test: tam takım bir kez (70 senaryo); kalan 7 senaryo düzeltilip tek tek geçti. Yeni `folderless-tool.ps1`.
+- Açık: DesignKit odak düzeltmesi DesignKit deposunda `fix/dialog-odak-kaybi` dalında; kişi ekleme konuşulmadı.

@@ -100,7 +100,7 @@ namespace Pusula.Core.Inventory
                 return string.Empty;
             }
 
-            var home = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(folder.TrimEnd('\\')) ?? string.Empty) ?? string.Empty) ?? string.Empty;
+            var home = HomeFolder(folder);
             var level = new List<string> { home };
             for (var depth = 0; depth < 2; depth++)
             {
@@ -168,7 +168,8 @@ namespace Pusula.Core.Inventory
 
             // Görünür klasör ve not açılmaz (30.11.2026): klasörü kullanıcı isterse kendisi açar.
             var folder = Path.Combine(parent, number);
-            if (Directory.Exists(folder) || File.Exists(folder))
+            // Gizli yerde takipten çıkarılmış kaydın klasörü kalmış olabilir: kayıt dosyası yoksa numara yeniden açılır.
+            if (File.Exists(RecordFile(folder)) || File.Exists(folder))
             {
                 return CreateResult.Fail(CreateError.AlreadyExists, folder);
             }
@@ -426,6 +427,49 @@ namespace Pusula.Core.Inventory
         }
 
         /// <summary>
+        /// Kaydın var olan notu; yoksa boş. Klasörsüz kayıtta sırayla: kullanıcının açtığı klasördeki
+        /// <c>&lt;numara&gt;.md</c>, kaydın yerindeki (stok / proje / <c>ENVANTER</c>) <c>&lt;numara&gt;.md</c>, gizli yerde kalmış not.
+        /// </summary>
+        public static string NoteOf(string folder, string number)
+        {
+            if (!IsFolderless(folder))
+            {
+                return Notes.NoteFile.Find(folder, number);
+            }
+
+            var user = FindUserFolder(folder, number);
+            var candidates = new[] { user.Length > 0 ? RecordContents.NotePath(user, number) : string.Empty, RecordContents.NotePath(HomeFolder(folder), number), RecordContents.NotePath(folder, number) };
+            return candidates.FirstOrDefault(c => c.Length > 0 && File.Exists(c)) ?? string.Empty;
+        }
+
+        /// <summary>
+        /// Kaydın notunun yazılacağı yol. Klasörsüz kayıtta not gizli yere yazılmaz (ana sayfa ve Obsidian görsün):
+        /// kullanıcının açtığı klasöre, yoksa kaydın yerine tek dosya olarak yazılır; klasör açılmaz.
+        /// </summary>
+        public static string NotePathFor(string folder, string number)
+        {
+            var existing = NoteOf(folder, number);
+            if (existing.Length > 0)
+            {
+                return existing;
+            }
+
+            if (!IsFolderless(folder))
+            {
+                return RecordContents.NotePath(folder, number);
+            }
+
+            var user = FindUserFolder(folder, number);
+            return RecordContents.NotePath(user.Length > 0 ? user : HomeFolder(folder), number);
+        }
+
+        // Klasörsüz kaydın yeri: <yer>\_TAKIP\<Kayitlar|Araclar>\<numara> → <yer>.
+        private static string HomeFolder(string folder)
+        {
+            return Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(folder.TrimEnd('\\')) ?? string.Empty) ?? string.Empty) ?? string.Empty;
+        }
+
+        /// <summary>
         /// Kaydın Obsidian notunu (<c>&lt;numara&gt;.md</c>) YAML bloğu ve başlıkla oluşturur. Not zaten varsa dokunmaz.
         /// Oluşan (ya da var olan) notun yolunu döndürür; yazılamazsa boş.
         /// </summary>
@@ -438,7 +482,7 @@ namespace Pusula.Core.Inventory
                 new KeyValuePair<string, string>("tanim", record.Name),
                 new KeyValuePair<string, string>("alt_tur", record.SubType),
             };
-            return Notes.NoteFile.Create(RecordContents.NotePath(folder, record.Number), fields, record.Number + " " + record.Name);
+            return Notes.NoteFile.Create(NotePathFor(folder, record.Number), fields, record.Number + " " + record.Name);
         }
         /// <summary>Kayda bir durum olayı ekler (diğer alanlara dokunmaz). Okunamaz ya da yazılamazsa <c>false</c>.</summary>
         public static bool AddEvent(string folder, InventoryEvent inventoryEvent)

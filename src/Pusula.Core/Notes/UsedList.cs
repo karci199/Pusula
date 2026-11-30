@@ -54,6 +54,43 @@ namespace Pusula.Core.Notes
             }
         }
 
+        /// <summary>
+        /// <paramref name="number"/> satırının başı tam olarak <paramref name="oldText"/> ise yerine <paramref name="newText"/>
+        /// yazar; satırın kalanı (tarih, elle eklenenler) korunur. Satır yoksa ya da elle değiştirilmişse dokunulmaz.
+        /// </summary>
+        public static string Rename(string notePath, string number, string oldText, string newText)
+        {
+            if (string.IsNullOrEmpty(notePath) || !File.Exists(notePath))
+            {
+                return string.Empty;
+            }
+
+            try
+            {
+                var lines = File.ReadAllText(notePath).Replace("\r\n", "\n").Split('\n');
+                var start = Array.FindIndex(lines, l => string.Equals(l.Trim(), Heading, StringComparison.OrdinalIgnoreCase));
+                var head = "- " + number + " · " + oldText;
+                for (var i = start + 1; start >= 0 && i < lines.Length && !lines[i].StartsWith("#", StringComparison.Ordinal); i++)
+                {
+                    var line = lines[i].TrimEnd();
+                    if (line.StartsWith(head, StringComparison.Ordinal) && (line.Length == head.Length || line.Substring(head.Length).StartsWith(" · ", StringComparison.Ordinal)))
+                    {
+                        return Set(notePath, number, newText + line.Substring(head.Length));
+                    }
+                }
+
+                return string.Empty;
+            }
+            catch (IOException ex)
+            {
+                return ex.Message;
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return ex.Message;
+            }
+        }
+
         /// <summary>Metin üzerinde aynı değişiklik (dosyaya dokunmaz).</summary>
         public static string Apply(string content, string number, string text)
         {

@@ -27,7 +27,8 @@ try {
     [void]$vm.OpenJournalHere(); $vm.JournalKind = 'Ölçüm'
     (@($vm.JournalResultChoices) | Where-Object { $_.Key -eq 'Geçti' }).IsChecked = $true
     $vm.JournalHeading = 'Yanca Hüzme Genişliği'
-    Check 'kutu işaretli, yol önizlemesi' ($vm.JournalCreateFolder -and -not $vm.HasJournalFolder -and $vm.JournalFolderText -like '*03_Testler\Olcumler\*_Yanca_Huzme_Genisligi\*') $vm.JournalFolderText
+    Check 'kutu boş, yol önizlemesi' (-not $vm.JournalCreateFolder -and -not $vm.HasJournalFolder -and $vm.JournalFolderText -like '*03_Testler\Olcumler\*_Yanca_Huzme_Genisligi\*') $vm.JournalFolderText
+    $vm.JournalCreateFolder = $true
     Check 'eklenir' ($vm.ConfirmJournal()); Wait; Wait
     $folder = Get-ChildItem $olcum -Directory | Where-Object { $_.Name -like '*_Yanca_Huzme_Genisligi' } | Select-Object -First 1
     Check 'boş klasör açıldı' ($folder -ne $null -and @(Get-ChildItem $folder.FullName).Count -eq 0)
@@ -61,6 +62,7 @@ try {
     "--- Aynı adlı ikinci kayıt ve düzenleme"
     [void]$vm.OpenJournalHere(); $vm.JournalKind = 'Ölçüm'; $vm.JournalHeading = 'Yanca Hüzme Genişliği'; $vm.JournalTimeText = '23:59'
     (@($vm.JournalResultChoices) | Where-Object { $_.Key -eq 'Kaldı' }).IsChecked = $true
+    $vm.JournalCreateFolder = $true
     Check 'eklenir' ($vm.ConfirmJournal()); Wait
     Check 'ikinci klasör _2' (@(Get-ChildItem $olcum -Directory | Where-Object { $_.Name -like '*_Yanca_Huzme_Genisligi_2' }).Count -eq 1) ((Get-ChildItem $olcum -Directory | ForEach-Object Name) -join ',')
     $vm.OpenJournalEdit($read)

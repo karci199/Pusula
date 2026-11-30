@@ -13,14 +13,14 @@ $tmp = Join-Path $env:TEMP ('pusula-rec-' + [guid]::NewGuid().ToString('N').Subs
 try {
     $types = [Pusula.Core.Types.TypeStore]::LoadOrCreate($tmp)
     $r = [Pusula.Core.Inventory.InventoryService]::Create($tmp, $types.Find('jig'), 'General', '', 'JIG-1000-0001', 'Deneme aparatı', 'Mekanik', '', 'katan')
-    Check 'yeni kayıtta kendiliğinden not yok' (-not (Test-Path "$($r.Folder)\JIG-1000-0001.md"))
-    [Pusula.Core.Inventory.InventoryService]::CreateNote($r.Folder, [Pusula.Core.Tracking.JsonFile].GetMethod('TryRead').MakeGenericMethod([Pusula.Core.Inventory.InventoryRecord]).Invoke($null, @([Pusula.Core.Inventory.InventoryService]::RecordFile($r.Folder)))) | Out-Null
-    $text = [IO.File]::ReadAllText("$($r.Folder)\JIG-1000-0001.md")
+    Check 'yeni kayıtta kendiliğinden not yok' (-not [Pusula.Core.Inventory.InventoryService]::NoteOf($r.Folder, 'JIG-1000-0001'))
+    $notePath = [Pusula.Core.Inventory.InventoryService]::CreateNote($r.Folder, [Pusula.Core.Tracking.JsonFile].GetMethod('TryRead').MakeGenericMethod([Pusula.Core.Inventory.InventoryRecord]).Invoke($null, @([Pusula.Core.Inventory.InventoryService]::RecordFile($r.Folder))))
+    $text = [IO.File]::ReadAllText($notePath)
     Check 'not YAML: numara, tanım' ($text -match 'numara: JIG-1000-0001' -and $text -match 'tanim: Deneme aparatı')
-    [IO.File]::AppendAllText("$($r.Folder)\JIG-1000-0001.md", 'elle yazılan satır')
+    [IO.File]::AppendAllText($notePath, 'elle yazılan satır')
     $rec = New-Object Pusula.Core.Inventory.InventoryRecord; $rec.Number = 'JIG-1000-0001'; $rec.Name = 'baska'
     [Pusula.Core.Inventory.InventoryService]::CreateNote($r.Folder, $rec) | Out-Null
-    Check 'var olan nota dokunulmaz' ([IO.File]::ReadAllText("$($r.Folder)\JIG-1000-0001.md") -match 'elle yazılan satır')
+    Check 'var olan nota dokunulmaz' ([IO.File]::ReadAllText($notePath) -match 'elle yazılan satır')
     $c = $RC::Read($r.Folder, 'JIG-1000-0001')
     Check 'boş kayıt: klasör yok' ($c.Folders.Count -eq 0 -and ($c.Folders | Where-Object FileCount -gt 0).Count -eq 0)
     Check 'özet: başlık atlanır' ($c.NoteExcerpt -eq 'elle yazılan satır') $c.NoteExcerpt

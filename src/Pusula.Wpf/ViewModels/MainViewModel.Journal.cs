@@ -343,8 +343,7 @@ namespace Pusula.Wpf.ViewModels
                 {
                     var record = JsonFile.TryRead<InventoryRecord>(InventoryService.RecordFile(folder));
                     var number = record?.Number ?? name;
-                    var found = NoteFile.Find(folder, number);
-                    journalNotePath = found.Length > 0 ? found : RecordContents.NotePath(folder, number);
+                    journalNotePath = InventoryService.NotePathFor(folder, number);
                     name = number;
                     break;
                 }

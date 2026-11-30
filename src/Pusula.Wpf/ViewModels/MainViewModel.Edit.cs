@@ -503,7 +503,7 @@ namespace Pusula.Wpf.ViewModels
         private void WriteFieldsToNote(string folder, Pusula.Core.Types.TypeDefinition? type, string name, string subType, System.Collections.Generic.IDictionary<string, string> values, System.Collections.Generic.IList<string>? tags = null)
         {
             var record = JsonFile.TryRead<InventoryRecord>(InventoryService.RecordFile(folder));
-            var note = NoteFile.Find(folder, record?.Number ?? Path.GetFileName(folder));
+            var note = InventoryService.NoteOf(folder, record?.Number ?? Path.GetFileName(folder));
             if (string.IsNullOrEmpty(note) || !File.Exists(note))
             {
                 return;
@@ -613,10 +613,12 @@ namespace Pusula.Wpf.ViewModels
                     editValues[MakerKey] = EditMaker.Trim();
                     editValues[DocsReadyKey] = EditDocsReady ? Resources.Field_Yes : string.Empty;
                     var tags = MarkdownEditing.ParseTags(EditTags);
+                    var oldName = JsonFile.TryRead<InventoryRecord>(InventoryService.RecordFile(editFolder))?.Name ?? string.Empty;
                     error = RecordEdit.EditInventory(editFolder, EditName, EditSubType, EditNote, editValues, tags);
                     if (error.Length == 0)
                     {
                         WriteFieldsToNote(editFolder, editType, EditName, EditSubType, editValues, tags);
+                        RenameUsedLines(editFolder, oldName);
                         var requester = EditRequester.Trim();
                         if ((requestDay.HasValue && requestDay != editRequestOriginal) || !string.Equals(requester, editRequesterOriginal, StringComparison.Ordinal))
                         {
@@ -675,6 +677,7 @@ namespace Pusula.Wpf.ViewModels
         /// <summary>Takipten çıkarır (takip dosyası yeniden adlandırılır, hiçbir dosya silinmez). Çıkarıldıysa <c>true</c>.</summary>
         public bool ConfirmUntrack()
         {
+            var owned = OwnedToolLine(editFolder);
             var error = RecordEdit.Untrack(editFolder, editKind, DateTime.Now);
             IsUntrackOpen = false;
             if (error.Length > 0)
@@ -683,6 +686,7 @@ namespace Pusula.Wpf.ViewModels
                 return false;
             }
 
+            RemoveOwnedToolLine(owned);
             Refresh();
             Done(string.Format(Resources.Untrack_Done, Path.GetFileName(editFolder)));
             return true;
@@ -793,6 +797,7 @@ namespace Pusula.Wpf.ViewModels
                 return false;
             }
 
+            var owned = OwnedToolLine(editFolder);
             string target;
             var error = RecordEdit.MoveToTrash(rootPath, editFolder, DateTime.Now, CurrentUser, out target);
             if (error.Length > 0)
@@ -801,6 +806,7 @@ namespace Pusula.Wpf.ViewModels
                 return false;
             }
 
+            RemoveOwnedToolLine(owned);
             Refresh();
             Done(string.Format(Resources.Delete_Done, DeleteExpected, target));
             return true;

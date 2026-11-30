@@ -728,7 +728,7 @@ namespace Pusula.Wpf.ViewModels
             // Kullanılan kayıtların durum değişiklikleri (Talep, Hazırlanıyor, Teslim …) zaman çizelgesine kendiliğinden düşer.
             // Kaydın Günlük olayları (revizyon, arıza …) da düşer; konum değişikliği "eski → yeni" yazar.
             var inventoryEvents = new List<TimelineItem>();
-            foreach (var x in used.Select(i => new { item = i, type = types.Find(i.Record.Type), note = NoteFile.Find(i.Folder, i.Record.Number) }).Where(x => x.type != null))
+            foreach (var x in used.Select(i => new { item = i, type = types.Find(i.Record.Type), note = Pusula.Core.Inventory.InventoryService.NoteOf(i.Folder, i.Record.Number) }).Where(x => x.type != null))
             {
                 var location = string.Empty;
                 foreach (var inventoryEvent in x.item.Record.Events)

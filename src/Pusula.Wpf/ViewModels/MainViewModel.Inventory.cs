@@ -51,13 +51,10 @@ namespace Pusula.Wpf.ViewModels
             get { return string.Join(" · ", new[] { Detail, Project }.Where(s => s.Length > 0)); }
         }
 
-        /// <summary>Yazılan metin bu seçeneğe uyuyor mu (numara, ad ya da proje içinde geçiyorsa; büyük/küçük harf ve İ/i duyarsız).</summary>
+        /// <summary>Yazılan metin bu seçeneğe uyuyor mu (numara, ad ya da proje içinde geçiyorsa; büyük/küçük harf ve Türkçe harf duyarsız).</summary>
         public bool Matches(string text)
         {
-            var culture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR").CompareInfo;
-            return new[] { Label, Detail, Project }.Any(s => s.Length > 0
-                && (culture.IndexOf(s, text, System.Globalization.CompareOptions.IgnoreCase) >= 0
-                    || s.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0));
+            return new[] { Label, Detail, Project }.Any(s => s.Length > 0 && SearchMatch.Contains(s, text));
         }
 
         /// <summary>Soldaki küçük rozet: Genel · Proje · Stok.</summary>
@@ -1236,6 +1233,51 @@ namespace Pusula.Wpf.ViewModels
             if (error.Length > 0)
             {
                 Status = string.Format(Resources.Error_Io, error);
+            }
+        }
+
+        // Stoka özel araç takipten çıkınca / silinince stok notundaki satırı da kalkar (stok klasörü, numara); değilse boş.
+        private Tuple<string, string>? OwnedToolLine(string folder)
+        {
+            var item = inventoryItems.FirstOrDefault(i => string.Equals(i.Folder, folder, StringComparison.OrdinalIgnoreCase));
+            if (item == null || item.Level != InventoryLevel.Stock)
+            {
+                return null;
+            }
+
+            var stock = AllStockNodes().FirstOrDefault(s => folder.StartsWith(s.Path.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase));
+            return stock == null ? null : Tuple.Create(stock.Path, item.Record.Number);
+        }
+
+        private void RemoveOwnedToolLine(Tuple<string, string>? owned)
+        {
+            if (owned != null)
+            {
+                WriteUsedLine(owned.Item1, owned.Item2, false);
+            }
+        }
+
+        // Araç adı değişince stok notlarındaki "## Kullanılanlar" satırının adı da güncellenir (tarih ve eklenenler kalır).
+        private void RenameUsedLines(string folder, string oldName)
+        {
+            var record = JsonFile.TryRead<InventoryRecord>(InventoryService.RecordFile(folder));
+            if (record == null || oldName.Length == 0 || string.Equals(record.Name, oldName, StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            var typeName = types.InventoryTypes.FirstOrDefault(x => string.Equals(x.Key, record.Type, StringComparison.OrdinalIgnoreCase))?.Name ?? record.Type;
+            foreach (var stock in AllStockNodes().ToList())
+            {
+                var note = Pusula.Core.Notes.NoteFile.Find(stock.Path, stock.Title);
+                foreach (var suffix in new[] { " " + Resources.Used_OwnSuffix, string.Empty })
+                {
+                    var error = Pusula.Core.Notes.UsedList.Rename(note, record.Number, typeName + " · " + oldName + suffix, typeName + " · " + record.Name + suffix);
+                    if (error.Length > 0)
+                    {
+                        Status = string.Format(Resources.Error_Io, error);
+                    }
+                }
             }
         }
 

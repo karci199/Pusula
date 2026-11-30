@@ -97,11 +97,13 @@ namespace Pusula.Wpf.ViewModels
             mentionLoad = source;
             var keys = MentionKeys(node);
             var own = node.Path;
+            var ownNote = Pusula.Core.Inventory.InventoryService.IsFolderless(own)
+                ? Pusula.Core.Inventory.InventoryService.NoteOf(own, System.IO.Path.GetFileName(own)) : string.Empty;
             List<Mention> found;
             try
             {
                 var index = await MentionIndexTask().ConfigureAwait(true);
-                found = await Task.Run(() => index.Find(keys, own), source.Token).ConfigureAwait(true);
+                found = await Task.Run(() => index.Find(keys, own).Where(m => !string.Equals(m.Path, ownNote, StringComparison.OrdinalIgnoreCase)).ToList(), source.Token).ConfigureAwait(true);
             }
             catch (OperationCanceledException)
             {

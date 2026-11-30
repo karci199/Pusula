@@ -87,7 +87,7 @@ Check 'eski "## Gunluk" başlığı da kesilir' (-not ((Body "a`r`n## Gunluk`r`n
 $long = (1..60 | ForEach-Object { "satır $_" }) -join "`r`n"
 Check 'uzun not 40 satırla sınırlı' ((Body $long).Count -eq 40)
 Check 'ikinci # başlık gövdede kalır' ((Body "# Ad`r`nmetin`r`n# İkinci`r`n") -contains '# İkinci')
-$lines = [Pusula.Core.Notes.NoteFile]::BodyLines((Join-Path $cableDir 'JT-7000-0101.md'), 40)
+$lines = [Pusula.Core.Notes.NoteFile]::BodyLines([Pusula.Core.Inventory.InventoryService]::NoteOf($cableDir, 'JT-7000-0101'), 40)
 Check 'YAML, başlık ve Günlük yok' ($lines[0] -eq '## Kullanım' -and -not ($lines -match 'Günlük') -and -not ($lines -match '^numara:') -and $lines[-1] -match 'Etiket yenilendi') ($lines -join ' | ')
 
 "--- 4. Sayfa"

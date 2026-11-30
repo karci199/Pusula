@@ -24,7 +24,9 @@ namespace Pusula.Wpf
         // Pencere açılınca: tablolar kaydedilen düzene getirilir; kapanırken düzen yazılır.
         private void SetUpLayout()
         {
-            tables.Add(new TableLayout("inventory", InventoryList));
+            var inventory = new TableLayout("inventory", InventoryList);
+            tables.Add(inventory);
+            InventoryList.SizeChanged += (s, e) => inventory.Fill(InventoryNameColumn, InventoryList.ActualWidth);
             foreach (var table in tables)
             {
                 table.Apply(viewModel.Settings);
@@ -131,6 +133,7 @@ namespace Pusula.Wpf
             private readonly GridView view;
             private readonly List<GridViewColumn> original;
             private readonly List<double> defaults;
+            private readonly Dictionary<GridViewColumn, double> designWidths = new Dictionary<GridViewColumn, double>();
             private bool applying;
 
             public TableLayout(string key, ListView list)
@@ -220,6 +223,28 @@ namespace Pusula.Wpf
 
                 var text = (header?.Content ?? column.Header) as string;
                 return !string.IsNullOrEmpty(text) ? text! : "#" + all.IndexOf(column).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            }
+
+            // Sütun elle değiştirilmediyse kalan genişliği alır (en az tasarım genişliği); bu genişlik "değişiklik" sayılmaz.
+            public void Fill(GridViewColumn column, double listWidth)
+            {
+                var index = original.IndexOf(column);
+                if (index < 0 || listWidth <= 0 || !Same(column.Width, defaults[index]))
+                {
+                    return;
+                }
+
+                if (!designWidths.ContainsKey(column))
+                {
+                    designWidths[column] = defaults[index];
+                }
+
+                var others = view.Columns.Where(c => !ReferenceEquals(c, column)).Sum(c => double.IsNaN(c.Width) ? c.ActualWidth : c.Width);
+                var width = Math.Floor(Math.Max(designWidths[column], Math.Min(MaxColumnWidth, listWidth - others - SystemParameters.VerticalScrollBarWidth - 14)));
+                applying = true;
+                column.Width = width;
+                defaults[index] = width;
+                applying = false;
             }
 
             public void Reset()

@@ -146,7 +146,7 @@ namespace Pusula.Wpf
         {
             var text = Search.Text.Trim();
             var all = (ItemsSource ?? Enumerable.Empty<object>()).Cast<object>().Select(o => Convert.ToString(o, CultureInfo.CurrentCulture) ?? string.Empty).Where(s => s.Length > 0).ToList();
-            List.ItemsSource = text.Length == 0 ? all : all.Where(s => s.IndexOf(text, StringComparison.CurrentCultureIgnoreCase) >= 0).ToList();
+            List.ItemsSource = text.Length == 0 ? all : all.Where(s => ViewModels.SearchMatch.Contains(s, text)).ToList();
             var exact = all.Any(s => string.Equals(s, text, StringComparison.CurrentCultureIgnoreCase));
             AddButton.Visibility = AllowNew && text.Length > 0 && !exact ? Visibility.Visible : Visibility.Collapsed;
             AddLabel.Text = string.Format(CultureInfo.CurrentCulture, Properties.Resources.SearchPick_Add, text);

@@ -2543,18 +2543,8 @@
                                     ToolTip="{x:Static res:Resources.Stock_AddComponentHint}">
                                 <TextBlock FontSize="12.5" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="{x:Static res:Resources.Stock_AddComponent}" />
                             </Button>
-                            <ComboBox x:Name="ComponentBox" Width="320" Margin="8,0,0,0" VerticalAlignment="Center" ItemsSource="{Binding ComponentOptions}" SelectedItem="{Binding ComponentChoice, Mode=TwoWay}"
-                                      IsTextSearchEnabled="True" TextSearch.TextPath="Label"
-                                      Visibility="{Binding IsAddingComponent, Converter={StaticResource BoolToVis}}">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock FontWeight="SemiBold" Text="{Binding Label}" />
-                                            <TextBlock Margin="10,0,0,0" Foreground="{DynamicResource TextSecondaryBrush}" Text="{Binding Detail}" />
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
+                            <local:StockSearchBox x:Name="ComponentBox" Width="320" Margin="8,0,0,0" VerticalAlignment="Center" ItemsSource="{Binding ComponentOptions}" SelectedOption="{Binding ComponentChoice, Mode=TwoWay}"
+                                      Visibility="{Binding IsAddingComponent, Converter={StaticResource BoolToVis}}" />
                         </WrapPanel>
                         <WrapPanel Margin="0,4,0,0" Visibility="{Binding HasStockResponsibles, Converter={StaticResource BoolToVis}}">
                             <TextBlock Margin="0,0,10,0" VerticalAlignment="Center" FontSize="12.5" Foreground="{DynamicResource TextTertiaryBrush}" Text="{x:Static res:Resources.Edit_Responsibles}" />
@@ -2908,22 +2898,8 @@
                                     </StackPanel>
                                 </Button>
                             </Grid>
-                            <ComboBox x:Name="StockLinkBox" Margin="0,0,0,8" ItemsSource="{Binding StockLinkOptions}" SelectedItem="{Binding StockLinkChoice, Mode=TwoWay}"
-                                      IsTextSearchEnabled="True" TextSearch.TextPath="Label"
-                                      Visibility="{Binding IsLinkingStock, Converter={StaticResource BoolToVis}}">
-                                <ComboBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Text="{Binding Label}" FontWeight="SemiBold" />
-                                            <TextBlock Grid.Column="1" Margin="12,0,0,0" Text="{Binding Detail}" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
-                                        </Grid>
-                                    </DataTemplate>
-                                </ComboBox.ItemTemplate>
-                            </ComboBox>
+                            <local:StockSearchBox x:Name="StockLinkBox" Margin="0,0,0,8" ItemsSource="{Binding StockLinkOptions}" SelectedOption="{Binding StockLinkChoice, Mode=TwoWay}"
+                                      Visibility="{Binding IsLinkingStock, Converter={StaticResource BoolToVis}}" />
                             <ItemsControl ItemsSource="{Binding UsingStocks}" Focusable="False">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -3150,7 +3126,7 @@
                                     </GridViewColumn.CellTemplate>
                                 </GridViewColumn>
                                 <GridViewColumn Header="{x:Static res:Resources.Inv_Number}" Width="120" DisplayMemberBinding="{Binding Number}" />
-                                <GridViewColumn Header="{x:Static res:Resources.Inv_Name}" Width="190" DisplayMemberBinding="{Binding Name}" />
+                                <GridViewColumn x:Name="InventoryNameColumn" Header="{x:Static res:Resources.Inv_Name}" Width="190" DisplayMemberBinding="{Binding Name}" />
                                 <GridViewColumn x:Name="InventoryTypeColumn" Header="{x:Static res:Resources.Inv_Type}" Width="60" DisplayMemberBinding="{Binding TypeName}" />
                                 <GridViewColumn Header="{x:Static res:Resources.Inv_SubType}" Width="120" DisplayMemberBinding="{Binding SubType}" />
                                 <GridViewColumn Header="{x:Static res:Resources.Col_Status}" Width="175">
