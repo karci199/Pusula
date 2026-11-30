@@ -442,3 +442,10 @@ Deneme kökü: `C:\PusulaDeneme`.
 - Kütüphane yok: xlsx elle yazılıyor (`Core/Office/WorkReportWriter.cs`). Mock: `docs/mock/is_raporu_*.png / .xlsx`. Test: `tests/Senaryolar/work-report.ps1`.
 - **Arayüzde Rapor sekmesi** (ana sayfa, İstatistik'in yanında): dönem + tarih, proje / stok süzgeci, sayı kutuları, tablo (Tarih · Gün · Proje · Stok · Tür · Yapılan iş + kısa açıklama · Durum), "Excel'e aktar" görünen satırları yazar. Günlük'teki "İş raporu" düğmesi bu sekmeyi açar (ayrı pencere kalktı).
 - **Açıklama:** raporda kaydın başlığı (Yapılan iş) ve kısa açıklaması var; "#### Ayrıntı" bölümü alınmaz. Excel'de ayrı "Açıklama" sütunu.
+
+## 30.11.2026 — Esnetme konuşması
+
+- **Kesin kalanlar:** proje ve stok klasörü, zaman çizelgesi (yapılanlar), yapılacaklar, Rapor sekmesi + Excel.
+- **Klasör adı kuralı (karar):** `NN_Kelime_Kelime` — boşluk yok, Türkçe karakter yok, alt çizgi, başta sıra no (`03_Test_Sonuclari`, `01_Dokumanlar`). Ekranda güzel ad gösterilir ("Test sonuçları"). Eski klasörler taşınmaz.
+- **OneNote yok;** md kalır. Fotoğraf: Obsidian'da Ctrl+V; Pusula'ya yapıştırma eklenebilir (soru).
+- **Öneri (mock: `docs/mock/esnek_araclar.png`, `esnek_izleme.png`):** araçlar ENVANTER'de tek liste, kullanıldığı yer isteğe bağlı (stok / proje / Genel), klasör yalnız "+ Klasör aç" ile; stok sayfasında yargısız izleme (son kayıt, "—"), kayıt birden çok maddeye bağlanabilir, plan / rapor isteğe bağlı. Onay bekliyor.
