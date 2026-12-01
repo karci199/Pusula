@@ -2599,6 +2599,9 @@ Zaman çizelgesinde sonradan eklenen işlem türleri; tüm projelerde ortak. Her
   <data name="Home_RangeYear" xml:space="preserve">
     <value>Bu yıl</value>
   </data>
+  <data name="Report_General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
   <data name="Report_AllStocks" xml:space="preserve">
     <value>Tüm stoklar</value>
   </data>

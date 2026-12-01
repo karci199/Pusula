@@ -72,6 +72,33 @@ Wait
 $text = [IO.File]::ReadAllText($stockNote)
 Check 'satırda yeni ad, tarih ve ek korunur' ($text -match '- JT-7000-0779 · [^\r\n]*Yeni ad \(stoka özel\) · \d\d\.\d\d\.\d{4} · elle ek' -and -not $text.Contains('Eski ad')) $text
 
+"--- Rapor: araç ve proje kayıtları"
+function Add-Entry($note, $title) { $e = New-Object Pusula.Core.Notes.JournalEntry; $e.Title = $title; [Pusula.Core.Notes.Journal]::Add($note, $e) }
+Check 'araç kaydı yazılır' ((Add-Entry $toolNote 'lehim yenilendi') -eq '')
+$projectNote = Join-Path $project '7000_MILKON.md'
+Check 'proje kaydı yazılır' ((Add-Entry $projectNote 'proje toplantisi') -eq '')
+$vm.GoHome(); Wait; $vm.RefreshCommand.Execute($null); Wait; Pump; Wait
+$vm.HomeTab = 0; $vm.IsRangeAll = $true; Wait
+$vm.OpenWorkReportCommand.Execute($null); Wait; Pump
+$toolLine = @($vm.WorkReportLines | Where-Object { $_.Work -like 'JT-7000-0777 · lehim*' })
+Check 'araç kaydı raporda, stokun altında' ($toolLine.Count -eq 1 -and $toolLine[0].Stock -eq 'AB-7000-0077' -and $toolLine[0].Project -eq '7000_MILKON') (($vm.WorkReportLines | ForEach-Object { "$($_.Project)|$($_.Stock)|$($_.Work)" }) -join '; ')
+$projectLine = @($vm.WorkReportLines | Where-Object { $_.Work -eq 'proje toplantisi' })
+Check 'proje kaydı raporda, stoksuz' ($projectLine.Count -eq 1 -and $projectLine[0].Stock -eq '')
+$vm.ReportStock = 'AB-7000-0077'; Wait
+Check 'stok süzgeci araç kaydını tutar, projeninkini eler' (@($vm.WorkReportLines | Where-Object { $_.Work -like '*lehim*' }).Count -eq 1 -and @($vm.WorkReportLines | Where-Object { $_.Work -eq 'proje toplantisi' }).Count -eq 0)
+$vm.ReportStock = 'Tüm stoklar'; Wait
+$card = @($vm.HomeTimeline | ForEach-Object { $_.Cards } | Where-Object { $_.ToolNumber -eq 'JT-7000-0777' })[0]
+$vm.OpenRecordPath($card.SourcePath); Wait; Wait
+Check 'karttan araç sayfası açılır' ($vm.Inventory.Item.Record.Number -eq 'JT-7000-0777')
+
+"--- Tür adı değişince satır"
+$typeSet = [Pusula.Core.Types.TypeStore]::LoadOrCreate($Data)
+$cableType = @($typeSet.InventoryTypes | Where-Object Key -eq 'cable')[0]
+$cableType.Name = 'Kablo takımı'
+Check 'tür kaydedilir' ([Pusula.Core.Types.TypeStore]::Save($Data, $typeSet) -eq '')
+$vm.ReloadTypes(); Wait; Pump; Wait
+$text = [IO.File]::ReadAllText($stockNote)
+Check 'satırda yeni tür adı, ek korunur' ($text -match '- JT-7000-0779 · Kablo takımı · Yeni ad \(stoka özel\) · \d\d\.\d\d\.\d{4} · elle ek') $text
 "--- Takipten çıkarma ve silme"
 [void]$vm.OpenUntrack($tool3); Check 'takipten çıkar' ($vm.ConfirmUntrack()); Wait
 Check 'satır kalkar' (-not [IO.File]::ReadAllText($stockNote).Contains('JT-7000-0779'))

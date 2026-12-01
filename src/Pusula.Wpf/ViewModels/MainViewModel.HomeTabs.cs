@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
+using Pusula.Core.Inventory;
 using Pusula.Core.Notes;
 using Pusula.Core.Testing;
 using Pusula.Core.Types;
@@ -83,7 +84,7 @@ namespace Pusula.Wpf.ViewModels
                     .OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.CurrentCultureIgnoreCase)
                     .Select(g => g.Key + " " + g.Count().ToString(CultureInfo.CurrentCulture));
                 var projects = cards.Select(c => c.ProjectName).Distinct(StringComparer.OrdinalIgnoreCase).Count();
-                var stocks = cards.Select(c => c.SourcePath).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+                var stocks = cards.Select(c => c.StockNo).Where(s => s.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).Count();
                 var head = string.Format(CultureInfo.CurrentCulture, Resources.Report_HomeSummary, cards.Count, projects, stocks);
                 return string.Join("  ·  ", new[] { head }.Concat(kinds));
             }
@@ -165,22 +166,69 @@ namespace Pusula.Wpf.ViewModels
             OnPropertyChanged(nameof(HasHomeEmptyRecent));
         }
 
-        // Kapsamdaki stokların zaman çizelgesi kayıtları (ana nottaki Günlük ve olay notları); kartta stok numarası, proje rengi.
-        private static List<StockTimelineCard> ReadHomeEvents(IList<TreeNodeViewModel> projects)
+        // Kapsamdaki zaman çizelgesi kayıtları: stokların ana notundaki Günlük ve olay notları, araçların ve projelerin
+        // Günlük'ü. Stoka özel araçta kart o stokun altındadır; proje ve genel araçta stok boştur.
+        private static List<StockTimelineCard> ReadHomeEvents(IList<TreeNodeViewModel> projects, IList<InventoryItem> tools, bool withGeneral)
         {
             var cards = new List<StockTimelineCard>();
-            foreach (var project in projects)
+            var readNotes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var scoped = projects.Select(p => new { Node = p, Color = string.IsNullOrEmpty(p.ProjectColor) ? ProjectColors.Palette[2] : p.ProjectColor }).ToList();
+
+            foreach (var tool in tools)
             {
-                var color = string.IsNullOrEmpty(project.ProjectColor) ? ProjectColors.Palette[2] : project.ProjectColor;
-                foreach (var stock in project.Children.Where(c => c.Kind == FolderKind.Stock))
+                var project = scoped.FirstOrDefault(p => IsInside(tool.Folder, p.Node.Path));
+                if (tool.Level == InventoryLevel.General ? !withGeneral : project == null)
+                {
+                    continue;
+                }
+
+                var note = InventoryService.NoteOf(tool.Folder, tool.Record.Number);
+                if (note.Length == 0 || !readNotes.Add(note))
+                {
+                    continue;
+                }
+
+                var stock = tool.Level == InventoryLevel.Stock ? project!.Node.Children.FirstOrDefault(c => c.Kind == FolderKind.Stock && IsInside(tool.Folder, c.Path)) : null;
+                cards.AddRange(Journal.Read(note).Select(n => new StockTimelineCard(new TimelineItem(n))
+                {
+                    ProjectColor = project?.Color ?? ProjectColors.Palette[2],
+                    Source = stock == null ? tool.Record.Number : stock.Title + " · " + tool.Record.Number,
+                    SourcePath = tool.Folder,
+                    ProjectName = project?.Node.Title ?? Resources.Report_General,
+                    StockNo = stock?.Title ?? string.Empty,
+                    StockName = stock?.Subtitle ?? string.Empty,
+                    ToolNumber = tool.Record.Number,
+                }));
+            }
+
+            foreach (var project in scoped)
+            {
+                var projectNote = NoteFile.Find(project.Node.Path, System.IO.Path.GetFileName(project.Node.Path));
+                if (projectNote.Length > 0 && readNotes.Add(projectNote))
+                {
+                    cards.AddRange(Journal.Read(projectNote).Select(n => new StockTimelineCard(new TimelineItem(n))
+                    {
+                        ProjectColor = project.Color,
+                        Source = project.Node.Title,
+                        SourcePath = project.Node.Path,
+                        ProjectName = project.Node.Title,
+                    }));
+                }
+
+                foreach (var stock in project.Node.Children.Where(c => c.Kind == FolderKind.Stock))
                 {
                     var notes = Journal.Read(NoteFile.Find(stock.Path, System.IO.Path.GetFileName(stock.Path)));
                     notes.AddRange(Pusula.Core.Notes.EventNote.ReadAll(stock.Path));
-                    cards.AddRange(notes.Select(n => new StockTimelineCard(new TimelineItem(n)) { ProjectColor = color, Source = stock.Title, SourcePath = stock.Path, ProjectName = project.Title, StockName = stock.Subtitle }));
+                    cards.AddRange(notes.Select(n => new StockTimelineCard(new TimelineItem(n)) { ProjectColor = project.Color, Source = stock.Title, SourcePath = stock.Path, ProjectName = project.Node.Title, StockNo = stock.Title, StockName = stock.Subtitle }));
                 }
             }
 
             return cards;
+        }
+
+        private static bool IsInside(string path, string folder)
+        {
+            return path.StartsWith(folder.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase);
         }
     }
 }

@@ -175,7 +175,7 @@ namespace Pusula.Wpf.ViewModels
                 }
 
                 var stocks = homeEvents.Where(c => reportProject.Length == 0 || string.Equals(c.ProjectName, reportProject, StringComparison.OrdinalIgnoreCase))
-                    .Select(c => c.Source).Where(s => s.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase)
+                    .Select(c => c.StockNo).Where(s => s.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase)
                     .OrderBy(s => s, StringComparer.CurrentCultureIgnoreCase).ToList();
                 if (reportStock.Length > 0 && !stocks.Contains(reportStock, StringComparer.OrdinalIgnoreCase))
                 {

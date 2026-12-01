@@ -2829,6 +2829,9 @@ namespace Pusula.Wpf.Properties
         /// <summary>Süzgeç: Bu yıl.</summary>
         public static string Home_RangeYear { get { return Get("Home_RangeYear"); } }
 
+        /// <summary>Raporda genel araç kayıtlarının proje adı.</summary>
+        public static string Report_General { get { return Get("Report_General"); } }
+
         /// <summary>Rapor süzgeci: Tüm stoklar.</summary>
         public static string Report_AllStocks { get { return Get("Report_AllStocks"); } }
 

@@ -421,6 +421,7 @@ namespace Pusula.Wpf.ViewModels
             OnPropertyChanged(nameof(PersonRoles));
             OnPropertyChanged(nameof(PersonTeams));
             types = TypeStore.LoadOrCreate(rootPath);
+            loadedTypeNames = TypeNames(types);
             foreach (var entry in FolderReader.ListChildren(rootPath))
             {
                 if (IsGeneralInventoryRoot(entry.Path))
@@ -746,6 +747,7 @@ namespace Pusula.Wpf.ViewModels
         /// <summary>Türler kaydedildikten sonra ağacı ve sayfayı yeniden kurar.</summary>
         public void ReloadTypes()
         {
+            RenameUsedTypeNames();
             Refresh();
             Done(Resources.Status_TypesSaved);
         }

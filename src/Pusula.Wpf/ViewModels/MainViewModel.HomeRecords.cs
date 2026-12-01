@@ -207,7 +207,16 @@ namespace Pusula.Wpf.ViewModels
         /// <summary>Satıra tıklanınca kaydı ağaçta seçer (proje, stok ya da araç).</summary>
         public void OpenRecordPath(string path)
         {
-            if (!string.IsNullOrEmpty(path))
+            if (string.IsNullOrEmpty(path))
+            {
+                return;
+            }
+
+            if (inventoryItems.Any(i => string.Equals(i.Folder, path, StringComparison.OrdinalIgnoreCase)))
+            {
+                ShowInventory(path);
+            }
+            else
             {
                 SelectNodeByPath(path);
             }

@@ -492,3 +492,11 @@ Deneme kökü: `C:\PusulaDeneme`.
 - Bileşen ve stok bağlama: yeni aramalı kutu (`StockSearchBox`). Bütün aramalar Türkçe harf duyarsız. Araç listesinde Tanım sütunu genişler. Ölçüm klasörü kutusu işaretsiz gelir.
 - Test: tam takım bir kez (70 senaryo); kalan 7 senaryo düzeltilip tek tek geçti. Yeni `folderless-tool.ps1`.
 - Açık: DesignKit odak düzeltmesi DesignKit deposunda `fix/dialog-odak-kaybi` dalında; kişi ekleme konuşulmadı.
+
+## 01.12.2026 — Rapora araç ve proje kayıtları
+
+- Ana sayfa Günlük, Rapor ve Excel artık araçların ve proje notunun `## Günlük` kayıtlarını da gösterir. Stoka özel araç stokun
+  altında (yapılan işin başında araç numarası); proje ve genel araçta stok boş (genel: proje adı "Genel"). Araçların durum
+  değişiklikleri rapora girmez.
+- Araç türünün adı değişince stok notlarındaki `## Kullanılanlar` satırları da güncellenir (elle değiştirilen satıra dokunulmaz).
+- Tam test: 70 senaryo, 1479 OK, 0 hata.

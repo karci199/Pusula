@@ -445,6 +445,12 @@ namespace Pusula.Wpf.ViewModels
         /// <summary>Kaydın projesi (klasör adı); yalnız ana sayfa Günlük'te dolu (iş raporu için).</summary>
         public string ProjectName { get; set; } = string.Empty;
 
+        /// <summary>Kaydın stok numarası (iş raporu süzgeci); proje ve genel kayıtlarda boş.</summary>
+        public string StockNo { get; set; } = string.Empty;
+
+        /// <summary>Kayıt bir aracın notundaysa araç numarası; yoksa boş.</summary>
+        public string ToolNumber { get; set; } = string.Empty;
+
         /// <summary>Stokun adı (ağaçtaki açıklama); boş olabilir.</summary>
         public string StockName { get; set; } = string.Empty;
 

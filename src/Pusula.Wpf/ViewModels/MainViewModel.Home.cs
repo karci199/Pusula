@@ -433,10 +433,12 @@ namespace Pusula.Wpf.ViewModels
 
             // Günlük sekmesi: kapsamdaki stokların zaman çizelgesi kayıtları (arka planda).
             var projects = Nodes.Where(n => n.Kind == FolderKind.Project && (scopeProject == null || string.Equals(n.Path, scopeProject, StringComparison.OrdinalIgnoreCase))).ToList();
+            var tools = inventoryItems.ToList();
+            var withGeneral = scopeProject == null;
             List<StockTimelineCard> events;
             try
             {
-                events = await Task.Run(() => ReadHomeEvents(projects)).ConfigureAwait(true);
+                events = await Task.Run(() => ReadHomeEvents(projects, tools, withGeneral)).ConfigureAwait(true);
             }
             catch (Exception ex) when (ex is System.IO.IOException || ex is UnauthorizedAccessException)
             {

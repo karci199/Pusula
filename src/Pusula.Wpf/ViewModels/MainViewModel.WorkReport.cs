@@ -152,7 +152,7 @@ namespace Pusula.Wpf.ViewModels
             WorkReport.RangeOf(reportPeriod, workReportDate, out from, out to);
             return WorkReport.Sorted(homeEvents.Where(c => WorkReport.InRange(c.When, from, to)
                 && (reportProject.Length == 0 || string.Equals(c.ProjectName, reportProject, StringComparison.OrdinalIgnoreCase))
-                && (reportStock.Length == 0 || string.Equals(c.Source, reportStock, StringComparison.OrdinalIgnoreCase))).Select(ReportRowOf));
+                && (reportStock.Length == 0 || string.Equals(c.StockNo, reportStock, StringComparison.OrdinalIgnoreCase))).Select(ReportRowOf));
         }
 
         private static WorkReportRow ReportRowOf(StockTimelineCard card)
@@ -166,10 +166,10 @@ namespace Pusula.Wpf.ViewModels
             {
                 Date = card.When,
                 Project = card.ProjectName,
-                Stock = card.Source,
+                Stock = card.StockNo,
                 StockName = card.StockName,
                 Kind = card.KindLabel,
-                Work = title,
+                Work = card.ToolNumber.Length > 0 ? card.ToolNumber + " · " + title : title,
                 Note = hasTitle && !string.Equals(summary, title, StringComparison.CurrentCultureIgnoreCase) ? summary : string.Empty,
                 Status = ReportStatusOf(card, journal?.Result.Trim() ?? string.Empty),
             };

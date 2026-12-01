@@ -1267,12 +1267,45 @@ namespace Pusula.Wpf.ViewModels
             }
 
             var typeName = types.InventoryTypes.FirstOrDefault(x => string.Equals(x.Key, record.Type, StringComparison.OrdinalIgnoreCase))?.Name ?? record.Type;
+            RenameUsedLine(record.Number, typeName + " · " + oldName, typeName + " · " + record.Name);
+        }
+
+        // Tür dosyası yüklendiğindeki tür adları (tür anahtarı → ad); tür adı değişince eski satırlar bununla bulunur.
+        private Dictionary<string, string> loadedTypeNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        private static Dictionary<string, string> TypeNames(TypeSet set)
+        {
+            return set.InventoryTypes.GroupBy(x => x.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First().Name, StringComparer.OrdinalIgnoreCase);
+        }
+
+        // Türler penceresinde tür adı değiştiyse o türdeki araçların "## Kullanılanlar" satırları da yeni adı alır.
+        private void RenameUsedTypeNames()
+        {
+            if (rootPath.Length == 0)
+            {
+                return;
+            }
+
+            var current = TypeNames(TypeStore.LoadOrCreate(rootPath));
+            foreach (var item in inventoryItems)
+            {
+                if (loadedTypeNames.TryGetValue(item.Record.Type, out var oldType) && current.TryGetValue(item.Record.Type, out var newType)
+                    && !string.Equals(oldType, newType, StringComparison.Ordinal))
+                {
+                    RenameUsedLine(item.Record.Number, oldType + " · " + item.Record.Name, newType + " · " + item.Record.Name);
+                }
+            }
+        }
+
+        // Tüm stok notlarında aracın üretilmiş satır başını değiştirir ("stoka özel" ekiyle ve eksiz).
+        private void RenameUsedLine(string number, string oldHead, string newHead)
+        {
             foreach (var stock in AllStockNodes().ToList())
             {
                 var note = Pusula.Core.Notes.NoteFile.Find(stock.Path, stock.Title);
                 foreach (var suffix in new[] { " " + Resources.Used_OwnSuffix, string.Empty })
                 {
-                    var error = Pusula.Core.Notes.UsedList.Rename(note, record.Number, typeName + " · " + oldName + suffix, typeName + " · " + record.Name + suffix);
+                    var error = Pusula.Core.Notes.UsedList.Rename(note, number, oldHead + suffix, newHead + suffix);
                     if (error.Length > 0)
                     {
                         Status = string.Format(Resources.Error_Io, error);
